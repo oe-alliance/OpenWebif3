@@ -1,0 +1,401 @@
+{% set loopVars = namespace() %}
+{% set tstrings = pyimport("Plugins.Extensions.OpenWebif.controllers.i18n", "tstrings") %}
+
+<!-- TODO: move styles to css file -->
+<style>
+.theme--city-lights #bookmarks button {
+  color: #f1f1f1;
+  border: 1px solid rgba(241, 241, 241, 0.2);
+  background-color: rgba(241, 241, 241, 0.2);
+  border-radius: 2px;
+}
+
+.theme--city-lights #bookmarks button:hover { 
+  background-color: rgba(241,241,241,.3);
+}
+
+.theme--city-lights #bookmarks button:active { 
+  background-color: rgba(241,241,241,.1);
+}
+
+.theme--city-lights #bookmarks a {
+  color: #f1f1f1;
+}
+
+#bookmarks a {
+  color: #f1f1f1;
+}
+
+#bookmarks a:focus,
+#bookmarks a:hover {
+	text-decoration: none;
+}
+
+#bookmarks button {
+  margin: 4px 2px 0 0;
+  user-select: none;
+  transition-duration: 0.2s;
+}
+
+#bookmarks .material-icons-centered {
+  font-size: 20px;
+  margin: 2px;
+}
+</style>
+
+<div class="col-12 col-sm-12 col-md-12 col-lg-12">
+	<div class="card">
+		<div class="header">
+			<div class="row clearfix">
+				<div class="col-12 col-sm-8 col-md-9">
+					<h2 id="configtitle"><i class="material-icons material-icons-centered">settings</i>{{ tstrings['settings'] }}</h2>
+				</div>
+				<div class="col-12 d-sm-none">
+					<div class="row s-vspace-20"></div>
+				</div>
+				<div class="col-12 col-sm-4 col-md-3">
+					<select id="settingselection" class="form-control">
+						<option value="">{{ tstrings['form_select'] }}</option>
+						<option value="packagemenu">{{ tstrings['packages'] }}</option>
+						<option value="bookmarksmenu">{{ tstrings['bookmarks'] }}</option>
+				{% for sec in configsections %}
+					<option value="{{ sec['key'] }}">{{ sec["description"] }}</option>
+				{% endfor %}
+					</select>
+				</div>
+			</div>
+		</div>
+		<div class="body" >
+			<div id="content_main" class="m-t-40">
+				<div id="info">
+					<div id="scontent"></div>
+					<div style="display:none" id="thistitlebookmarks">
+						<i class='material-icons material-icons-centered'>settings</i>
+						{{ tstrings['settings'] }} - {{ tstrings['bookmarks'] }}
+					</div>
+					<div id="bookmarks" class="m-t--20" style="display:none;">
+						<div id="content_main2">
+							<table id="configuration" class="table table-striped table-hover form-group" style="width: auto;">
+								<tr>
+									<th colspan="100%">{{ tstrings['bookmarks'] }}</th>
+								</tr>
+{% for location in locations %}
+								<tr>
+									<td>
+										<i class="material-icons material-icons-centered">folder_open</i>
+	{% set loopVars.dirs = location.split("/")[1:] %}
+	{% for dir in loopVars.dirs %}
+										<span class="p-r-5 p-l-5">/</span>
+										{{ dir }}
+	{% endfor %}
+									</td>
+									<td>
+										<a href="#" onclick="deleteBookmark('{{ location }}'); return false;" title="">
+											<div>
+												<i class='material-icons material-icons-centered'>remove</i>
+											</div>
+										</a>
+									</td>
+								</tr>
+{% endfor %}
+								<tr>
+									<th colspan="100%">{{ tstrings['new_bookmark'] }}</th>
+								</tr>
+								<tr>
+									<td>
+										<div class=form-line>
+											<input type="text" name="addbookmarktext" value="" id="addbookmarktext" placeholder="{{ tstrings['bookmark_path'] }}" required class="form-control inactive">
+										</div>
+									</td>
+									<td>
+										<a href="#" onclick="addBookmark(); return false;">
+											<div>
+												<i class='material-icons material-icons-centered'>add</i>
+											</div>
+										</a>
+									</td>
+								</tr>
+							</table>
+						</div>
+					</div>
+					<div style="display:none" id="thistitlepackages"><i class='material-icons material-icons-centered'>settings</i>{{ tstrings['settings'] }} - {{ tstrings['packages'] }}</div>
+					<div id='packages' style="display:none;">
+						<div id="content_main2">
+							<div class="row clearfix">
+								<div class="col-12">
+									<ul class="nav nav-tabs tab--skinned">
+										<li><a data-bs-toggle="tab" href="#tab" class="pkgbtn" id="pkgbtn1">{{ tstrings['update'] }}</a></li>
+										<li><a data-bs-toggle="tab" href="#tab" class="pkgbtn" id="pkgbtn2">{{ tstrings['installed'] }}</a></li>
+										<li><a data-bs-toggle="tab" href="#tab" class="pkgbtn" id="pkgbtn3">{{ tstrings['all'] }}</a></li>
+										<li><a data-bs-toggle="tab" href="#tab" class="pkgbtn" id="pkgbtn4">{{ tstrings['more'] }}</a></li>
+									</ul>
+								</div>
+							</div>
+							<div class="row clearfix" id="pkgmore">
+								<div class="col-12">
+									<div class="card">
+										<div class="body" >
+											<div class="row clearfix">
+												<div class="col-12">
+													<div class="row clearfix align-center">
+														<div class="col-12 col-sm-6 col-md-4">
+															<button id="updatefeed" type="button" class="btn waves-effect responsivebtn btn--skinned">{{ tstrings['update_feed'] }}</button>
+														</div>
+														<div class="col-12 col-sm-6 col-md-4">
+															<button id="upgrade" type="button" class="btn waves-effect responsivebtn btn--skinned">{{ tstrings['upgrade_packages'] }}</button>
+														</div>
+														<span id="pkguploadOne">
+															<div class="col-12 col-sm-6 col-md-4">
+																<button id="selectfile" type="button" class="btn waves-effect responsivebtn btn--skinned">{{ tstrings['select_ipk_upload'] }}</button>
+															</div>
+														</span>
+													</div>
+													<span id="pkguploadTwo">
+														<div class="row clearfix">
+															<div class="col-12">
+																<i class="material-icons material-icons-centered">folder_open</i>
+																{{ tstrings['uploaded_files'] }}:
+															</div>
+														</div>
+														<div class="row clearfix">
+															<div class="col-12">
+																<ul id='tmpfiles'></ul>
+																<form id="uploadpkg" style="display:none" action="uploadpkg" method="post" enctype="multipart/form-data" encoding="multipart/form-data">
+																	<input type="file" name="rfile" id="rfile" maxlength="100000">
+																	<input type="hidden" name="filename" id="filename">
+																</form>
+															</div>
+														</div>
+													</span>
+													<div id="resulttext"></div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row clearfix" id="tblpackages">
+								<div class="col-12">
+									<div class="tab-content">
+										<div class="card">
+											<div class="body" >
+												<div class="tab-pane active" id="tab">
+													<div class="row clearfix form-group">
+														<div class="col-1 align-right">
+															<i class='material-icons material-icons-centered'>search</i>
+														</div>
+														<div class="col-6 col-sm-4 align-left">
+															<div class="form-line">
+																<input type="text" name="searchpk" id="searchpk" class="form-control inactive" placeholder="{{ tstrings['search'] }}">
+															</div>
+														</div>
+													</div>
+													<div class="row clearfix">
+														<ul id="packagelist">
+															<div class="col-12 align-center">
+																<div class="loader">
+																	<div class="preloader">
+																		<div class="spinner-layer spinner--skinned pl--skinned">
+																			<div class="circle-clipper left">
+																				<div class="circle"></div>
+																			</div>
+																			<div class="circle-clipper right">
+																				<div class="circle"></div>
+																			</div>
+																		</div>
+																	</div>
+																	<p>{{ tstrings['loading1'] }}</p>
+																</div>
+															</div>
+														</ul>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	var str_db = "{{ tstrings['delete_bookmark'] }}";
+
+
+(function() {
+	const uploadAllowed = {{ 'true' if allowipkupload else 'false' }};
+	const packageList = byId('packagelist');
+	const resultText = byId('resulttext');
+	const spinner = "<div class='col-12 align-center'><div class='loader'><div class='preloader'><div class='spinner-layer pl--skinned'><div class='circle-clipper left'><div class='circle'></div></div><div class='circle-clipper right'><div class='circle'></div></div></div></div><p>" + tstr_loading + "...</p></div></div>";
+	let packages = [];
+	let filterText = '';
+
+	// A list entry with an icon, a text and an optional description.
+	function createEntry(icon, text, description) {
+		const entry = document.createElement('li');
+		entry.innerHTML = "<a href='#' class='list-group-item list-group-item-action'><i class='material-icons material-icons-centered'></i><div><span></span></div></a>";
+		entry.querySelector('i').textContent = icon;
+		entry.querySelector('span').textContent = description ?? text;
+		if (description !== undefined) entry.querySelector('div').prepend(text, document.createElement('br'));
+		return entry;
+	}
+
+	function showFilteredPackages() {
+		const wanted = filterText.toLowerCase();
+		packageList.replaceChildren(...packages.filter((x) => (x.name + '\n' + x.d).toLowerCase().includes(wanted)).map((x) => {
+			const installed = x.i == '1';
+			const update = x.u != '0';
+			const entry = createEntry(update ? 'system_update' : installed ? 'delete_forever' : 'get_app', `${x.name} (${x.v}${update ? ' -> ' + x.u : ''})`, x.d);
+			entry.classList.toggle('installed', installed);
+			entry.addEventListener('click', (event) => {
+				event.preventDefault();
+				if (installed && update) askPackage(tstrings_update_package, 'install', x.name);
+				else if (installed) askPackage(tstrings_remove_package, 'remove', x.name);
+				else askPackage(tstrings_install_package, 'install', x.name);
+			});
+			return entry;
+		}));
+	}
+
+	function askPackage(question, command, name) {
+		askUser(question, name, tstrings_yes, tstrings_no_cancel, () => {
+			execute(`/ipkg?command=${command}&package=${encodeURIComponent(name)}`, true);
+		}, () => showErrorMain(`${tstrings_cancelled}: ${question}`));
+	}
+
+	// changed: The list of the packages has to be loaded again afterwards.
+	function execute(url, changed) {
+		byId('pkgbtn4').click();
+		resultText.innerHTML = spinner;
+		const show = (text) => {
+			const pre = document.createElement('pre');
+			pre.textContent = new DOMParser().parseFromString(text, 'text/html').body.textContent;
+			resultText.replaceChildren(pre);
+			if (changed) SetLSValue('pkg-date', '');
+		};
+		sendRequest(url, { success: show, error: show });
+	}
+
+	function showUploadedFiles() {
+		byId('tmpfiles').innerHTML = '';
+		sendRequest('/ipkg?command=tmp', { json: true, success: (data) => {
+			const files = Object.values(data.ipkfiles ?? {});
+			byId('tmpfiles').replaceChildren(...files.map((file) => {
+				const entry = createEntry('get_app', `/tmp/${file.name}`);
+				entry.addEventListener('click', (event) => {
+					event.preventDefault();
+					askPackage(tstrings_install_package, 'install', `/tmp/${file.name}`);
+				});
+				return entry;
+			}));
+			setVisible('pkguploadTwo', files.length > 0);
+		} });
+	}
+
+	function showPackages(button) {
+		const more = button === 'pkgbtn4';
+		setVisible('tblpackages', !more);
+		setVisible('pkgmore', more);
+		if (more) {
+			showUploadedFiles();
+			return;
+		}
+
+		const fill = (all) => {
+			packages = all.filter((x) => (button === 'pkgbtn1' ? x.u != '0' : button === 'pkgbtn2' ? x.i == '1' : true));
+			showFilteredPackages();
+		};
+		// The list is loaded once an hour.
+		const now = new Date();
+		const date = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}-${now.getHours()}`;
+		const cache = GetLSValue('pkg-date', '') === date ? GetLSValue('pkg-data', null) : null;
+		if (cache !== null) {
+			fill(JSON.parse(cache));
+			return;
+		}
+		sendRequest('/ipkg?command=listall', { json: true, success: (data) => {
+			SetLSValue('pkg-date', date);
+			SetLSValue('pkg-data', JSON.stringify(data));
+			fill(data);
+		} });
+	}
+
+	function uploadPackage() {
+		const form = document.forms['uploadpkg'];
+		const name = form.rfile.value.replace('C:\\fakepath\\', '');
+		if (!name) return;
+		askUser(tstrings_upload_package, name, tstrings_yes, tstrings_no_cancel, async () => {
+			form.filename.value = name;
+			try {
+				const response = await fetch('/ipkg/upload', { method: 'POST', body: new FormData(form) });
+				const { Result: [uploaded, message] } = await response.json();
+				if (uploaded !== true) alert(`${tstrings_upload_error}: ${message}`);
+			} catch (error) {
+				alert(`${tstrings_upload_error}: ${error.message}`);
+			}
+			form.reset(); // The same file can be selected again.
+			showPackages('pkgbtn4');
+		}, () => {
+			form.reset();
+			showErrorMain(`${tstrings_cancelled}: ${tstrings_upload_package}`);
+		});
+	}
+
+	function showSection(section) {
+		setVisible('bookmarks', section === 'bookmarksmenu');
+		setVisible('packages', section === 'packagemenu');
+		setVisible('scontent', !['bookmarksmenu', 'packagemenu'].includes(section));
+		if (section === 'packagemenu') {
+			setHtml('configtitle', byId('thistitlepackages').innerHTML);
+			byId('pkgbtn4').click();
+		} else if (section === 'bookmarksmenu') {
+			setHtml('configtitle', byId('thistitlebookmarks').innerHTML);
+		} else {
+			load_scontent('ajax/config?section=' + section);
+		}
+	}
+
+	function changeBookmark(command, path) {
+		sendRequest(`/api/${command}`, { json: true, data: { dirname: path }, success: (location) => {
+			if (location.result) load_maincontent_spin('/ajax/settings');
+			else alert(location.message);
+		} });
+	}
+
+	window.deleteBookmark = (path) => {
+		if (confirm(`${str_db} (${path}) ?`)) changeBookmark('removelocation', path);
+	};
+
+	window.addBookmark = () => {
+		const path = byId('addbookmarktext').value;
+		if (path.length === 0 || path.includes(' ')) alert('Path Error');
+		else changeBookmark('addlocation', path);
+	};
+
+	const selection = byId('settingselection');
+	selection.addEventListener('change', () => showSection(selection.value));
+	selection.value = 'usage';
+	load_scontent('ajax/config?section=usage');
+
+	document.querySelectorAll('.pkgbtn').forEach((button) => button.addEventListener('click', () => showPackages(button.id)));
+	byId('selectfile').addEventListener('click', () => byId('rfile').click());
+	byId('rfile').addEventListener('change', uploadPackage);
+	byId('updatefeed').addEventListener('click', () => execute('/ipkg?command=update', true));
+	byId('upgrade').addEventListener('click', () => execute('/ipkg?command=upgrade', true));
+	byId('searchpk').addEventListener('input', function() {
+		filterText = this.value;
+		showFilteredPackages();
+	});
+	if (!uploadAllowed) {
+		setVisible('pkguploadOne', false);
+		setVisible('pkguploadTwo', false);
+	}
+
+	AdminBSB.input.activate();
+})();
+</script>

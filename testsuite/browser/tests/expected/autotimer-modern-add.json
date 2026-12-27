@@ -1,0 +1,8 @@
+[
+  "<timer name=\"Browser test\" match=\"Hospital Hearts\" enabled=\"yes\" id=\"4\" from=\"19:00\" to=\"23:00\" encoding=\"UTF-8\" searchType=\"exact\">",
+  "<e2service>",
+  "<e2servicereference>1:0:19:102:DE01:DE00:C00000:0:0:0:</e2servicereference>",
+  "<e2servicename>Sport One HD</e2servicename>",
+  "</e2service>",
+  "<include where=\"title\">Final</include>"
+]

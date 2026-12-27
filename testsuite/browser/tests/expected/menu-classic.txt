@@ -1,0 +1,125 @@
+a |  |  |  | OpenWebif | / |  |  |  |  |  | 
+a |  |  |  |  |  |  | Stream: News 24 HD |  |  |  | 
+a |  |  |  |  |  | load_maincontent("ajax/tv");return false; |  |  |  |  | 
+a |  |  |  |  |  | open_epg_pop('1:0:19:101:DE01:DE00:C00000:0:0:0:') | News at Noon 19:45 - 20:15 This is demo EPG data for the enigma2 test environment. The text is long enough to show scrolling and line breaks in skins. Episode 18 of season 2, first shown in 1999. With demo actors and a demo crew, produced for screenshot tests. |  |  |  | 
+a |  |  |  |  | # | toggleStandby();return false |  |  |  |  | 
+a |  |  |  | Television | ajax/tv |  |  |  |  |  | 
+a |  |  |  | Radio | ajax/radio |  |  |  |  |  | 
+a |  |  |  | Filme | ajax/movies |  |  |  |  |  | 
+a |  |  |  | Timer | ajax/timers |  |  |  |  |  | 
+a |  |  |  |  | # | load_dm('ajax/powerstate','Power Control');this.blur();return false; | Power Control |  |  |  | 
+a |  |  |  |  | # | load_message_dm('ajax/message','Send a Message');this.blur();return false; | Send a Message |  |  |  | 
+a |  |  |  | T | # | InputText();return false; | Text |  |  |  | 
+a |  |  |  |  | # | toggleFullRemote();return false; | Show full remote |  |  |  | 
+button |  |  | submit | 1 |  |  |  |  |  |  | 
+button |  |  | submit | 2 |  |  |  |  |  |  | 
+button |  |  | submit | 3 |  |  |  |  |  |  | 
+button |  |  | submit | 4 |  |  |  |  |  |  | 
+button |  |  | submit | 5 |  |  |  |  |  |  | 
+button |  |  | submit | 6 |  |  |  |  |  |  | 
+button |  |  | submit | 7 |  |  |  |  |  |  | 
+button |  |  | submit | 8 |  |  |  |  |  |  | 
+button |  |  | submit | 9 |  |  |  |  |  |  | 
+button |  |  | submit | < |  |  |  |  |  |  | 
+button |  |  | submit | 0 |  |  |  |  |  |  | 
+button |  |  | submit | > |  |  |  |  |  |  | 
+button |  |  | submit |  |  |  |  |  |  |  | 
+button |  |  | submit |  |  |  |  |  |  |  | 
+button |  |  | submit |  |  |  |  |  |  |  | 
+button |  |  | submit |  |  |  |  |  |  |  | 
+button |  |  | submit | Menu |  |  |  |  |  |  | 
+button |  |  | submit | ▲ |  |  |  |  |  |  | 
+button |  |  | submit | Exit |  |  |  |  |  |  | 
+button |  |  | submit | ◀ |  |  |  |  |  |  | 
+button |  |  | submit | OK |  |  |  |  |  |  | 
+button |  |  | submit | ▶ |  |  |  |  |  |  | 
+button |  |  | submit | Info |  |  |  |  |  |  | 
+button |  |  | submit | ▼ |  |  |  |  |  |  | 
+button |  |  | submit | EPG |  |  |  |  |  |  | 
+button |  |  | submit | PVR |  |  |  |  |  |  | 
+button |  |  | submit | TV |  |  |  |  |  |  | 
+button |  |  | submit | Text |  |  |  |  |  |  | 
+button |  |  | submit | Help |  |  |  |  |  |  | 
+input |  | remotegrabscreen1 | checkbox |  |  |  | Enable/Disable Screenshot on key press |  |  |  | 
+input | amount |  | text |  |  |  |  |  |  |  | 
+a |  |  |  | Über | ajax/about |  |  |  |  |  | 
+a |  |  |  | Box Info | ajax/boxinfo |  |  |  |  |  | 
+a |  |  |  | Einstellungen | ajax/settings |  |  |  |  |  | 
+a |  |  |  | AutoTimers | ajax/at |  |  |  |  |  | 
+a |  |  |  | BouquetEditor | ajax/bqe |  |  |  |  |  | 
+a |  |  |  | EPGRefresh | ajax/epgr |  |  |  |  |  | 
+input |  | epgsearchtype | checkbox |  |  |  |  |  |  |  | 
+input |  | epgsearchbouquetsonly | checkbox |  |  |  |  |  |  |  | 
+input | epgSearch |  | text |  |  |  |  |  |  |  | 
+button |  |  | submit | Suche |  |  |  |  |  |  | 
+a |  |  |  |  | # | load_dm('ajax/powerstate','Power Control');this.blur();return false; | Power Control |  |  |  | 
+a |  |  |  |  | # | load_message_dm('ajax/message','Send a Message');this.blur();return false; | Send a Message |  |  |  | 
+a |  |  |  | T | # | InputText();return false; | Text |  |  |  | 
+a |  |  |  |  | # | toggleFullRemote();return false; | Hide full remote |  |  |  | 
+button |  |  | submit | 1 |  |  |  |  |  |  | 
+button |  |  | submit | 2 |  |  |  |  |  |  | 
+button |  |  | submit | 3 |  |  |  |  |  |  | 
+button |  |  | submit | 4 |  |  |  |  |  |  | 
+button |  |  | submit | 5 |  |  |  |  |  |  | 
+button |  |  | submit | 6 |  |  |  |  |  |  | 
+button |  |  | submit | 7 |  |  |  |  |  |  | 
+button |  |  | submit | 8 |  |  |  |  |  |  | 
+button |  |  | submit | 9 |  |  |  |  |  |  | 
+button |  |  | submit | < |  |  |  |  |  |  | 
+button |  |  | submit | 0 |  |  |  |  |  |  | 
+button |  |  | submit | > |  |  |  |  |  |  | 
+button |  |  | submit |  |  |  |  |  |  |  | 
+button |  |  | submit |  |  |  |  |  |  |  | 
+button |  |  | submit |  |  |  |  |  |  |  | 
+button |  |  | submit |  |  |  |  |  |  |  | 
+button |  |  | submit | Menu |  |  |  |  |  |  | 
+button |  |  | submit | ▲ |  |  |  |  |  |  | 
+button |  |  | submit | Exit |  |  |  |  |  |  | 
+button |  |  | submit | ◀ |  |  |  |  |  |  | 
+button |  |  | submit | OK |  |  |  |  |  |  | 
+button |  |  | submit | ▶ |  |  |  |  |  |  | 
+button |  |  | submit | Info |  |  |  |  |  |  | 
+button |  |  | submit | ▼ |  |  |  |  |  |  | 
+button |  |  | submit | EPG |  |  |  |  |  |  | 
+button |  |  | submit | Vol+ |  |  |  |  |  |  | 
+button |  |  | submit | Mute |  |  |  |  |  |  | 
+button |  |  | submit | CH+ |  |  |  |  |  |  | 
+button |  |  | submit | Vol- |  |  |  |  |  |  | 
+button |  |  | submit | History |  |  |  |  |  |  | 
+button |  |  | submit | CH- |  |  |  |  |  |  | 
+button |  |  | submit | fast_rewind |  |  |  |  |  |  | 
+button |  |  | submit | play_arrow |  |  |  |  |  |  | 
+button |  |  | submit | pause |  |  |  |  |  |  | 
+button |  |  | submit | fast_forward |  |  |  |  |  |  | 
+button |  |  | submit | skip_previous |  |  |  |  |  |  | 
+button |  |  | submit | fiber_manual_record |  |  |  |  |  |  | 
+button |  |  | submit | stop |  |  |  |  |  |  | 
+button |  |  | submit | skip_next |  |  |  |  |  |  | 
+button |  |  | submit | Text |  |  |  |  |  |  | 
+button |  |  | submit | Audio |  |  |  |  |  |  | 
+button |  |  | submit | Sub |  |  |  |  |  |  | 
+button |  |  | submit | Video |  |  |  |  |  |  | 
+button |  |  | submit | PVR |  |  |  |  |  |  | 
+button |  |  | submit | TV |  |  |  |  |  |  | 
+button |  |  | submit | Radio |  |  |  |  |  |  | 
+button |  |  | submit | Help |  |  |  |  |  |  | 
+button |  |  | submit | Setup |  |  |  |  |  |  | 
+button |  |  | submit | Portal |  |  |  |  |  |  | 
+button |  |  | submit | Sleep |  |  |  |  |  |  | 
+button |  |  | submit | Timer |  |  |  |  |  |  | 
+button |  |  | submit | F1 |  |  |  |  |  |  | 
+button |  |  | submit | F2 |  |  |  |  |  |  | 
+button |  |  | submit | Fav |  |  |  |  |  |  | 
+button |  |  | submit | PIP |  |  |  |  |  |  | 
+button |  |  | submit | Back |  |  |  |  |  |  | 
+button |  |  | submit | Opt |  |  |  |  |  |  | 
+button |  |  | submit | Context |  |  |  |  |  |  | 
+button |  |  | submit | Aspect |  |  |  |  |  |  | 
+input |  | remotegrabscreen2 | checkbox |  |  |  | Enable/Disable Screenshot on key press |  |  |  | 
+input |  | ref | hidden |  |  |  |  |  |  |  | 
+input |  | name | hidden |  |  |  |  |  |  |  | 
+input |  | device | hidden |  |  |  |  |  |  |  | 
+input |  | fname | hidden |  |  |  |  |  |  |  | 
+input |  | file | hidden |  |  |  |  |  |  |  | 
+input |  | device | hidden |  |  |  |  |  |  |  | 
+button |  |  | button | Ok |  |  |  |  |  |  | 

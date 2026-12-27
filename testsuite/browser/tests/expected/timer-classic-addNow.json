@@ -1,0 +1,18 @@
+{
+  "sRef": "1:0:19:102:DE01:DE00:C00000:0:0:0:",
+  "end": "1797365700",
+  "name": "Browser test",
+  "description": "",
+  "disabled": "0",
+  "afterevent": "3",
+  "allow_duplicate": "1",
+  "tags": "",
+  "repeated": "0",
+  "always_zap": "0",
+  "justplay": "0",
+  "vpsplugin_enabled": "0",
+  "vpsplugin_overwrite": "1",
+  "begin": "1797362100",
+  "marginbefore": "3",
+  "marginafter": "5"
+}

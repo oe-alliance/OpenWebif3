@@ -1,0 +1,194 @@
+{% set loopVars = namespace() %}
+{% set quote = pyimport("urllib.parse", "quote") %}
+{% set localtime, strftime = pyimport("time", "localtime", "strftime") %}
+{% set tstrings = pyimport("Plugins.Extensions.OpenWebif.controllers.i18n", "tstrings") %}
+<div id="content_main" class="ui-widget-content" style="min-height: 500px;">
+	<div id="tvcontentmain">
+		<div id="toolbar-header" class="ui-widget-header">
+		<div style=display:inline-block;float:left;>
+			<select id="timersort">
+			{% set loopVars.count = 0 %}
+			{% set da = tstrings['date'] %}
+			{% set na = tstrings['name'] %}
+			{% set sortnames = [na,na,da,da] %}
+			{% set sorttypes = ['name','named','date','dated'] %}
+			{% set sortimg = ['fa-sort-alpha-asc','fa-sort-alpha-desc','fa-sort-numeric-asc','fa-sort-numeric-desc'] %}
+			{% set sort = (sort|default('dated')) %}
+			{% for title in sortnames %}
+				<option value="{{ sorttypes[loopVars.count]|websafe }}"
+				{% if sorttypes[loopVars.count] == sort %}
+					selected="selected"
+				{% endif %}
+				 data-class="{{ sortimg[loopVars.count]|websafe }}">{{ title|websafe }}</option>
+				{% set loopVars.count = loopVars.count + (1) %}
+			{% endfor %}
+		</select>
+		</div>
+			<span id="toolbar">
+				<span id="timerbuttons">
+					<button id="timerbutton0" onclick="addTimer(); return false">{{ tstrings['add_timer']|websafe }}</button>
+					<button id="timerbutton1" onclick="cleanupTimer(); return false">{{ tstrings['cleanup_timer']|websafe }}</button>
+					<button id="timerbutton2" onclick="lastcontenturl='';load_maincontent('ajax/timers?sort={{ sort|websafe }}'); return false;">{{ tstrings['refresh_timer']|websafe }}</button>
+				</span>
+			</span>
+		</div>
+
+		<div id="timers">
+		{% if not compacttimerlist %}
+		{% for timer in timers %}
+			<div class="tm_row ui-widget-content ui-state-default" id="{{ timer.begin|websafe }}-{{ timer.end|websafe }}">
+				<div class="t_buttons tm_buttons">
+						<div>
+						{% set loopVars.sref = quote(timer.serviceref, safe=' ~@#$()*!+=:;,.?/\'') %}
+						{% set loopVars.tname = quote(timer.name) %}
+						<a href='#' onclick="editTimer('{{ loopVars.sref|websafe }}', '{{ timer.begin|websafe }}', '{{ timer.end|websafe }}');" title="{{ tstrings['edit_timer']|websafe }}"><div><i class="fa fa-edit"></i></div></a>
+						<a href='#' onclick="deleteTimer('{{ loopVars.sref|websafe }}', '{{ timer.begin|websafe }}', '{{ timer.end|websafe }}', '{{ loopVars.tname|websafe }}');" title="{{ tstrings['delete_timer']|websafe }}"><div><i class="fa fa-trash-o"></i></div></a>
+						<a href='#' onclick="toggleTimerStatus('{{ loopVars.sref|websafe }}', '{{ timer.begin|websafe }}', '{{ timer.end|websafe }}');" 
+						{% if timer.disabled %}
+						title="{{ tstrings['enable_timer']|websafe }}"><div id='img-{{ timer.begin|websafe }}-{{ timer.end|websafe }}'><i data-ref="{{ loopVars.sref|websafe }}" class="fa fa-square-o">
+						{% else %}
+						title="{{ tstrings['disable_timer']|websafe }}"><div id='img-{{ timer.begin|websafe }}-{{ timer.end|websafe }}'><i data-ref="{{ loopVars.sref|websafe }}" class="fa fa-check-square-o">
+						{% endif %}
+						</i></div></a>
+						</div>
+					</div>
+				<div class="tm_text">
+					<div>
+						<div class="tm_title">
+							{{ timer.name|websafe }}
+						</div>
+						{{ tstrings[("day_" + (time.strftime("%w", time.localtime(timer.begin))))]|websafe }}
+						{{ timer.realbegin|websafe }} - {{ timer.realend|websafe }}
+						{% if timer.repeated != 0 %}
+							<div>
+								{{ tstrings['every_timer']|websafe }}
+							{% set loopVars.flags = timer.repeated %}
+							{% set loopVars.timerDays = [] %}
+							{% for day in [tstrings['monday'],tstrings['tuesday'],tstrings['wednesday'],tstrings['thursday'],tstrings['friday'],tstrings['saturday'],tstrings['sunday']] %}
+								{% if loopVars.flags % 2 %}
+									{{ loopVars.timerDays.append(day)|websafe }}
+								{% endif %}
+								{% set loopVars.flags = loopVars.flags // 2 %}
+							{% endfor %}
+{{ (', '.join(loopVars.timerDays))|websafe }}							</div>
+						{% endif %}
+						<div style="font-weight: bold;">
+							{{ timer.servicename|websafe }}
+						</div>
+					</div>
+					<div>
+						{{ timer.description|websafe }}
+					</div>
+					<div>
+						<span class="tm_desc" style="font-weight: bold;">
+							{% if timer.disabled %}
+								{{ tstrings['disabled']|websafe }}
+							{% elif timer.state == 0 %}
+								{{ tstrings['waiting']|websafe }}
+							{% elif timer.state == 2 %}
+								{{ tstrings['running']|websafe }}
+							{% elif timer.state == 3 %}
+								{{ tstrings['finished']|websafe }}
+							{% endif %}
+						</span>
+					</div>
+				</div>
+				<div style="clear: both;"></div>
+			</div>
+		{% endfor %}
+		{% else %}
+		{% for timer in timers %}
+			<div class="tm_row" style="display: flex; gap: 0px; align-items: center; height: 24px; padding: 3px; margin: 3px 0; border: 1px solid #ccc; font-size: 0.85em;">
+				<div style="flex: 0 0 auto; display: flex; gap: 0;">
+					{% set loopVars.sref = quote(timer.serviceref, safe=' ~@#$()*!+=:;,.?/\'') %}
+					{% set loopVars.tname = quote(timer.name) %}
+					<a href='#' onclick="editTimer('{{ loopVars.sref|websafe }}', '{{ timer.begin|websafe }}', '{{ timer.end|websafe }}');" title="{{ tstrings['edit_timer']|websafe }}" style="padding: 2px;"><i class="fa fa-edit"></i></a>
+					<a href='#' onclick="deleteTimer('{{ loopVars.sref|websafe }}', '{{ timer.begin|websafe }}', '{{ timer.end|websafe }}', '{{ loopVars.tname|websafe }}');" title="{{ tstrings['delete_timer']|websafe }}" style="padding: 2px;"><i class="fa fa-trash-o"></i></a>
+					<a href='#' onclick="toggleTimerStatus('{{ loopVars.sref|websafe }}', '{{ timer.begin|websafe }}', '{{ timer.end|websafe }}');" 
+					{% if timer.disabled %}
+					title="{{ tstrings['enable_timer']|websafe }}" style="padding: 2px;"><i id='img-{{ timer.begin|websafe }}-{{ timer.end|websafe }}' data-ref="{{ loopVars.sref|websafe }}" class="fa fa-square-o">
+					{% else %}
+					title="{{ tstrings['disable_timer']|websafe }}" style="padding: 2px;"><i id='img-{{ timer.begin|websafe }}-{{ timer.end|websafe }}' data-ref="{{ loopVars.sref|websafe }}" class="fa fa-check-square-o">
+					{% endif %}
+					</i></a>
+				</div>
+				<span class="tm_title" style="margin: 0 5px 0 5px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0;">{{ timer.servicename|websafe }} | {{ timer.name|websafe }}</span>
+				<span class="tm_title" style="margin: 0 5px; font-size: 0.9em; white-space: nowrap; flex: 0 0 auto;">{{ timer.realbegin|websafe }} {{ timer.realend|websafe }}</span>
+				{% if timer.repeated != 0 %}
+				<span class="tm_title" style="margin: 0 5px; font-size: 0.75em; white-space: nowrap; flex: 0 0 auto;">
+					{% set loopVars.flags = timer.repeated %}
+					{% set loopVars.timerDays = [] %}
+					{% for day in [tstrings['monday'],tstrings['tuesday'],tstrings['wednesday'],tstrings['thursday'],tstrings['friday'],tstrings['saturday'],tstrings['sunday']] %}
+						{% if loopVars.flags % 2 %}
+							{{ loopVars.timerDays.append(day)|websafe }}
+						{% endif %}
+						{% set loopVars.flags = loopVars.flags // 2 %}
+					{% endfor %}
+{{ (', '.join(loopVars.timerDays))|websafe }}				</span>
+				{% endif %}
+				<span class="tm_desc" style="margin: 0 5px; font-weight: bold; white-space: nowrap; flex: 0 0 auto;">
+					{% if timer.disabled %}
+						{{ tstrings['disabled']|websafe }}
+					{% elif timer.state == 0 %}
+						{{ tstrings['waiting']|websafe }}
+					{% elif timer.state == 2 %}
+						{{ tstrings['running']|websafe }}
+					{% elif timer.state == 3 %}
+						{{ tstrings['finished']|websafe }}
+					{% endif %}
+				</span>
+				<button onclick="toggleTimerDescription('timer-desc-{{ timer.begin|websafe }}-{{ timer.end|websafe }}', this); return false;" style="background: none; border: none; cursor: pointer; padding: 0; margin: 0 5px; flex: 0 0 auto; width: 20px; height: 20px;"><i class="ui-icon ui-icon-caret-1-w" id="chevron-{{ timer.begin|websafe }}-{{ timer.end|websafe }}"></i></button>
+			</div>
+			<div id="timer-desc-{{ timer.begin|websafe }}-{{ timer.end|websafe }}" style="display: none; margin: 0 3px 3px 3px; padding: 5px; border: 1px solid #ddd; background: #f9f9f9; font-size: 0.8em;">
+				{{ timer.description|websafe }}
+			</div>
+		{% endfor %}
+		{% endif %}
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+var reloadTimers = true;
+onReady(function() {
+	setTMHover();
+	$('#timerbuttons').controlgroup();
+	if(!timeredit_initialized)
+		$('#editTimerForm').load('ajax/edittimer');
+	let list = byId('timers');
+	list.addEventListener('scroll', function() {
+		SetLSValue('TimerListOffset', list.scrollTop);
+	});
+	list.scrollTop = GetLSValue('TimerListOffset', 0);
+	
+	$.widget( "custom.iconselectmenu", $.ui.selectmenu, {
+		_renderItem: function( ul, item ) {
+			let li = document.createElement('li');
+			let wrapper = document.createElement('div');
+			wrapper.append(sortIcon(item.element[0].dataset.class), item.label);
+			li.append(wrapper);
+			return $(li).appendTo(ul); // jQuery UI needs a jQuery object.
+			}
+		});
+
+		$("#timersort").iconselectmenu({change: function(event, ui) {
+			load_maincontent('ajax/timers?sort=' + ui.item.value);
+		}
+	}).addClass("ui-menu-icons");
+	
+	let option = byId('timersort').selectedOptions[0];
+	if (option && option.dataset.class)
+		document.querySelector('#timersort-button .ui-selectmenu-text').prepend(sortIcon(option.dataset.class));
+});
+
+function sortIcon(name) {
+	let icon = document.createElement('span');
+	icon.className = 'sortimg';
+	icon.innerHTML = '<i class="fa ' + name + '"></i>';
+	return icon;
+}
+
+function toggleTimerDescription(elementId, buttonElement) {
+	toggleDescription(byId(elementId), buttonElement.querySelector('i'));
+	return false;
+}
+</script>

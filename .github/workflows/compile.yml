@@ -1,0 +1,38 @@
+name: compile
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      - name: Compile the plugin
+        run: python -m compileall -q plugin
+
+      - name: Check the templates
+        run: |
+          pip install jinja2
+          python CI/check_templates.py
+
+      - name: Run the tests
+        run: |
+          python testsuite/evil_eval.py
+          python testsuite/xmlresponse_test.py
+
+      - name: Check that the API documentation matches the code
+        run: python doc/build_api.py --check

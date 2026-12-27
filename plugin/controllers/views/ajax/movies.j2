@@ -1,0 +1,159 @@
+{% set loopVars = namespace() %}
+{% set quote = pyimport("urllib.parse", "quote") %}
+{% set localtime, strftime = pyimport("time", "localtime", "strftime") %}
+{% set tstrings = pyimport("Plugins.Extensions.OpenWebif.controllers.i18n", "tstrings") %}
+<div id="content_main" class="ui-widget-content" style="min-height: 500px;">
+	<div id="tvcontentmain">
+		<div id="toolbar-header" class="ui-widget-header">
+		<div style=display:inline-block;float:left;>
+			<select id="moviesort">
+			{% set loopVars.count = 0 %}
+			{% set da = tstrings['date'] %}
+			{% set na = tstrings['name'] %}
+			{% set sortnames = [na,na,da,da] %}
+			{% set sorttypes = ['name','named','date','dated'] %}
+			{% set sortimg = ['fa-sort-alpha-asc','fa-sort-alpha-desc','fa-sort-numeric-asc','fa-sort-numeric-desc'] %}
+			{% for title in sortnames %}
+				<option value="{{ sorttypes[loopVars.count] }}"
+				{% if sorttypes[loopVars.count] == sort %}
+					selected="selected"
+				{% endif %}
+				 data-class="{{ sortimg[loopVars.count] }}">{{ title }}</option>
+				{% set loopVars.count = loopVars.count + (1) %}
+			{% endfor %}
+		</select>
+		</div>
+		<span id="toolbar">
+		{% set loopVars.path = '' %}
+		<span id="moviebuttons">
+			<!-- <button onclick="load_maincontent_spin('ajax/movies?dirname=/'); return false">{{ tstrings['Root'] }}</button>-->
+			{% for dir in directory[0:-1].split("/")[1:-1] %}
+				{% set loopVars.path = loopVars.path + ('/' + dir) %}
+				<button onclick="load_maincontent_spin('ajax/movies?dirname='+escape('{{ loopVars.path }}'));">{{ dir }}</button>
+			{% endfor %}
+			{% if directory != '/' %}
+				<button class="ui-state-active"><span style="font-weight: bold;">
+{{ directory[0:-1].split("/")[-1] }}				</span></button>
+			{% endif %}
+		</span>
+
+		{% if len(bookmarks) %}
+			<select id="directory">
+			<option>Subdirs:</option>
+			{% for bookmark in bookmarks %}
+				<option value="{{ directory }}{{ bookmark }}">{{ bookmark }}</option>
+			{% endfor %}
+			</select>
+		{% endif %}
+		</span>
+		</div>
+		<div id="movies">
+		{% set loopVars.count = 0 %}
+		{% for movie in movies %}
+			{% set loopVars.mname = movie.eventname.replace("\"", "'") %}
+			<div class="tm_row ui-widget-content ui-state-default" id="{{ loopVars.count }}" data-title="{{ loopVars.mname }}" data-start="{{ movie.recordingtime }}">
+				<div class="m_buttons tm_buttons">
+						<div>
+						<a href='#' onclick="playRecording('{{ quote(movie.serviceref) }}');" title="{{ tstrings['playback'] }}"><div><i class="fa fa-play"></i></div></a>
+						{% if transcoding %}
+						<a href="#" onclick="jumper80('{{ quote(movie.filename) }}');" title="{{ tstrings['stream'] }}: {{ loopVars.mname }}"><div><i class="fa fa-desktop"></i></div></a>
+						<a href="#" onclick="jumper8003('{{ quote(movie.filename) }}');" title="{{ tstrings['stream'] }} ({{ tstrings['transcoded'] }}): {{ loopVars.mname }}"><div><i class="fa fa-mobile"></i></div></a>
+						{% else %}
+						<a target="_blank" href='web/ts.m3u?file={{ quote(movie.filename) }}' title="{{ tstrings['stream'] }} {{ loopVars.mname }}"><div><i class="fa fa-desktop"></i></div></a>
+						{% endif %}
+						<a href='/file?action=download&file={{ quote(movie.filename) }}' title="{{ tstrings['download'] }} {{ loopVars.mname }}"><div><i class="fa fa-download"></i></div></a>
+						<br><br>
+						{% set loopVars.w = movie.lastseen %}
+						{% if loopVars.w > 0 %}
+							{% set loopVars.w = loopVars.w * 70 / 100 %}
+							{% set loopVars.size = str(loopVars.w) + '%' %}
+							<div class="ui-progressbar ui-corner-all ui-widget ui-widget-content">
+								<div class="ui-progressbar-value ui-corner-left ui-widget-header" style="width: {{ loopVars.size }};"></div>
+							</div>
+						{% endif %}
+						<br>
+						{% set loopVars.eventname_escaped = movie.eventname.replace("'", "\\'").replace('"', "\\'") %}
+						<a href='#' onclick="editmovie('{{ quote(movie.serviceref) }}','{{ loopVars.eventname_escaped }}', escape('{{ directory }}').replace('+','%2B'));" title="{{ tstrings['edit_recording'] }}"><div><i class="fa fa-edit"></i></div></a>
+						<a href='#' onclick="deleteMovie('{{ quote(movie.serviceref) }}', '{{ loopVars.count }}', '{{ loopVars.eventname_escaped }}'); return false;" title="{{ tstrings['delete_recording'] }}"><div><i class="fa fa-trash-o"></i></div></a>
+						<a href='#' onclick="movieaction('{{ quote(movie.serviceref) }}', '{{ loopVars.count }}', '{{ loopVars.eventname_escaped }}','copy'); return false;" title="{{ tstrings['copy_recording'] }}"><div><i class="fa fa-copy"></i></div></a>
+						<a href='#' onclick="movieaction('{{ quote(movie.serviceref) }}', '{{ loopVars.count }}', '{{ loopVars.eventname_escaped }}','move'); return false;" title="{{ tstrings['move_recording'] }}"><div><i class="fa fa-move"></i></div></a>
+						</div>
+				</div>
+				<div class="tm_text">
+					{% if movie.eventname != "" %}
+						<div>
+							<span class="tm_title">{{ movie.eventname }}</span><br /> {{ movie.servicename }} / {{ movie.begintime }}<br /> {{ movie.length }} min. / {{ movie.filesize_readable }}
+						</div>
+						<div>
+							<span class="tm_desc" style="font-weight: bold;">{{ movie.description }}</span>
+						</div>
+						<div>
+							<span class="tm_desc">{{ movie.descriptionExtended }}</span>
+						</div>
+					{% else %}
+						<div>
+							<span class="tm_title">{{ movie.filename }}</span>
+						</div>
+					{% endif %}
+				</div>
+				{% set loopVars.count = loopVars.count + (1) %}
+			</div>
+		{% endfor %}
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript">
+
+onReady(function() {
+	$('#moviebuttons').controlgroup();
+	MLHelper.Load('{{ sort }}');
+	setTMHover();
+});
+
+{% if len(bookmarks) %}
+$("#directory").selectmenu({change: function(event, ui) {
+	load_maincontent_spin('ajax/movies?dirname='+escape(ui.item.value).replace('+','%2B'))
+}
+});
+
+{% endif %}
+
+function movieactioncallback(dirname, action, sRef, title, divid)
+{
+
+	// TODO : validate path
+
+	let questioncopy = "{{ tstrings['copy_recording_question'] }}";
+	let questionmove = "{{ tstrings['move_recording_question'] }}";
+
+	if(action == "copy") {
+		if (confirm(questioncopy + "\n" + title + "\nto\n" + dirname ) === true) {
+			webapi_execute_movie("/api/moviecopy?sRef=" + sRef + "&dirname=" + dirname,
+			);
+		}
+	}
+	if(action == "move") {
+		if (confirm(questionmove + "\n" + title + "\nto\n" + dirname ) === true) {
+			webapi_execute_movie("/api/moviemove?sRef=" + sRef + "&dirname=" + dirname,
+				function (state) {
+					if(state) 
+						byId(divid).remove();
+				}
+			);
+		}
+	}
+}
+
+function movieaction(sRef, divid, title, action) {
+	var w = 500;
+	var h = 400;
+	var buttons = {};
+	buttons[tstr_close] = function() { $(this).dialog("close");};
+	buttons["OK"] = function() { $(this).dialog("close"); movieactioncallback(selectedfolder, action, sRef, title, divid);};
+	dialogtitle = (action == "copy") ?  "Select target folder to copy" : "Select target folder to move";
+	load_dm_spinner("ajax/foldertree?showbookmarks=false",dialogtitle,w,h,buttons);
+
+}
+
+</script>

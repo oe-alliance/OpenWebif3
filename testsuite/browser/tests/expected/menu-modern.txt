@@ -1,0 +1,164 @@
+input | epgsearchtext | sstr | text |  |  |  |  |  |  |  | 
+input |  | bouquetsonly | hidden |  |  |  |  |  |  |  | 
+button | leftsidebarin |  | submit |  |  |  |  |  |  |  | 
+a |  |  |  |  |  |  |  |  |  |  | 
+button | osd__connection |  | submit |  |  |  | No network connection |  |  |  | 
+button | osd__current-event |  | submit |  |  |  | More details |  | modal | #EventModal | 
+button | osd__current-event__record |  | submit |  |  | owif.stb.instantRecord(); | Start Instant Record |  |  |  | 
+a | osd__current-service |  |  |  |  |  |  |  |  |  | 
+button | osd__current-event__epg |  | button |  |  |  | Show EPG for channel |  | modal | #EPGModal | 
+a | osd__current-event__stream |  |  |  |  |  | Stream channel |  |  |  | 
+button | osd__active-recordings |  | submit |  |  |  | Currently recording |  | modal | #RecModal | 
+button | osd__active-streams |  | submit |  |  |  | Serving stream |  | modal | #StreamModal | 
+button | osd__current-mute-status |  | submit |  |  | toggleMute(); | Mute/Unmute - Shortcut: x | x |  |  | 
+input | volume-slider |  | range |  |  |  |  |  |  |  | 
+a | header_action--screenshot |  |  | photo_camera | #/screenshot |  | Capture screenshot - Shortcut: s | s |  |  | 
+button | header_action--send-message |  | submit | message |  |  | Send a Message - Shortcut: n | n | modal | #SendMessageModal | 
+button |  |  | submit | search |  |  | Search EPG - Shortcut: f | f |  |  | 
+button |  |  | submit | power_settings_new |  | toggleStandby(event.shiftKey); | Toggle Standby - Shortcut: 0 | 0 |  |  | 
+button |  |  | submit | settings_power |  |  | Power Control - Shortcut: p | p | modal | #PowerModal | 
+button |  |  | submit | settings |  |  | Einstellungen |  |  |  | 
+a |  |  |  | dialpad Remote | #screenshot |  |  |  |  |  | 
+button |  |  | button | filter_1 |  |  | 1 |  |  |  | 
+button |  |  | button | filter_2 |  |  | 2 |  |  |  | 
+button |  |  | button | filter_3 |  |  | 3 |  |  |  | 
+button |  |  | button | filter_4 |  |  | 4 |  |  |  | 
+button |  |  | button | filter_5 |  |  | 5 |  |  |  | 
+button |  |  | button | filter_6 |  |  | 6 |  |  |  | 
+button |  |  | button | filter_7 |  |  | 7 |  |  |  | 
+button |  |  | button | filter_8 |  |  | 8 |  |  |  | 
+button |  |  | button | filter_9 |  |  | 9 |  |  |  | 
+button |  |  | button | navigate_before |  |  | < |  |  |  | 
+button |  |  | button | exposure_zero |  |  | 0 |  |  |  | 
+button |  |  | button | navigate_next |  |  | > |  |  |  | 
+button |  |  | button | volume_off |  |  | Mute |  |  |  | 
+button |  |  | button | volume_down |  |  | Vol- |  |  |  | 
+button |  |  | button | volume_up |  |  | Vol+ |  |  |  | 
+button |  |  | button | power_settings_new |  |  | Power |  |  |  | 
+button |  |  | button | tv |  |  | TV |  |  |  | 
+button |  |  | button | radio |  |  | Radio |  |  |  | 
+button |  |  | button | movie |  |  | List |  |  |  | 
+button |  |  | button | home |  |  | Home |  |  |  | 
+button |  |  | button | menu |  |  | Menu |  |  |  | 
+button |  |  | button | keyboard_arrow_up |  |  | Up |  |  |  | 
+button |  |  | button | info_outline |  |  | Info |  |  |  | 
+button |  |  | button | keyboard_arrow_left |  |  | Left |  |  |  | 
+button |  |  | button | thumb_up_alt |  |  | OK |  |  |  | 
+button |  |  | button | keyboard_arrow_right |  |  | Right |  |  |  | 
+button |  |  | button | keyboard_return |  |  | Back |  |  |  | 
+button |  |  | button | keyboard_arrow_down |  |  | Down |  |  |  | 
+button |  |  | button | clear |  |  | Exit |  |  |  | 
+button |  |  | button | event_note |  |  | EPG |  |  |  | 
+button |  |  | button | ondemand_video |  |  | VOD |  |  |  | 
+button |  |  | button | remove |  |  | CH- |  |  |  | 
+button |  |  | button | add |  |  | CH+ |  |  |  | 
+button |  |  | button | call_to_action |  |  | Red |  |  |  | 
+button |  |  | button | call_to_action |  |  | Green |  |  |  | 
+button |  |  | button | call_to_action |  |  | Yellow |  |  |  | 
+button |  |  | button | call_to_action |  |  | Blue |  |  |  | 
+button |  |  | button | fast_rewind |  |  | FastRewind |  |  |  | 
+button |  |  | button | play_arrow |  |  | Play |  |  |  | 
+button |  |  | button | pause |  |  | Pause |  |  |  | 
+button |  |  | button | fast_forward |  |  | FastForward |  |  |  | 
+button |  |  | button | subtitles |  |  | Subtitle |  |  |  | 
+button |  |  | button | fiber_manual_record |  |  | Record |  |  |  | 
+button |  |  | button | stop |  |  | Stop |  |  |  | 
+button |  |  | button | audiotrack |  |  | Audio |  |  |  | 
+input |  | keyboardText | text |  |  |  |  |  |  |  | 
+input |  |  | submit |  |  |  |  |  |  |  | 
+input | remotegrabscreen1 | remotegrabscreen1 | checkbox |  |  |  | Enable/Disable Screenshot on key press |  |  |  | 
+a |  |  |  | tv Television | #tv |  | Shortcut: v | v |  |  | 
+a |  |  |  | radio Radio | #radio |  | Shortcut: r | r |  |  | 
+a |  |  |  | event_note EPG | #myepg?epgmode=tv |  | Shortcut: e | e |  |  | 
+a |  |  |  | movie Filme | #movies |  | Shortcut: m | m |  |  | 
+a |  |  |  | alarm Timer | #timers |  | Shortcut: t | t |  |  | 
+a |  |  |  | av_timer AutoTimers | #at |  | Shortcut: a | a |  |  | 
+a |  |  |  | settings Einstellungen | #settings |  | Shortcut: c | c |  |  | 
+a |  |  |  | view_list Bouquet Editor | #bqe |  | Shortcut: b | b |  |  | 
+a |  |  |  | wifi Signalfinder | #satfinder |  | Shortcut: o | o |  |  | 
+a |  |  |  | info Informationen | javascript:void(0); |  |  |  |  |  | 
+a |  |  |  | Kanal | #current |  |  |  |  |  | 
+a |  |  |  | Receiver | #boxinfo |  | Shortcut: i | i |  |  | 
+a |  |  |  | OpenWebif | #about |  |  |  |  |  | 
+a |  |  |  | widgets Extras | javascript:void(0); |  |  |  |  |  | 
+a |  |  |  | EPGRefresh | javascript:void(0); | load_maincontent('ajax/epgr'); return false; |  |  |  |  | 
+a |  |  |  | Config | #settings |  |  |  | tab |  | 
+a |  |  |  | Skins | #skins |  |  |  | tab |  | 
+input | myepgbtn0 | myepgbtn0 | checkbox |  |  |  |  |  |  |  | 
+input | myepgbtn1 | myepgbtn1 | checkbox |  |  |  |  |  |  |  | 
+input | minmovielist | minmovielist | checkbox |  |  |  |  |  |  |  | 
+input | mintimerlist | mintimerlist | checkbox |  |  |  |  |  |  |  | 
+input | minepglist | minepglist | checkbox |  |  |  |  |  |  |  | 
+input | nownext_columns | nownext_columns | checkbox |  |  |  |  |  |  |  | 
+input | plformat | plformat | checkbox |  |  |  |  |  |  |  | 
+input | zapstream | zapstream | checkbox |  |  |  |  |  |  |  | 
+input | showiptvchannelsinselection | showiptvchannelsinselection | checkbox |  |  |  |  |  |  |  | 
+input | screenshotchannelname | screenshotchannelname | checkbox |  |  |  |  |  |  |  | 
+input | noresposive | noresposive | checkbox |  |  |  |  |  |  |  | 
+input | showpicons | showpicons | checkbox |  |  |  |  |  |  |  | 
+input | showpiconbackground | showpiconbackground | checkbox |  |  |  |  |  |  |  | 
+input | thememodebtn | themeMode | checkbox |  |  |  |  |  |  |  | 
+input |  | skinpref | radio |  |  |  |  |  |  |  | 
+input |  | skinpref | radio |  |  |  |  |  |  |  | 
+input |  | skinpref | radio |  |  |  |  |  |  |  | 
+input |  | skinpref | radio |  |  |  |  |  |  |  | 
+input |  | skinpref | radio |  |  |  |  |  |  |  | 
+input |  | skinpref | radio |  |  |  |  |  |  |  | 
+input |  | skinpref | radio |  |  |  |  |  |  |  | 
+input |  | skinpref | radio |  |  |  |  |  |  |  | 
+input |  | skinpref | radio |  |  |  |  |  |  |  | 
+input |  | skinpref | radio |  |  |  |  |  |  |  | 
+input |  | skinpref | radio |  |  |  |  |  |  |  | 
+input |  | skinpref | radio |  |  |  |  |  |  |  | 
+input |  | skinpref | radio |  |  |  |  |  |  |  | 
+input |  | skinpref | radio |  |  |  |  |  |  |  | 
+input |  | skinpref | radio |  |  |  |  |  |  |  | 
+input |  | skinpref | radio |  |  |  |  |  |  |  | 
+input |  | skinpref | radio |  |  |  |  |  |  |  | 
+input |  | skinpref | radio |  |  |  |  |  |  |  | 
+input |  | skinpref | radio |  |  |  |  |  |  |  | 
+input |  | skinpref | radio |  |  |  |  |  |  |  | 
+input |  | skinpref | radio |  |  |  |  |  |  |  | 
+input |  | skinpref | radio |  |  |  |  |  |  |  | 
+a |  |  |  | E2OpenPlugins | https://github.com/E2OpenPlugins |  |  |  |  |  | 
+a |  |  |  | openATV | https://www.opena.tv |  |  |  |  |  | 
+a |  |  |  | OpenBh | https://board.openbh.net |  |  |  |  |  | 
+a |  |  |  | EGAMI | https://www.egami-image.com |  |  |  |  |  | 
+a |  |  |  | OpenHDF | https://www.hdfreaks.cc |  |  |  |  |  | 
+a |  |  |  | teamBlue | https://images.teamblue.tech |  |  |  |  |  | 
+a |  |  |  | OpenPLi | https://openpli.org |  |  |  |  |  | 
+a |  |  |  | Black Hole | https://blackhole-community.com/board |  |  |  |  |  | 
+a |  |  |  | OpenSpa | https://openspa.info |  |  |  |  |  | 
+a |  |  |  | OpenViX | https://www.openvix.co.uk |  |  |  |  |  | 
+a |  |  |  | OpenDroid | https://droidsat.org |  |  |  |  |  | 
+a |  |  |  | Über | #about |  |  |  |  |  | 
+button |  |  | button | close |  |  |  |  |  |  | modal
+button |  |  | button | Schließen |  |  |  |  |  |  | modal
+button |  |  | button | close |  |  |  |  |  |  | modal
+button |  |  | button | Schließen |  |  |  |  |  |  | modal
+button |  |  | button | close |  |  |  |  |  |  | modal
+button |  |  | button | Schließen |  |  |  |  |  |  | modal
+button |  |  | button | close |  |  |  |  |  |  | modal
+button |  |  | button | Schließen |  |  |  |  |  |  | modal
+button |  |  | button | close |  |  |  |  |  |  | modal
+button |  |  | button | Schließen |  |  |  |  |  |  | modal
+button |  |  | button | close |  |  |  |  |  |  | modal
+button |  |  | button | Schließen |  |  |  |  |  |  | modal
+button |  |  | button | Speichern |  | btn_saveTimer(); return false; |  |  |  |  | modal
+button |  |  | button | close |  |  |  |  |  |  | modal
+button |  |  | button | power_settings_new Toggle Standby |  | handle_power_state_dialog(new_power_state = 0); return false; |  |  |  |  | modal
+button |  |  | button | vertical_align_bottom Herunterfahren |  | handle_power_state_dialog(new_power_state = 1); return false; |  |  |  |  | modal
+button |  |  | button | loop Reboot Box |  | handle_power_state_dialog(new_power_state = 2); return false; |  |  |  |  | modal
+button |  |  | button | settings_backup_restore Bedienoberfläche neu starten |  | handle_power_state_dialog(new_power_state = 3); return false |  |  |  |  | modal
+button |  |  | button | Schließen |  | closeMessageModal(); return false; |  |  |  |  | modal
+button |  |  | button | close |  | closeMessageModal(); return false; |  |  |  |  | modal
+input | messageTimeout | messageTimeout | text |  |  |  |  |  |  |  | 
+select | messageType |  | select-one |  |  |  |  |  |  |  | 
+button |  |  | button | Schließen |  | closeMessageModal(); return false; |  |  |  |  | modal
+button |  |  | button | Send a Message |  | sendModalMessage(); return false; |  |  |  |  | 
+input |  | ref | hidden |  |  |  |  |  |  |  | 
+input |  | name | hidden |  |  |  |  |  |  |  | 
+input |  | fname | hidden |  |  |  |  |  |  |  | 
+input |  | device | hidden |  |  |  |  |  |  |  | 
+input |  | file | hidden |  |  |  |  |  |  |  | 
+input |  | device | hidden |  |  |  |  |  |  |  | 

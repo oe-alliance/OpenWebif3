@@ -1,0 +1,28 @@
+{% set quote = pyimport("urllib.parse", "quote") %}
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+	<channel>
+		<title>Enigma2 Movielist</title>
+		<link>http://</link>
+		<description>A list of all recordings</description>
+		<generator>OpenWebif</generator>
+		{% for movie in movies %}
+		<item>
+			<title>{{ movie.eventname|websafe }}</title>
+			<description>
+				Service: {{ movie.servicename|websafe }}<br />
+				{{ movie.description|websafe }}<br />
+				{{ movie.descriptionExtended|websafe }}<br />
+				{{ movie.filename|websafe }}<br />
+				{{ movie.tags|websafe }}<br />
+				{{ movie.fullname|websafe }}
+			</description>
+			<link>{{ host|websafe }}/file?file={{ quote(movie.filename)|websafe }}</link>
+			<enclosure type="video/mpeg" url="http://{{ host|websafe }}/file?file={{ quote(movie.filename)|websafe }}"/>
+			<pubDate>{{ movie.begintime|websafe }}</pubDate>
+			<category>{{ movie.servicename|websafe }}</category>
+			<author>Enigma2</author>
+		</item>
+		{% endfor %}
+	</channel>
+</rss>

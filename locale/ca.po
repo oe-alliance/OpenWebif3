@@ -1,0 +1,2172 @@
+# Administrador <hsa2000@gmail.com>, 2014.
+# David Casanovas <robotnick@users.noreply.hosted.weblate.org>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenWebif\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-11 14:04+0200\n"
+"PO-Revision-Date: 2026-10-11 13:11+0000\n"
+"Last-Translator: David Casanovas "
+"<robotnick@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Catalan <https://hosted.weblate.org/projects/e2openplugin-"
+"openwebif/e2openplugin-openwebif/ca/>\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.10.1.dev0\n"
+"X-Poedit-Basepath: .\n"
+"X-Poedit-SourceCharset: iso-8859-1\n"
+"X-Poedit-SearchPath-0: ../plugin\n"
+
+#, python-format
+msgid "%02d.%02d."
+msgstr "%02d.%02d."
+
+#, python-format
+msgid "%02d.%02d.%d"
+msgstr "%02d.%02d.%d"
+
+#, python-format
+msgid "%02d:%02d"
+msgstr "%02d:%02d"
+
+msgid "%d.%m.%Y"
+msgstr "%d.%m.%Y"
+
+msgid "%d.%m.%Y %H:%M"
+msgstr "%d.%m.%Y %H:%M"
+
+#, python-format
+msgid "%s %02d.%02d."
+msgstr "%s %02d.%02d."
+
+#, python-format
+msgid "%s %02d.%02d.%d"
+msgstr "%s %02d.%02d.%d"
+
+#, python-format
+msgid "%s %s is locked."
+msgstr "%s %s està bloquejat."
+
+#, python-format
+msgid "%s / %s"
+msgstr "%s / %s"
+
+#, python-format
+msgid "%s Style"
+msgstr "Estil %s"
+
+#, python-format
+msgid "%s free / %s total"
+msgstr "%s lliure / %s en total"
+
+msgid "(Press 'shift' and click to 'hold')"
+msgstr "(Majúscules + clic per a una pulsació llarga)"
+
+msgid "(in minutes)"
+msgstr "(en minuts)"
+
+msgid "<Current movie list location>"
+msgstr "<Ubicació de llista de pel·lícules actual>"
+
+msgid "<Default movie location>"
+msgstr "<Ubicació de pel·lícules actual>"
+
+msgid "<Last timer location>"
+msgstr "<Darrera ubicació de temporitzador>"
+
+msgid "A filename is required"
+msgstr "Si us plau, introdueix el nom de l'arxiu"
+
+msgid "A value is required"
+msgstr "Fa falta un valor"
+
+msgid "AGC"
+msgstr "AGC"
+
+msgid "About"
+msgstr "Quant a"
+
+msgid "Add"
+msgstr "Afegir"
+
+msgid "Add  AutoTimer  to tags"
+msgstr "Afegir  programador automàtic  a les etiquetes"
+
+msgid "Add AutoTimer name to tags"
+msgstr "Afegir nom de programador automàtic a les etiquetes"
+
+msgid "Add Bouquet"
+msgstr "Afegir bouquet"
+
+msgid "Add IPTV/URL"
+msgstr "Afegir IPTV/URL"
+
+msgid "Add Marker"
+msgstr "Afegir marcador"
+
+msgid "Add Spacer"
+msgstr "Afegir espaiador"
+
+msgid "Add a timer"
+msgstr "Afegir un programador"
+
+msgid "Add a zap timer"
+msgstr "Afegir un programador de zàping"
+
+msgid "Add an AutoTimer"
+msgstr "Afegir un programador automàtic"
+
+msgid "Add channel(s) as alternate"
+msgstr "Afegir canal(s) com alternatiu"
+
+msgid "Add filters"
+msgstr "Afegir filtres"
+
+msgid "Add selection to bouquet"
+msgstr "Afegir selecció a bouquet"
+
+msgid "Add similar on conflict"
+msgstr "Afegir similar quan hi ha conflicte"
+
+msgid "Add tags to recordings"
+msgstr "Afegir etiquetes a enregistraments"
+
+#, python-format
+msgid "Added %s to alternative service %s."
+msgstr "%s afegit al servei alternatiu %s."
+
+msgid "After"
+msgstr "Després"
+
+msgid "After event"
+msgstr "Després de l'esdeveniment"
+
+msgid "All"
+msgstr "Tot"
+
+msgid "All Channels"
+msgstr "Tots els canals"
+
+msgid ""
+"All Files of this Software are open source software; you can redistribute it "
+"and/or modify it under the terms of the GNU General Public License version 3 "
+"as published by the Free Software Foundation."
+msgstr ""
+"Tots els fitxers d'aquest software són de codi obert; pots redistribuir-ho "
+"i / o modificar-ho sota els termes de la Llicència Pública General GNU "
+"versió 3, publicada per la Free Software Foundation."
+
+msgid "All alternative services deleted."
+msgstr "S'han esborrat tots els serveis alternatius."
+
+msgid "Allow duplicates"
+msgstr "Permetre duplicats"
+
+#, python-format
+msgid "Alternative %s created failed."
+msgstr "Ha fallat la creació de %s alternatiu."
+
+msgid "Always"
+msgstr "Sempre"
+
+msgid "Answer is NO!"
+msgstr "La resposta és NO!"
+
+msgid "Answer is YES!"
+msgstr "La resposta és SÍ!"
+
+msgid "Any"
+msgstr "Qualsevol"
+
+msgid "Any day"
+msgstr "Qualsevol dia"
+
+msgid "Any service/recording"
+msgstr "Qualsevol servei/enregistrament"
+
+msgid "April"
+msgstr "Abril"
+
+msgid "Are you sure you want to copy this recording?"
+msgstr "Segur que vols copiar aquest enregistrament?"
+
+msgid "Are you sure you want to delete the selected bouquet?"
+msgstr "Segur que vols esborrar el bouquet seleccionat?"
+
+msgid "Are you sure you want to delete the selected item(s)?"
+msgstr "Segur que vols esborrar els elements seleccionats?"
+
+msgid "Are you sure you want to delete this AutoTimer?"
+msgstr "Segur que vols esborrar aquest programador automàtic?"
+
+msgid "Are you sure you want to delete this recording?"
+msgstr "Segur que vols esborrar aquest enregistrament?"
+
+msgid "Are you sure you want to delete this timer?"
+msgstr "Segur que vols esborrar aquest programador?"
+
+msgid "Are you sure you want to move this recording?"
+msgstr "Segur que vols moure aquest enregistrament?"
+
+msgid "Are you sure you want to rename this recording?"
+msgstr "Segur que vols canviar el nom d'aquest enregistrament?"
+
+msgid "Are you sure you want to restore from file?"
+msgstr "Segur que vols restablir des del fitxer?"
+
+msgid "Are you sure you want to start recording instantly?"
+msgstr "Segur que vols començar a enregistrar instantàniament?"
+
+msgid "Ask, default No"
+msgstr "Preguntar, per defecte No"
+
+msgid "Ask, default Yes"
+msgstr "Preguntar, per defecte Sí"
+
+msgid "Audio Encoding"
+msgstr "Codificació d'àudio"
+
+msgid "Audio PID (APID)"
+msgstr "PID d'àudio (APID)"
+
+msgid "Audio Track"
+msgstr "Pista d'àudio"
+
+msgid "August"
+msgstr "Agost"
+
+msgid "Authors"
+msgstr "Autors"
+
+msgid "Auto"
+msgstr "Automàtic"
+
+msgid "AutoPoll"
+msgstr "Enquesta automàtica"
+
+msgid "AutoTimer Edit"
+msgstr "Edició de programador automàtic"
+
+msgid "AutoTimer Settings"
+msgstr "Configuració de programador automàtic"
+
+msgid "AutoTimers"
+msgstr "Programadors automàtics"
+
+msgid "Autotimer Preview"
+msgstr "Previsualitzar programador automàtic"
+
+msgid "BER"
+msgstr "BER"
+
+msgid "Back"
+msgstr "Enrera"
+
+msgid "Background only"
+msgstr "Només en segon pla"
+
+msgid "Before"
+msgstr "Abans"
+
+msgid "Begin"
+msgstr "Iniciar"
+
+msgid "Begin of \"After event\" timespan"
+msgstr "Inici de l'interval de temps \"després de l'esdeveniment\""
+
+msgid "Beginning of timespan"
+msgstr "Inici de l'interval de temps"
+
+msgid "Bit Error Rate (BER)"
+msgstr "Taxa d'error de bits (BER)"
+
+msgid "Bookmark"
+msgstr "Preferit"
+
+msgid "Bookmarks"
+msgstr "Preferits"
+
+#, python-format
+msgid "Bouquet %s already exists."
+msgstr "El bouquet %s ja existeix."
+
+#, python-format
+msgid "Bouquet %s can not be moved."
+msgstr "El boquet %s no es pot moure."
+
+#, python-format
+msgid "Bouquet %s created."
+msgstr "S'ha creat el bouquet %s."
+
+#, python-format
+msgid "Bouquet %s deleted."
+msgstr "S'ha esborrat el bouquet %s."
+
+#, python-format
+msgid "Bouquet %s is locked."
+msgstr "El bouquet %s està bloquejat."
+
+#, python-format
+msgid "Bouquet %s is unlocked."
+msgstr "El boquet %s està desbloquejat."
+
+#, python-format
+msgid "Bouquet %s moved."
+msgstr "S'ha mogut el bouquet %s."
+
+#, python-format
+msgid "Bouquet %s removed failed, sevicerefence or mutable list is not valid."
+msgstr ""
+"Ha fallat la supressió del bouquet %s, la referència de servei o la llista "
+"mutable no són vàlids."
+
+#, python-format
+msgid "Bouquet %s removed failed."
+msgstr "Ha fallat l'eliminació del bouquet %s."
+
+msgid "Bouquet Editor"
+msgstr "Editor de bouquets"
+
+msgid "Bouquet name"
+msgstr "Nom del bouquet"
+
+msgid "Bouquet renamed successfully."
+msgstr "S'ha canviat el nom del bouquet correctament."
+
+msgid "Bouquet-settings were restored successfully"
+msgstr "La configuració de bouquets s'ha restablit amb èxit"
+
+msgid "BouquetEditor"
+msgstr "Editor de bouquets"
+
+msgid "Bouquetlist is not editable!"
+msgstr "La llista de bouquets no és editable!"
+
+msgid "Bouquets"
+msgstr "Bouquets"
+
+msgid "Box"
+msgstr "Descodificador"
+
+msgid "Box Control"
+msgstr "Control de descodificador"
+
+msgid "Box Info"
+msgstr "Informació de descodificador"
+
+msgid "Box uptime"
+msgstr "Temps de descodificador actiu"
+
+msgid "Brand"
+msgstr "Marca"
+
+msgid "Build"
+msgstr "Compilació"
+
+msgid "Cable"
+msgstr "Cable"
+
+msgid "Calendar Week"
+msgstr "Setmana natural"
+
+msgid "Cancel"
+msgstr "Cancel·lar"
+
+msgid "Cancelled"
+msgstr "Cancel·lat"
+
+msgid "Capacity"
+msgstr "Capacitat"
+
+msgid "Capture screenshot"
+msgstr "Capturar pantalla"
+
+msgid "Channel"
+msgstr "Canal"
+
+msgid "Channels"
+msgstr "Canals"
+
+msgid "Chipset"
+msgstr "Chipset"
+
+msgid "Cleanup Timers"
+msgstr "Netejar programadors"
+
+msgid "Close"
+msgstr "Tancar"
+
+msgid "Common Settings"
+msgstr "Paràmetres comuns"
+
+msgid "Config"
+msgstr "Configuració"
+
+#, python-format
+msgid "Conflicting Timer(s) detected! %s"
+msgstr "Programador(s) conflictiu(s) detectat(s)! %s"
+
+msgid "Contributors"
+msgstr "Col·laboradors"
+
+msgid "Control"
+msgstr "Control"
+
+msgid "Copy Recording"
+msgstr "Copiar enregistrament"
+
+#, python-format
+msgid "Could not add timer '%s'!"
+msgstr "No es pot afegir el programador '%s'!"
+
+#, python-format
+msgid "Could not find timer '%s' with given start and end time!"
+msgstr ""
+"No s'ha trobat el programador '%s' amb els temps d'inici i fi especificats!"
+
+msgid "Create bouquet from selection"
+msgstr "Crear bouquet mitjançant selecció"
+
+msgid "Current"
+msgstr "Actual"
+
+msgid "Current Event"
+msgstr "Esdeveniment actual"
+
+msgid "Currently recording"
+msgstr "Actualment enregistrant"
+
+msgid "Custom box name"
+msgstr "Nom personalitzat del descodificador"
+
+msgid "Custom offset"
+msgstr "Marge personalitzat"
+
+msgid "DHCP"
+msgstr "DHCP"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Date (newest)"
+msgstr "Data (més recents)"
+
+msgid "Date (oldest)"
+msgstr "Data (més antics)"
+
+msgid "December"
+msgstr "Desembre"
+
+msgid "Deep Standby"
+msgstr "Standby profund"
+
+msgid "Default"
+msgstr "Per defecte"
+
+msgid "Delay Standby"
+msgstr "Retardar standby"
+
+msgid "Delete"
+msgstr "Esborrar"
+
+msgid "Delete Bookmark"
+msgstr "Esborrar marcador"
+
+msgid "Delete Bouquet"
+msgstr "Esborrar bouquet"
+
+msgid "Delete Recording"
+msgstr "Esborrar enregistrament"
+
+msgid "Delete Timer"
+msgstr "Esborrar programador"
+
+msgid "Deleted"
+msgstr "Esborrat"
+
+msgid "Description"
+msgstr "Descripció"
+
+msgid "Device"
+msgstr "Dispositiu"
+
+msgid "Disable"
+msgstr "Desactivar"
+
+msgid "Disable Timer"
+msgstr "Desactivar programador"
+
+msgid "Disabled on conflict"
+msgstr "Desactivat quan hi ha conflicte"
+
+msgid "Display Mode"
+msgstr "Mode de visualització"
+
+msgid "Display duration (s)"
+msgstr "Duració de visualització (s)"
+
+msgid "Distro"
+msgstr "Distribució"
+
+msgid "Do you want to switch the receiver to this channel?"
+msgstr ""
+
+msgid "Dolby"
+msgstr "Dolby"
+
+msgid "Done"
+msgstr "Realitzat"
+
+msgid "Download"
+msgstr "Descarregar"
+
+msgid "Download playlist for"
+msgstr "Descarregar llista de reproducció per a"
+
+msgid "Drivers"
+msgstr "Controladors"
+
+msgid "Duration"
+msgstr "Duració"
+
+msgid "E"
+msgstr "E"
+
+msgid "EPG"
+msgstr "EPG"
+
+msgid "EPG encoding"
+msgstr "Codificació d'EPG"
+
+msgid "EPGRefresh"
+msgstr "Actualització d'EPG"
+
+msgid "ERROR: Cannot set SleepTimer while device is in Standby-Mode"
+msgstr ""
+"ERROR: No es pot configurar un programador de suspensió si el dispositiu "
+"està en mode standby"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Edit Recording"
+msgstr "Esborrar enregistrament"
+
+msgid "Edit Timer"
+msgstr "Editar programador"
+
+msgid "Editor"
+msgstr "Editor"
+
+msgid "Enable"
+msgstr "Activar"
+
+msgid "Enable Messages"
+msgstr "Activar missatges"
+
+msgid "Enable Timer"
+msgstr "Activar programador"
+
+msgid "Enable filtering"
+msgstr "Activar filtrat"
+
+msgid "Enable/Disable Screenshot on key press"
+msgstr "Activar/Desactivar captura de pantalla en prémer botó"
+
+msgid "Enabled"
+msgstr "Activat"
+
+msgid "Encrypted"
+msgstr "Codificat"
+
+msgid "End"
+msgstr "Fi"
+
+msgid "End of \"After event\" timespan"
+msgstr "Fi de l'interval de temps de \"després d'esdeveniment\""
+
+msgid "End of timespan"
+msgstr "Fi de l'interval de temps"
+
+msgid "Enter a name for the new bouquet"
+msgstr "Introdueix nom per al nou bouquet"
+
+msgid "Enter a name for the new marker"
+msgstr "Introdueix un nom per al nou marcador"
+
+msgid "Enter a name for this AutoTimer"
+msgstr "Introdueix un nom per a aquest programador automàtic"
+
+msgid "Enter path"
+msgstr "Introduir ruta"
+
+msgid "Enter text"
+msgstr "Introduir text"
+
+msgid "Enter the text to find in the EPG"
+msgstr "Introdueix el text a cercar a l'EPG"
+
+msgid "Error"
+msgstr "Error"
+
+msgid "Error parsing vps.xml"
+msgstr "Error en analitzar vps.xml"
+
+msgid "Error upload File"
+msgstr "Error en la pujada del fitxer"
+
+msgid "Error while preparing backup file."
+msgstr "Error durant la preparació del fitxer de còpia de seguretat."
+
+msgid "Error writing File"
+msgstr "Error en escriure al fitxer"
+
+#, python-format
+msgid "Error, %s does not exists, restore is not possible..."
+msgstr "Error, %s no existeix, el restabliment no és possible..."
+
+#, python-format
+msgid "Error, %s was not created with WebBouquetEditor..."
+msgstr "Error, %s no ha sigut creat amb WebBouquetEditor..."
+
+#, python-format
+msgid "Error, extract files from backup '%s'"
+msgstr "Error en extreure fitxers de la còpia de seguretat '%s'"
+
+#, python-format
+msgid "Error: Bouquet %s could not deleted, OSError."
+msgstr "Error: El bouquet %s no es pot esborrar. Error del sistema operatiu."
+
+msgid "Event not found"
+msgstr "No s'ha trobat l'esdeveniment"
+
+msgid "EventId not found"
+msgstr "No s'ha trobat l'identificador de l'esdeveniment"
+
+msgid "Every"
+msgstr "Cada"
+
+msgid "Exclude when"
+msgstr "Excloure quan"
+
+msgid "Execute \"After event\" during timespan"
+msgstr "Executar \"Després de l'esdeveniment\" durant l'interval de temps"
+
+msgid "Executing..."
+msgstr ""
+
+msgid "Export"
+msgstr "Exportar"
+
+msgid "Extras"
+msgstr "Extres"
+
+msgid "Fake Recording"
+msgstr "Enregistrament fals"
+
+msgid "Fastscan"
+msgstr "Escaneig ràpid"
+
+msgid "February"
+msgstr "Febrer"
+
+msgid "Find similar events"
+msgstr "Cercar esdeveniments similars"
+
+msgid "Firmware version"
+msgstr "Versió del firmware"
+
+msgid "Folders"
+msgstr "Carpetes"
+
+msgid "Force"
+msgstr "Forçar"
+
+msgid "Fr"
+msgstr "Div"
+
+msgid "Free"
+msgstr "Lliure"
+
+msgid "Free Memory"
+msgstr "Memòria lliure"
+
+msgid "Free space"
+msgstr "Espai lliure"
+
+msgid "Fri"
+msgstr "Div"
+
+msgid "Friday"
+msgstr "Divendres"
+
+msgid "From date"
+msgstr "Des de la data"
+
+msgid "Front processor version"
+msgstr "Versió del processador frontal"
+
+msgid "Full remote"
+msgstr "Comandament a distància complert"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "GUI version"
+msgstr "Versió de la interfície gràfica"
+
+msgid "Gateway"
+msgstr "Porta d'enllaç"
+
+msgid "Get mutable list for new created alternative failed!"
+msgstr "Ha fallat l'obtenció de llista mutable per la nova alternativa creada!"
+
+msgid "Get mutable list for new created bouquet failed!"
+msgstr "Ha fallat l'obtenció de la llista mutable per al nou bouquet!"
+
+msgid "HH:MM"
+msgstr "HH:MM"
+
+msgid "Hard disk model"
+msgstr "Model de disc dur"
+
+msgid "Hardware"
+msgstr "Maquinari"
+
+msgid "Hide full remote"
+msgstr "Ocultar comandament complert"
+
+msgid "High Resolution"
+msgstr "Alta resolució"
+
+msgid "Hold to drag"
+msgstr "Mantenir per arrossegar"
+
+msgid "Hour"
+msgstr "Hora"
+
+msgid "IPTV / URL name"
+msgstr "Nom d'IPTV / URL"
+
+msgid "IPv4 address"
+msgstr "Adreça IPv4"
+
+msgid "IPv4-only Python/Twisted"
+msgstr "IPv4-només Python/Twisted"
+
+msgid "IPv4-only kernel"
+msgstr "IPv4-només kernel"
+
+msgid "IPv6 address(es)"
+msgstr "Adreça/Adreces IPv6"
+
+msgid "Import"
+msgstr "Importar"
+
+msgid "Include description"
+msgstr "Incloure descripció"
+
+msgid "Include extended description"
+msgstr "Incloure descripció ampliada"
+
+msgid "Include short description"
+msgstr "Incloure descripció breu"
+
+msgid "Include when"
+msgstr "Incloure quan"
+
+msgid "Infinite Instant recording started"
+msgstr "Enregistrament instantani infinit iniciat"
+
+msgid "Info"
+msgstr "Informació"
+
+msgid "Information"
+msgstr "Informació"
+
+msgid "Inherit AutoTimer"
+msgstr "Heretar programador automàtic"
+
+msgid "Install Package"
+msgstr "Instal·lar paquet"
+
+msgid "Installed"
+msgstr "Instal·lat"
+
+msgid "Instant Record"
+msgstr "Enregistrament instantani"
+
+msgid "Instant record for current Event started"
+msgstr "Enregistrament instantani iniciat per a l'esdeveniment actual"
+
+msgid "Internal error!"
+msgstr "Error intern!"
+
+msgid "Internal flash memory"
+msgstr "Memòria flash interna"
+
+#, python-format
+msgid "Interval (in %s)"
+msgstr "Interval (en %s)"
+
+msgid "Interval (min.)"
+msgstr "Interval (en min.)"
+
+msgid "Interval (sec.)"
+msgstr "Interval (en seg.)"
+
+msgid "January"
+msgstr "Gener"
+
+msgid "Javascript Libraries"
+msgstr "Llibreries Javascript"
+
+msgid "July"
+msgstr "Juliol"
+
+msgid "June"
+msgstr "Juny"
+
+msgid "Just play"
+msgstr "Només reproduir"
+
+msgid "Kernel"
+msgstr "Versió de kernel"
+
+msgid "LCD"
+msgstr "LCD"
+
+msgid "LCD4Linux Setup"
+msgstr "Configuració de LCD4Linux"
+
+msgid "Label series"
+msgstr "Sèrie d'etiquetes"
+
+msgid "Last refresh"
+msgstr ""
+
+msgid "Legacy via port 8002"
+msgstr ""
+
+msgid "License"
+msgstr "Llicència"
+
+msgid "Link speed"
+msgstr "Velocitat d'enllaç"
+
+msgid "List of Timers has been cleaned"
+msgstr "S'ha netejat la llista de programadors"
+
+msgid "Loading..."
+msgstr "Carregant..."
+
+msgid "Location"
+msgstr "Ubicació"
+
+msgid "Locked"
+msgstr "Bloquejat"
+
+msgid "MAC address"
+msgstr "Adreça MAC"
+
+msgid "MB"
+msgstr "MB"
+
+msgid "Main"
+msgstr "Principal"
+
+msgid "Main memory"
+msgstr "Memòria principal"
+
+msgid "March"
+msgstr "Març"
+
+msgid "Margin"
+msgstr "Marge"
+
+msgid "Marker added."
+msgstr "Marcador afegit."
+
+msgid "Marker name"
+msgstr "Nom del marcador"
+
+msgid "Match text"
+msgstr "Coincidir amb el text"
+
+msgid "Max Days"
+msgstr "Màxim de dies"
+
+msgid "May"
+msgstr "Maig"
+
+msgid "Message sent successfully!"
+msgstr "El missatge s'ha enviat correctament!"
+
+msgid "Method"
+msgstr "Mètode"
+
+msgid "Minimal EPG list"
+msgstr "Llista d'EPG mínima"
+
+msgid "Minimal movie list"
+msgstr "Llista de pel·lícules mínima"
+
+msgid "Minimal timer list"
+msgstr "Llista de programadors mínima"
+
+msgid "Minute"
+msgstr "Minut"
+
+#, python-format
+msgid "Missing mandatory parameter '%s'"
+msgstr "Falta paràmetre obligatori '%s'"
+
+msgid "Missing request parameter: sRef"
+msgstr "Falta paràmetre de sol·licitud: sRef"
+
+msgid "Mo"
+msgstr "Dil"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Mon"
+msgstr "Dil"
+
+msgid "Monday"
+msgstr "Dilluns"
+
+msgid "Monthly"
+msgstr "Mensual"
+
+msgid "More"
+msgstr "Més"
+
+msgid "More details"
+msgstr "Més detalls"
+
+msgid "Mount point"
+msgstr "Punt de muntatge"
+
+msgid "Move Recording"
+msgstr "Moure enregistrament"
+
+msgid "Movie database for EPG"
+msgstr "Base de dades de pel·lícules per a EPG"
+
+msgid "Movielist"
+msgstr "Llista de pel·lícules"
+
+msgid "Movies"
+msgstr "Pel·lícules"
+
+msgid "Multi-Bouquet is not enabled!"
+msgstr "El bouquet múltiple no està activat!"
+
+msgid "MultiBoot Slots"
+msgstr ""
+
+msgid "MultiEPG"
+msgstr "MultiEPG"
+
+msgid "Mute/Unmute"
+msgstr "Silenciar/Deixar de silenciar"
+
+msgid "NCam Webinterface"
+msgstr "Interfície web de NCam"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Name (a-z)"
+msgstr "Nom (a-z)"
+
+msgid "Name (z-a)"
+msgstr "Nom (z-a)"
+
+msgid "Namespace"
+msgstr "Espai de nom"
+
+msgid "Network Interface"
+msgstr "Interfície de xarxa"
+
+msgid "Network Shares"
+msgstr "Comparticions de xarxa"
+
+msgid "Never"
+msgstr "Mai"
+
+msgid "New"
+msgstr "Nou"
+
+msgid "New Bookmark:"
+msgstr "Nou marcador:"
+
+msgid "New Name"
+msgstr "Nom nou"
+
+msgid "Next Event"
+msgstr "Esdeveniment següent"
+
+msgid "No"
+msgstr "No"
+
+msgid "No EPG data available."
+msgstr "No hi ha informació d'EPG disponible."
+
+msgid "No Parent Control Setup Pin given!"
+msgstr "Cap PIN per a configuració de control parental introduït!"
+
+msgid "No answer in time"
+msgstr "Sense resposta a temps"
+
+msgid "No bouquet given!"
+msgstr "Cap bouquet introduït!"
+
+msgid "No bouquet name given!"
+msgstr "Cap nom de bouquet introduït!"
+
+msgid "No current service given!"
+msgstr "Cap servei actual introduït!"
+
+msgid "No event found! Not recording!"
+msgstr "No s'ha trobat esdeveniment! No s'està enregistrant!"
+
+msgid "No free tuner available for this channel."
+msgstr ""
+
+msgid "No marker-name given!"
+msgstr "Cap nom de marcador introduït!"
+
+msgid "No matches were found in the EPG"
+msgstr "No s'han trobat coincidències a l'EPG"
+
+msgid "No matching Timer found"
+msgstr "No s'ha trobat un programador que coincideixi"
+
+msgid "No network connection"
+msgstr "No hi ha connexió a la xarxa"
+
+msgid "No new servicename given!"
+msgstr "Cap nom de servei nou introduït!"
+
+msgid "No position given!"
+msgstr "Cap posició introduïda!"
+
+msgid "No provider given!"
+msgstr "Cap proveïdor introduït!"
+
+msgid "No service given!"
+msgstr "Cap servei introduït!"
+
+msgid "No, cancel"
+msgstr "No, cancel·lar"
+
+msgid "None"
+msgstr "Cap"
+
+msgid "Nothing"
+msgstr "Res"
+
+msgid "Nothing playing."
+msgstr "No s'està reproduint res."
+
+msgid "Notify if Conflict"
+msgstr "Notificar si hi ha conflicte"
+
+msgid "Notify if Similar"
+msgstr "Notificar si hi ha un similar"
+
+msgid "November"
+msgstr "Novembre"
+
+msgid "Now"
+msgstr "Ara"
+
+msgid "Now/Next Columns"
+msgstr "Columnes d'Ara/Següent"
+
+msgid "Number of recordings remaining"
+msgstr "Quantitat d'enregistraments restants"
+
+msgid "ONID"
+msgstr "ONID"
+
+msgid "OSCam Webinterface"
+msgstr "Interfície web d'OSCam"
+
+msgid "OSD"
+msgstr "OSD"
+
+msgid "October"
+msgstr "Octubre"
+
+msgid "Offset after recording (mins)"
+msgstr "Marge després d'enregistrar (en min.)"
+
+msgid "Offset before recording (mins)"
+msgstr "Marge abans d'enregistrar (en min.)"
+
+msgid "On"
+msgstr "En"
+
+msgid "On any service"
+msgstr "En qualsevol servei"
+
+msgid "On same service"
+msgstr "En el mateix servei"
+
+msgid "Only match between dates"
+msgstr "Només coincidir entre dates"
+
+msgid "Only match during timespan"
+msgstr "Només coincidir durant l'interval de temps"
+
+msgid "Oops, no results matched your search"
+msgstr "Vaja, no hi ha resultats que coincideixin amb la teva cerca"
+
+msgid "Oops..."
+msgstr "Vaja..."
+
+msgid "Open Source Web Interface for Linux set-top box"
+msgstr "Interfície web de codi lliure per a receptors Linux"
+
+msgid "Open in new window"
+msgstr "Obrir en nova finestra"
+
+msgid "OpenWebif Browser Settings"
+msgstr "Configuració del navegador d'OpenWebif"
+
+msgid "OpenWebif Settings"
+msgstr "Configuració d'OpenWebif"
+
+msgid "OpenWebif url:"
+msgstr "URL d'OpenWebif:"
+
+msgid "Orbital Position"
+msgstr "Posició orbital"
+
+msgid "Override found with alternative service"
+msgstr "Anular trobat amb un servei alternatiu"
+
+msgid "PCR PID"
+msgstr "PID de PCR"
+
+msgid "PMT PID"
+msgstr "PID de PMT"
+
+msgid "Packages"
+msgstr "Paquets"
+
+msgid "Parent Control Setup Pin is wrong!"
+msgstr "PIN de configuració de control parental erroni!"
+
+msgid "Parent Control is not activated."
+msgstr "El control parental no està activat."
+
+msgid "Parse AutoTimer"
+msgstr "Analitzar programador automàtic"
+
+msgid "PiP"
+msgstr "PiP"
+
+msgid "Picture in Picture"
+msgstr "Picture in Picture"
+
+msgid "Picture in Picture (hidden)"
+msgstr "Picture in Picture (ocult)"
+
+msgid "Plain"
+msgstr "Senzill"
+
+msgid "Playback"
+msgstr "Reproducció"
+
+msgid "Playlist"
+msgstr "Llista de reproducció"
+
+msgid "Playlist format"
+msgstr "Format de llista de reproducció"
+
+msgid "Power Control"
+msgstr "Control d'energia"
+
+msgid "PowerTimer feature not available"
+msgstr "La funció de programador d'alimentació no està disponible"
+
+msgid "Preview"
+msgstr "Previsualitzar"
+
+msgid "Primetimes"
+msgstr "Prime Times"
+
+msgid "Process"
+msgstr "Processar"
+
+msgid "Provider"
+msgstr "Proveïdor"
+
+msgid "Providers"
+msgstr "Proveïdors"
+
+msgid "REC"
+msgstr "ENREGISTRAR"
+
+msgid "Radio"
+msgstr "Ràdio"
+
+msgid "Reboot Box"
+msgstr "Reiniciar descodificador"
+
+msgid "Receiver"
+msgstr "Receptor"
+
+msgid "Record a maximum of # times"
+msgstr "Enregistrar un màxim de x vegades"
+
+msgid "Recording"
+msgstr "Enregistrant"
+
+msgid "Recording Type"
+msgstr "Tipus d'enregistrament"
+
+msgid "Refresh"
+msgstr "Actualitzar"
+
+msgid "Refresh Timer"
+msgstr "Actualitzar programador"
+
+msgid "Refresh automatically every"
+msgstr "Actualitzar automàticament cada"
+
+msgid "Refresh now"
+msgstr "Actualitzar ara"
+
+msgid "Reload"
+msgstr "Recarregar"
+
+msgid "Remote"
+msgstr "Comandament"
+
+msgid "Remove Package"
+msgstr "Esborrar paquet"
+
+msgid "Remove filter"
+msgstr "Esborrar filtre"
+
+msgid "Rename"
+msgstr "Canviar de nom"
+
+msgid "Rename Bouquet"
+msgstr "Canviar bouquet de nom"
+
+msgid "Rename Recording"
+msgstr "Canviar gravació de nom"
+
+msgid "Repeated"
+msgstr "Repetit"
+
+msgid "Require description to be unique"
+msgstr "Requerir descripció per a ser únic"
+
+msgid "Reset"
+msgstr "Restablir"
+
+msgid "Reset count"
+msgstr "Restablir recompte"
+
+msgid "Restart GUI"
+msgstr "Reiniciar interfície gràfica"
+
+msgid "Restrict to bouquets"
+msgstr "Restringir a bouquets"
+
+msgid "Restrict to channels"
+msgstr "Restringir a canals"
+
+msgid "Root"
+msgstr "Arrel"
+
+msgid "Run Script"
+msgstr ""
+
+msgid "SLAAC"
+msgstr "SLAAC"
+
+msgid "SNR"
+msgstr "SNR"
+
+msgid "SRef"
+msgstr "SRef"
+
+msgid "Sa"
+msgstr "Dis"
+
+msgid "Safe mode"
+msgstr "Mode segur"
+
+msgid "Sat"
+msgstr "Dis"
+
+msgid "Satellites"
+msgstr "Satèl·lits"
+
+msgid "Satfinder"
+msgstr "Cercador de satèl·lits"
+
+msgid "Saturday"
+msgstr "Dissabte"
+
+msgid "Save"
+msgstr "Desar"
+
+#, fuzzy
+msgid "Saving..."
+msgstr "carregant"
+
+msgid "Screenshot"
+msgstr "Captura de pantalla"
+
+msgid "Script completed"
+msgstr ""
+
+msgid "Scripts"
+msgstr ""
+
+msgid "Search"
+msgstr "Cercar"
+
+msgid "Search CSFD"
+msgstr "Cercar en CSFD"
+
+msgid "Search EPG"
+msgstr "Cercar en EPG"
+
+msgid "Search IMDb"
+msgstr "Cercar en IMDb"
+
+msgid "Search KinoPoisk"
+msgstr "Cercar en KinoPoisk"
+
+msgid "Search TV Guide UK"
+msgstr "Cercar en TV Guide UK"
+
+msgid "Search by name, sd / hd / uhd, or provider"
+msgstr "Cercar per nom, sd/hd/uhd o proveïdor"
+
+msgid "Search strictness"
+msgstr "Rigorositat de la cerca"
+
+msgid "Search type"
+msgstr "Tipus de cerca"
+
+msgid "Select Directory"
+msgstr "Seleccionar directori"
+
+msgid "Select IPK file for upload"
+msgstr "Seleccionar IPK per pujar"
+
+msgid "Select..."
+msgstr "Seleccionar..."
+
+msgid "Send"
+msgstr "Enviar"
+
+msgid "Send Message"
+msgstr "Enviar missatge"
+
+msgid "Send a Message"
+msgstr "Enviar un missatge"
+
+msgid "September"
+msgstr "Setembre"
+
+msgid "Service"
+msgstr "Servei"
+
+#, python-format
+msgid "Service %s added."
+msgstr "Servei %s afegit."
+
+#, python-format
+msgid "Service %s already exists in bouquet %s."
+msgstr "El servei %s ja existeix al bouquet %s."
+
+#, python-format
+msgid "Service %s can not be removed."
+msgstr "El servei %s no es pot esborrar."
+
+#, python-format
+msgid "Service %s is locked."
+msgstr "El servei %s està bloquejat."
+
+#, python-format
+msgid "Service %s is unlocked."
+msgstr "El servei %s està desbloquejat."
+
+#, python-format
+msgid "Service %s moved."
+msgstr "S'ha mogut el servei %s."
+
+#, python-format
+msgid "Service %s removed from bouquet %s."
+msgstr "S'ha esborrat el servei %s del bouquet %s."
+
+#, python-format
+msgid "Service %s removed."
+msgstr "S'ha esborrat el servei %s."
+
+msgid "Service ID (SID)"
+msgstr "ID de servei (SID)"
+
+msgid "Service can not be moved."
+msgstr "El servei no es pot moure."
+
+msgid "Service can not be renamed."
+msgstr "No es pot canviar el nom del servei."
+
+msgid "Service is not an alternative."
+msgstr "El servei no és una alternativa."
+
+msgid "Service renamed successfully."
+msgstr "S'ha canviat el nom del servei correctament."
+
+msgid "Services"
+msgstr "Serveis"
+
+msgid "Serving stream"
+msgstr "Flux de serveis"
+
+msgid "Set maximum duration"
+msgstr "Establir duració màxima"
+
+msgid "Settings"
+msgstr "Configuració"
+
+msgid "Show Compact EPG List"
+msgstr ""
+
+msgid "Show Compact Timer List"
+msgstr ""
+
+msgid "Show EPG History"
+msgstr "Mostrar historial d'EPG"
+
+msgid "Show EPG for"
+msgstr "Mostrar EPG per a"
+
+msgid "Show Full OpenWebif"
+msgstr "Mostrar OpenWebif complert"
+
+msgid "Show IPTV channels in selection (eg. Autotimer)"
+msgstr ""
+"Mostrar canals d'IPTV a la selecció (per exemple, programador automàtic)"
+
+msgid "Show all packages"
+msgstr "Mostrar tots els paquets"
+
+msgid "Show box name in header"
+msgstr "Mostrar nom del descodificador a la capçalera"
+
+#, fuzzy
+msgid "Show description"
+msgstr "Descripció"
+
+msgid "Show details"
+msgstr "Mostrar detalls"
+
+msgid "Show full remote"
+msgstr "Veure comandament complert"
+
+msgid "Show in Extensions menu"
+msgstr "Mostrar al menú d'extensions"
+
+msgid "Show picon background"
+msgstr "Mostrar fons de picon"
+
+msgid "Show picons"
+msgstr "Mostrar picons"
+
+msgid "Show picons in channel list"
+msgstr "Mostar picons a la llista de canals"
+
+msgid "Show service type in channel list"
+msgstr "Mostar tipus de servei a la llista de canals"
+
+msgid "Shutdown"
+msgstr "Apagar"
+
+msgid "Shutdown after refresh."
+msgstr "Apagar després d'actualitzar."
+
+msgid "Signal Power (AGC)"
+msgstr "Potència del senyal (AGC)"
+
+msgid "Signal Quality (SNR DB)"
+msgstr "Qualitat del senyal (SNR DB)"
+
+msgid "Signal Quality (SNR)"
+msgstr "Qualitat del senyal (SNR)"
+
+msgid "Simulate"
+msgstr "Simular"
+
+msgid "Site and sources"
+msgstr "Lloc i fonts"
+
+msgid "Skins"
+msgstr "Skins"
+
+msgid "SleepTimer error"
+msgstr "Error de programador de suspensió"
+
+msgid "Sleeptimer has been disabled"
+msgstr "El programador de suspensió s'ha desactivat"
+
+msgid "Sleeptimer is disabled"
+msgstr "El programador de suspensió està desactivat"
+
+msgid "Sleeptimer is enabled"
+msgstr "El programador de suspensió està activat"
+
+#, python-format
+msgid "Sleeptimer set to %d minutes"
+msgstr "El programador de suspensió està configurat a %d minuts"
+
+msgid "Small remote layout"
+msgstr "Disposició de comandament petita"
+
+msgid "Software"
+msgstr "Software"
+
+msgid "Sorry this page is not yet implemented"
+msgstr "Ho sentim, aquesta pàgina encara no està implementada"
+
+msgid "Sort"
+msgstr "Ordenar"
+
+msgid "Spinner"
+msgstr "Spinner"
+
+msgid "Standby"
+msgstr "Standby"
+
+msgid "Start"
+msgstr "Iniciar"
+
+msgid "Start Instant Record"
+msgstr "Iniciar enregistrament instantani"
+
+msgid "Start time is after end time"
+msgstr "L'hora d'inici és després de l'hora de finalització"
+
+msgid "Start typing..."
+msgstr "Començar a teclejar..."
+
+msgid "State"
+msgstr "Estat"
+
+msgid "Storage"
+msgstr "Emmagatzematge"
+
+msgid "Stream"
+msgstr "Flux"
+
+msgid "Stream Clients"
+msgstr "Clients de flux"
+
+msgid "Su"
+msgstr "Diu"
+
+msgid "Subdirectories"
+msgstr "Subdirectoris"
+
+msgid "Subnet mask"
+msgstr "Màscara de subxarxa"
+
+msgid "Subservices"
+msgstr "Subserveis"
+
+msgid "Sun"
+msgstr "Diu"
+
+msgid "Sunday"
+msgstr "Diumenge"
+
+msgid "System OE"
+msgstr "Sistema OE"
+
+msgid "TB"
+msgstr "TB"
+
+msgid "TSID"
+msgstr "TSID"
+
+msgid "TV"
+msgstr "TV"
+
+msgid "TV Guide"
+msgstr "Guia de TV"
+
+msgid "TV Multi EPG"
+msgstr "Multi EPG de TV"
+
+msgid "Tags"
+msgstr "Etiquetes"
+
+msgid "Teletext"
+msgstr "Teletext"
+
+msgid "Teletext PID"
+msgstr "PID de Teletext"
+
+msgid "Television"
+msgstr "Televisió"
+
+msgid "Template Engine"
+msgstr "Template engine"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Terrestrial"
+msgstr "Terrestre"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Th"
+msgstr "Dij"
+
+#, python-format
+msgid "The parameter '%s' can't be empty"
+msgstr "El paràmetre '%s' no pot estar buit"
+
+msgid "The parameter 'command' must be a number"
+msgstr "El paràmetre 'ordre' ha de ser un número"
+
+#, python-format
+msgid "The timer '%s' has been %s successfully"
+msgstr "El programador '%s' ha sigut %s satisfactòriament"
+
+#, python-format
+msgid "The timer '%s' has been deleted successfully"
+msgstr "El programador '%s' s'ha eliminat satisfactòriament"
+
+#, python-format
+msgid "The timer '%s' now recorded! Not disabled!"
+msgstr "El programador '%s' ara s'ha enregistrat! No està desactivat!"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Theme mode"
+msgstr "Mode de tema"
+
+msgid "This service can not be added."
+msgstr "El servei no es pot afegir."
+
+msgid "Thu"
+msgstr "Dij"
+
+msgid "Thursday"
+msgstr "Dijous"
+
+msgid "Time"
+msgstr "Temps"
+
+msgid "Timeline"
+msgstr "Línia de temps"
+
+msgid "Timeout"
+msgstr "Temps d'espera"
+
+msgid "Timer"
+msgstr "Programador"
+
+#, python-format
+msgid "Timer '%s' added"
+msgstr "S'ha afegit el programador '%s'"
+
+#, python-format
+msgid "Timer '%s' already exists!"
+msgstr "El programador '%s' ja existeix!"
+
+#, python-format
+msgid "Timer '%s' changed"
+msgstr "S'ha canviat el programador '%s'"
+
+#, python-format
+msgid "Timer '%s' not enabled while Conflict"
+msgstr "El programador '%s' no s'ha activat durant el conflicte"
+
+#, python-format
+msgid "Timer '%s' not saved while Conflict"
+msgstr "El programador '%s' no s'ha desat durant el conflicte"
+
+msgid "Timer Added"
+msgstr "S'ha afegit el programador"
+
+msgid "Timer Conflict"
+msgstr "Conflicte entre programadors"
+
+msgid "Timer added"
+msgstr "S'ha afegit el programador"
+
+msgid "Timer conflict detected! Not recording!"
+msgstr "Detectat conflicte entre programadors! No s'està enregistrant!"
+
+msgid "Timer type"
+msgstr "Tipus de programador"
+
+msgid "TimerList has been saved"
+msgstr "S'ha desat la llista de programadors"
+
+msgid "Timerlist"
+msgstr "Llista de programadors"
+
+msgid "Timers"
+msgstr "Programadors"
+
+msgid "Title"
+msgstr "Títol"
+
+msgid "To date"
+msgstr "Fins a la data"
+
+msgid "Today"
+msgstr "Avui"
+
+msgid "Toggle Standby"
+msgstr "Commutar standby"
+
+msgid "Transcode"
+msgstr "Transcodificar"
+
+#, fuzzy
+msgid "Transcoding Mode"
+msgstr "Transcodificar"
+
+msgid "Translation to Spanish"
+msgstr "Traducció a l'espanyol"
+
+msgid "Try guessing"
+msgstr "Tractar d'encertar"
+
+msgid "Tu"
+msgstr "Dim"
+
+msgid "Tue"
+msgstr "Dim"
+
+msgid "Tuesday"
+msgstr "Dimarts"
+
+msgid "Tuner Number"
+msgstr "Número de sintonitzador"
+
+msgid "Tuner Signal"
+msgstr "Senyal del sintonitzador"
+
+msgid "Tuner Type"
+msgstr "Tipus de sintonitzador"
+
+msgid "Tuners"
+msgstr "Sintonitzadors"
+
+msgid "Type"
+msgstr "Tipus"
+
+#, python-format
+msgid "Unknown Volume command %s"
+msgstr "Ordre %s de volum desconeguda"
+
+#, python-format
+msgid "Unknown command: '%s'"
+msgstr "Ordre desconeguda: '%s'"
+
+msgid "Upcoming Events"
+msgstr "Pròxims esdeveniments"
+
+msgid "Update"
+msgstr "Actualitzar"
+
+msgid "Update Package"
+msgstr "Actualitzar paquet"
+
+msgid "Update from feed"
+msgstr "Actualitzar des de feed"
+
+msgid "Upgrade all packages"
+msgstr "Actualitzar tots els paquets"
+
+msgid "Upload File Error"
+msgstr "S'ha produït un error en pujar el fitxer"
+
+msgid "Upload package"
+msgstr "Pujar paquet"
+
+msgid "Uploaded Files"
+msgstr "Fitxers pujats"
+
+msgid "Use Channelname for screenshots"
+msgstr "Utilitzar nom de canal per a les captures de pantalla"
+
+msgid "Use a custom location"
+msgstr "Utilitzar una ubicació personalitzada"
+
+msgid "Use as PiP if possible"
+msgstr "Utilitzar com a PiP si és possible"
+
+msgid "Use classic interface"
+msgstr "Utilitzar interfície clàssica"
+
+msgid "Use custom box name"
+msgstr "Utilitzar nom personalitzat per al descodificador"
+
+msgid "Use modern design"
+msgstr "Utilitzar disseny modern"
+
+msgid "Use modern interface"
+msgstr "Utilitzar interfície moderna"
+
+msgid "VPS"
+msgstr "VPS"
+
+msgid "VPS plugin not found"
+msgstr "No s'ha trobat el plugin de VPS"
+
+msgid "Version"
+msgstr "Versió"
+
+msgid "Video"
+msgstr "Vídeo"
+
+msgid "Video Height"
+msgstr "Alçada de vídeo"
+
+msgid "Video PID (VPID)"
+msgstr "PID de vídeo (VPID)"
+
+msgid "Video Width"
+msgstr "Amplada de vídeo"
+
+msgid "Visibly"
+msgstr "Visiblement"
+
+msgid "Volume"
+msgstr "Volum"
+
+msgid "Volume Control"
+msgstr "Control de volum"
+
+msgid "W"
+msgstr "O"
+
+msgid "Waiting for answer ..."
+msgstr "Esperant reposta..."
+
+msgid "Wake Up"
+msgstr "Despertar"
+
+msgid "Wakeup"
+msgstr "Despertar"
+
+msgid "Warning"
+msgstr "Advertència"
+
+msgid "We"
+msgstr "Dimx"
+
+msgid "Web TV"
+msgstr "Web TV"
+
+msgid "Wed"
+msgstr "Dimx"
+
+msgid "Wednesday"
+msgstr "Dimecres"
+
+msgid "Weekly (Monday)"
+msgstr "Setmanal (Dilluns)"
+
+msgid "Weekly (Sunday)"
+msgstr "Setmanal (Diumenge)"
+
+msgid "Widescreen"
+msgstr "Pantalla panoràmica"
+
+msgid "Wizard"
+msgstr "Assistent"
+
+msgid "Would you like to save your changes?"
+msgstr "Vols desar els canvis?"
+
+#, python-format
+msgid "Wrong parameter format 'set=%s'. Use set=set15 "
+msgstr "Format 'set=%s' de paràmetre incorrecte. Utilitza set=set15"
+
+msgid "YYYY-MM-DD"
+msgstr "DD-MM-AAAA"
+
+msgid "Yes"
+msgstr "Sí"
+
+msgid "Yes/No"
+msgstr "Sí/No"
+
+msgid "Yesterday"
+msgstr "Ahir"
+
+msgid "Zap"
+msgstr "Zapejar"
+
+msgid "Zap & Record"
+msgstr "Zapejar i enregistrar"
+
+msgid "Zap before streaming"
+msgstr "Zapejar abans de streaming"
+
+msgid "Zap to"
+msgstr "Zapejar cap a"
+
+msgid "Zapped to"
+msgstr "S'ha zapejat cap a"
+
+msgid "any time"
+msgstr "qualsevol hora"
+
+msgid "auto"
+msgstr "automàtic"
+
+msgid "box_ip"
+msgstr "ip_receptor"
+
+msgid "case-insensitive"
+msgstr "no distingir entre majúscules i minúscules"
+
+msgid "case-sensitive"
+msgstr "distingir entre majúscules i minúscules"
+
+msgid "descramble and record ecm"
+msgstr "descodificar i enregistrar ecm"
+
+msgid "description contains"
+msgstr "la descripció conté"
+
+msgid "description match"
+msgstr "coincidència de descripció"
+
+msgid "disabled"
+msgstr "desactivat"
+
+msgid "do nothing"
+msgstr "no fer res"
+
+msgid "don't descramble, record ecm"
+msgstr "no descodificar, enregistrar ecm"
+
+msgid "error! Loading Page"
+msgstr "error! Carregant pàgina"
+
+msgid "exact title match"
+msgstr "coincidència de títol exacta"
+
+msgid "favourite desc match"
+msgstr "coincidència de descripció preferida"
+
+msgid "finished"
+msgstr "finalitzat"
+
+msgid "go to deep standby"
+msgstr "anar a standby profund"
+
+msgid "go to standby"
+msgstr "anar a standby"
+
+msgid "hour"
+msgstr "hora"
+
+msgid "kB"
+msgstr "kB"
+
+msgid "loading"
+msgstr "carregant"
+
+msgid "manual/disabled"
+msgstr "manual/desactivat"
+
+msgid "mins"
+msgstr "minuts"
+
+msgid "minute"
+msgstr "minut"
+
+msgid "no description available"
+msgstr "no hi ha descripció disponible"
+
+msgid "none/IPv4-only network"
+msgstr "cap/només xarxa IPv4"
+
+msgid "normal"
+msgstr "normal"
+
+msgid "on day"
+msgstr "entre dia"
+
+msgid "on weekday"
+msgstr "entre dia feiner"
+
+msgid "one two three four unknown command"
+msgstr "una dos tres quatre ordres desconegudes"
+
+msgid "partial title match"
+msgstr "coincidència de títol parcial"
+
+msgid "r/o"
+msgstr "r/o"
+
+msgid "r/w"
+msgstr "r/w"
+
+msgid "record"
+msgstr "enregistrar"
+
+msgid "regex match (experimental)"
+msgstr "coincidència de regex (experimental)"
+
+msgid "running"
+msgstr "en funcionament"
+
+msgid "seconds"
+msgstr "segons"
+
+msgid "select bouquets"
+msgstr "seleccionar bouquets"
+
+msgid "select channels"
+msgstr "seleccionar canals"
+
+msgid "select tags"
+msgstr "seleccionar etiquetes"
+
+msgid "short description contains"
+msgstr "la descripció breu conté"
+
+msgid "short description match"
+msgstr "coincidència en descripció breu"
+
+msgid "standard"
+msgstr "estàndard"
+
+msgid "static"
+msgstr "estàtic"
+
+msgid "this service is protected by a parental control pin"
+msgstr "aquest servei està protegit per un PIN de control parental"
+
+msgid "title contains"
+msgstr "el títol conté"
+
+msgid "title ends with"
+msgstr "el títol finalitza amb"
+
+msgid "title or description match"
+msgstr "coincidència en títol o descripció"
+
+msgid "title or short description match"
+msgstr "coincidència en títol o descripció breu"
+
+msgid "title starts with"
+msgstr "el títol comença amb"
+
+msgid "transcoded"
+msgstr "transcodificat"
+
+#, python-format
+msgid "type %s is not a number"
+msgstr "el tipus %s no és un número"
+
+msgid "unknown"
+msgstr "desconegut"
+
+msgid "using"
+msgstr "utilitzant"
+
+msgid "via"
+msgstr "a través de"
+
+msgid "waiting"
+msgstr "esperant"
+
+msgid "weekday"
+msgstr "dia feiner"
+
+msgid "weekend"
+msgstr "cap de setmana"
+
+msgid "wrong filetype"
+msgstr "tipus de fitxer incorrecte"
+
+msgid "zap"
+msgstr "zapejar"
+
+msgid "Add service name to stream information"
+msgstr "Afegir nom de servei a la informació d'emissió"
+
+msgid "Allow IPK Upload"
+msgstr "Permetre pujada d'IPK"
+
+msgid "Debug - Display Tracebacks in browser"
+msgstr "Depuració: mostrar traces a l'explorador"
+
+msgid "Disable remote access for user root"
+msgstr "Desactivar accés remot per a l'usuari root"
+
+msgid "Enable Authentication for streaming"
+msgstr "Habilitar autenticació per a streaming"
+
+msgid "Enable HTTP Authentication"
+msgstr "Activar autenticació HTTP"
+
+msgid "Enable HTTPS"
+msgstr "Activar HTTPS"
+
+msgid "Enable HTTPS Authentication"
+msgstr "Activar autenticació HTTPS"
+
+msgid "Enable Parental Control"
+msgstr "Activar control parental"
+
+msgid "Enable access from VPNs"
+msgstr "Activar accés des de VPNs"
+
+msgid "HTTP port"
+msgstr "Port HTTP"
+
+msgid "HTTPS port"
+msgstr "Port HTTPS"
+
+msgid "OpenWebInterface Enabled"
+msgstr "OpenWebInterface activat"
+
+msgid "OpenWebif Configuration"
+msgstr "Configuració d'OpenWebif"
+
+msgid "Playback IPTV Streams in browser"
+msgstr "Reproduir fluxos IPTV al navegador"
+
+msgid "Require client cert for HTTPS"
+msgstr "Requerir certificat de client per a HTTPS"
+
+msgid "Streaming port"
+msgstr "Port de streaming"
+
+msgid "Use custom Color"
+msgstr "Utilitzar color personalitzat"
+
+msgid "Without auth only local access is allowed!"
+msgstr "Sense autorització, només es permet l'accés local!"

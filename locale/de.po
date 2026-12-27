@@ -1,0 +1,2179 @@
+# jbleyel <jbleyel@gmx.net>, 2021, 2022, 2023, 2026.
+# Ettore Atalan <atalanttore@googlemail.com>, 2023.
+# T-Rex <t-rex@t.pl>, 2023.
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenWebif\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-11 14:04+0200\n"
+"PO-Revision-Date: 2026-10-11 13:12+0000\n"
+"Last-Translator: jbleyel <jbleyel@gmx.net>\n"
+"Language-Team: German <https://hosted.weblate.org/projects/e2openplugin-"
+"openwebif/e2openplugin-openwebif/de/>\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.10.1.dev0\n"
+"X-Poedit-Basepath: .\n"
+"X-Poedit-SearchPath-0: ../plugin\n"
+
+#, python-format
+msgid "%02d.%02d."
+msgstr "%02d.%02d."
+
+#, python-format
+msgid "%02d.%02d.%d"
+msgstr "%02d.%02d.%d"
+
+#, python-format
+msgid "%02d:%02d"
+msgstr "%02d:%02d"
+
+msgid "%d.%m.%Y"
+msgstr "%d.%m.%Y"
+
+msgid "%d.%m.%Y %H:%M"
+msgstr "%d.%m.%Y %H:%M"
+
+#, python-format
+msgid "%s %02d.%02d."
+msgstr "%s %02d.%02d."
+
+#, python-format
+msgid "%s %02d.%02d.%d"
+msgstr "%s %02d.%02d.%d"
+
+#, python-format
+msgid "%s %s is locked."
+msgstr "%s %s ist gesperrt."
+
+#, python-format
+msgid "%s / %s"
+msgstr "%s / %s"
+
+#, python-format
+msgid "%s Style"
+msgstr "%s Stil"
+
+#, python-format
+msgid "%s free / %s total"
+msgstr "%s frei / %s insgesamt"
+
+msgid "(Press 'shift' and click to 'hold')"
+msgstr "(Umschalttaste+Klick für langen Tastendruck)"
+
+msgid "(in minutes)"
+msgstr "(In Minuten)"
+
+msgid "<Current movie list location>"
+msgstr "<Aktuelles Filmverzeichnis>"
+
+msgid "<Default movie location>"
+msgstr "<Standard Filmverzeichnis>"
+
+msgid "<Last timer location>"
+msgstr "<Letztes Timerverzeichnis>"
+
+msgid "A filename is required"
+msgstr "Bitte den Dateinamen angeben"
+
+msgid "A value is required"
+msgstr "Sie müssen etwas schreiben!"
+
+msgid "AGC"
+msgstr "AGC"
+
+msgid "About"
+msgstr "Über"
+
+msgid "Add"
+msgstr "Hinzufügen"
+
+msgid "Add  AutoTimer  to tags"
+msgstr "\"AutoTimer\" als Markierung zufügen"
+
+msgid "Add AutoTimer name to tags"
+msgstr "Name als Markierung zufügen"
+
+msgid "Add Bouquet"
+msgstr "Bouquet hinzufügen"
+
+msgid "Add IPTV/URL"
+msgstr "IPTV URL hinzufügen"
+
+msgid "Add Marker"
+msgstr "Marker hinzufügen"
+
+msgid "Add Spacer"
+msgstr "Spacer hinzufügen"
+
+msgid "Add a timer"
+msgstr "Timer hinzufügen"
+
+msgid "Add a zap timer"
+msgstr "Umschalttimer anlegen"
+
+msgid "Add an AutoTimer"
+msgstr "AutoTimer anlegen"
+
+msgid "Add channel(s) as alternate"
+msgstr "Sender als Alternative(n) hinzufügen"
+
+msgid "Add filters"
+msgstr "Filter hinzufügen"
+
+msgid "Add selection to bouquet"
+msgstr "Sender zum Bouquet hinzufügen"
+
+msgid "Add similar on conflict"
+msgstr "Bei Konflikt ähnliche Sendungen zufügen"
+
+msgid "Add tags to recordings"
+msgstr "Tags zu Aufnahmen hinzufügen"
+
+#, python-format
+msgid "Added %s to alternative service %s."
+msgstr "%s zu Alternativen Service %s hinzugefügt."
+
+#, fuzzy
+msgid "After"
+msgstr "Nach der Aufnahme"
+
+msgid "After event"
+msgstr "Nach der Aufnahme"
+
+msgid "All"
+msgstr "Alles"
+
+msgid "All Channels"
+msgstr "Alle Sender"
+
+msgid ""
+"All Files of this Software are open source software; you can redistribute it "
+"and/or modify it under the terms of the GNU General Public License version 3 "
+"as published by the Free Software Foundation."
+msgstr ""
+"Alle Dateien dieser Software sind Open-Source. Sie dürfen sie weiterbenutzen "
+"oder modifizieren unter der Beachtung der GNU General Public License Version "
+"3, die bei der Free Software Foundation veröffentlicht wurde."
+
+msgid "All alternative services deleted."
+msgstr "Alle alternativen wurden gelöscht."
+
+msgid "Allow duplicates"
+msgstr "Erlaube Duplikate"
+
+#, python-format
+msgid "Alternative %s created failed."
+msgstr "Alternative %s konnte nicht erstellt werden."
+
+msgid "Always"
+msgstr "Immer"
+
+msgid "Answer is NO!"
+msgstr "Antwort lautet NEIN!"
+
+msgid "Answer is YES!"
+msgstr "Antwort lautet JA!"
+
+msgid "Any"
+msgstr "Jeder"
+
+msgid "Any day"
+msgstr "Jeden Tag"
+
+msgid "Any service/recording"
+msgstr "Service/Aufnahme beliebig"
+
+msgid "April"
+msgstr "April"
+
+msgid "Are you sure you want to copy this recording?"
+msgstr "Soll die Aufnahme kopiert werden?"
+
+msgid "Are you sure you want to delete the selected bouquet?"
+msgstr "Wollen Sie folgendes Bouquet wirklich löschen?"
+
+msgid "Are you sure you want to delete the selected item(s)?"
+msgstr "Wollen Sie nachfolgende(n) Sender wirklich löschen?"
+
+msgid "Are you sure you want to delete this AutoTimer?"
+msgstr "Soll der Autotimer gelöscht werden?"
+
+msgid "Are you sure you want to delete this recording?"
+msgstr "Soll die Aufnahme gelöscht werden?"
+
+msgid "Are you sure you want to delete this timer?"
+msgstr "Soll der Timer gelöscht werden?"
+
+msgid "Are you sure you want to move this recording?"
+msgstr "Soll die Aufnahme verschoben werden?"
+
+msgid "Are you sure you want to rename this recording?"
+msgstr "Wirklich Aufnahme umbenennen?"
+
+msgid "Are you sure you want to restore from file?"
+msgstr "Wollen Sie diese Datei wirklich importieren?"
+
+msgid "Are you sure you want to start recording instantly?"
+msgstr "Wirklich Sofortaufnahme starten?"
+
+msgid "Ask, default No"
+msgstr "Nachfrage mit Standard Nein"
+
+msgid "Ask, default Yes"
+msgstr "Nachfrage mit Standard Ja"
+
+msgid "Audio Encoding"
+msgstr "Audio Encodierung"
+
+msgid "Audio PID (APID)"
+msgstr "Audio PID (APID)"
+
+msgid "Audio Track"
+msgstr "Audiospur"
+
+msgid "August"
+msgstr "August"
+
+msgid "Authors"
+msgstr "Autoren"
+
+msgid "Auto"
+msgstr "Automatisch"
+
+msgid "AutoPoll"
+msgstr "AutoPoll"
+
+msgid "AutoTimer Edit"
+msgstr "AutoTimer bearbeiten"
+
+msgid "AutoTimer Settings"
+msgstr "AutoTimer-Einstellungen"
+
+msgid "AutoTimers"
+msgstr "AutoTimer-Liste"
+
+msgid "Autotimer Preview"
+msgstr "AutoTimer-Vorschau"
+
+msgid "BER"
+msgstr "BER"
+
+msgid "Back"
+msgstr "Zurück"
+
+msgid "Background only"
+msgstr "Nur im Hintergrund"
+
+msgid "Before"
+msgstr "Bevor"
+
+msgid "Begin"
+msgstr "Beginn"
+
+msgid "Begin of \"After event\" timespan"
+msgstr "Beginn der \"nach der Aufnahme\" Zeitspanne"
+
+msgid "Beginning of timespan"
+msgstr "Anfang der Zeitspanne"
+
+msgid "Bit Error Rate (BER)"
+msgstr "Bit Error Rate (BER)"
+
+msgid "Bookmark"
+msgstr "Bookmark"
+
+msgid "Bookmarks"
+msgstr "Bookmarks"
+
+#, python-format
+msgid "Bouquet %s already exists."
+msgstr "Bouquet %s existiert schon."
+
+#, python-format
+msgid "Bouquet %s can not be moved."
+msgstr "Bouquet %s kann nicht entfernt werden."
+
+#, python-format
+msgid "Bouquet %s created."
+msgstr "Bouquet %s erstellt."
+
+#, python-format
+msgid "Bouquet %s deleted."
+msgstr "Bouquet %s gelöscht."
+
+#, python-format
+msgid "Bouquet %s is locked."
+msgstr "Bouquet %s ist gesperrt."
+
+#, python-format
+msgid "Bouquet %s is unlocked."
+msgstr "Bouquet %s ist entsperrt."
+
+#, python-format
+msgid "Bouquet %s moved."
+msgstr "Bouquet %s verschoben."
+
+#, python-format
+msgid "Bouquet %s removed failed, sevicerefence or mutable list is not valid."
+msgstr ""
+"Bouquet %s entfernen fehlgeschlagen, Service-Referenz oder Liste ist "
+"ungültig."
+
+#, python-format
+msgid "Bouquet %s removed failed."
+msgstr "Bouquet %s entfernen fehlgeschlagen."
+
+msgid "Bouquet Editor"
+msgstr "Bouquet-Editor"
+
+msgid "Bouquet name"
+msgstr "Name des Bouquets"
+
+msgid "Bouquet renamed successfully."
+msgstr "Bouquet erfolgreich umbenannt."
+
+msgid "Bouquet-settings were restored successfully"
+msgstr "Bouquet-Settings erfolgreich wiederhergestellt"
+
+msgid "BouquetEditor"
+msgstr "Bouquet-Editor"
+
+msgid "Bouquetlist is not editable!"
+msgstr "Bouquetliste nicht editierbar!"
+
+msgid "Bouquets"
+msgstr "Bouquets"
+
+msgid "Box"
+msgstr "Receiver"
+
+msgid "Box Control"
+msgstr "Systemfunktionen"
+
+msgid "Box Info"
+msgstr "Receiver-Informationen"
+
+msgid "Box uptime"
+msgstr "Receiver-Laufzeit"
+
+msgid "Brand"
+msgstr "Marke"
+
+msgid "Build"
+msgstr "Build"
+
+msgid "Cable"
+msgstr "Kabel"
+
+msgid "Calendar Week"
+msgstr "Kalenderwoche"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Cancelled"
+msgstr "Abgebrochen"
+
+msgid "Capacity"
+msgstr "Kapazität"
+
+msgid "Capture screenshot"
+msgstr "Bildschirmfoto"
+
+msgid "Channel"
+msgstr "Kanal"
+
+msgid "Channels"
+msgstr "Kanäle"
+
+msgid "Chipset"
+msgstr "Chipsatz"
+
+msgid "Cleanup Timers"
+msgstr "Timer aufräumen"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "Common Settings"
+msgstr "Allgemeine Einstellungen"
+
+msgid "Config"
+msgstr ""
+
+#, python-format
+msgid "Conflicting Timer(s) detected! %s"
+msgstr "Timerkonflikt(e) gefunden! %s"
+
+msgid "Contributors"
+msgstr "Mitwirkende"
+
+msgid "Control"
+msgstr "Steuerung"
+
+msgid "Copy Recording"
+msgstr "Aufnahme kopieren"
+
+#, python-format
+msgid "Could not add timer '%s'!"
+msgstr "Timer '%s' konnte nicht zugefügt werden!"
+
+#, python-format
+msgid "Could not find timer '%s' with given start and end time!"
+msgstr "Timer '%s' mit angegebener Start-/Endzeit nicht gefunden!"
+
+msgid "Create bouquet from selection"
+msgstr "Anbieter als neues Bouquet hinzufügen"
+
+msgid "Current"
+msgstr "Aktuell"
+
+msgid "Current Event"
+msgstr "Aktuelle Sendung"
+
+msgid "Currently recording"
+msgstr "Aktuelle Aufnahme"
+
+msgid "Custom box name"
+msgstr "Eigener Boxname"
+
+msgid "Custom offset"
+msgstr "Angepasster Vor- und Nachlauf"
+
+msgid "DHCP"
+msgstr "DHCP"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Date (newest)"
+msgstr "Datum (neustes)"
+
+msgid "Date (oldest)"
+msgstr "Datum (ältestes)"
+
+msgid "December"
+msgstr "Dezember"
+
+msgid "Deep Standby"
+msgstr "Ausschalten"
+
+msgid "Default"
+msgstr "Standard"
+
+msgid "Delay Standby"
+msgstr "Standby-Verzögerung"
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Delete Bookmark"
+msgstr "Favorit löschen"
+
+msgid "Delete Bouquet"
+msgstr "Bouquet löschen"
+
+msgid "Delete Recording"
+msgstr "Aufnahme löschen"
+
+msgid "Delete Timer"
+msgstr "Timer löschen"
+
+msgid "Deleted"
+msgstr "Gelöscht"
+
+msgid "Description"
+msgstr "Beschreibung"
+
+msgid "Device"
+msgstr ""
+
+#, fuzzy
+msgid "Disable"
+msgstr "deaktiviert"
+
+msgid "Disable Timer"
+msgstr "Timer deaktivieren"
+
+msgid "Disabled on conflict"
+msgstr "Deaktiveren bei Konflikt"
+
+msgid "Display Mode"
+msgstr "Anzeigemodus"
+
+msgid "Display duration (s)"
+msgstr "Anzeigedauer (s)"
+
+msgid "Distro"
+msgstr "Distribution"
+
+msgid "Do you want to switch the receiver to this channel?"
+msgstr ""
+
+msgid "Dolby"
+msgstr "Dolby"
+
+msgid "Done"
+msgstr "Fertig"
+
+msgid "Download"
+msgstr "Herunterladen von"
+
+msgid "Download playlist for"
+msgstr "Herunterladen der Wiedergabeliste für"
+
+msgid "Drivers"
+msgstr "Treiber"
+
+msgid "Duration"
+msgstr "Dauer"
+
+msgid "E"
+msgstr "O"
+
+msgid "EPG"
+msgstr "EPG"
+
+msgid "EPG encoding"
+msgstr "Zeichensatz des EPG"
+
+msgid "EPGRefresh"
+msgstr "EPGRefresh"
+
+msgid "ERROR: Cannot set SleepTimer while device is in Standby-Mode"
+msgstr "FEHLER: SleepTimer im Standby nicht verfügbar"
+
+msgid "Edit"
+msgstr "Bearbeiten"
+
+msgid "Edit Recording"
+msgstr "Aufnahme bearbeiten"
+
+msgid "Edit Timer"
+msgstr "Timer bearbeiten"
+
+msgid "Editor"
+msgstr "Editor"
+
+#, fuzzy
+msgid "Enable"
+msgstr "Aktiviert"
+
+msgid "Enable Messages"
+msgstr "Nachrichten anzeigen"
+
+msgid "Enable Timer"
+msgstr "Timer aktivieren"
+
+msgid "Enable filtering"
+msgstr "Filter einschalten"
+
+msgid "Enable/Disable Screenshot on key press"
+msgstr "Aktivieren/Deaktivieren Screenshot bei Tastendruck"
+
+msgid "Enabled"
+msgstr "Aktiviert"
+
+msgid "Encrypted"
+msgstr "Verschlüsselt"
+
+msgid "End"
+msgstr "Ende"
+
+msgid "End of \"After event\" timespan"
+msgstr "Ende der \"nach der Aufnahme\" Zeitspanne"
+
+msgid "End of timespan"
+msgstr "Ende der Zeitspanne"
+
+msgid "Enter a name for the new bouquet"
+msgstr "Neuen Namen des Bouquets eingeben"
+
+msgid "Enter a name for the new marker"
+msgstr "Neuen Namen des Markers eingeben"
+
+msgid "Enter a name for this AutoTimer"
+msgstr "Neuen Namen des Autotimers eingeben"
+
+msgid "Enter path"
+msgstr "Pfad eingeben"
+
+msgid "Enter text"
+msgstr "Text Eingeben"
+
+msgid "Enter the text to find in the EPG"
+msgstr "Eingabe text zur Suche in EPG"
+
+msgid "Error"
+msgstr "Fehler"
+
+msgid "Error parsing vps.xml"
+msgstr "Fehler beim Parsen von 'vps.xml'"
+
+msgid "Error upload File"
+msgstr "Fehler beim Upload"
+
+msgid "Error while preparing backup file."
+msgstr "Fehler bei der Vorbereitung zum Backup."
+
+msgid "Error writing File"
+msgstr "Fehler beim Schreiben"
+
+#, python-format
+msgid "Error, %s does not exists, restore is not possible..."
+msgstr "Fehler: %s existiert nicht. Wiederherstellung nicht möglich."
+
+#, python-format
+msgid "Error, %s was not created with WebBouquetEditor..."
+msgstr "Fehler: %s wurde nicht mit WebBouquetEditor erstellt."
+
+#, python-format
+msgid "Error, extract files from backup '%s'"
+msgstr ""
+
+#, python-format
+msgid "Error: Bouquet %s could not deleted, OSError."
+msgstr "Fehler: Bouquet %s kann nicht gelöscht werden, OSError."
+
+msgid "Event not found"
+msgstr "Event nicht gefunden"
+
+msgid "EventId not found"
+msgstr "EventID nicht gefunden"
+
+msgid "Every"
+msgstr "Jeden"
+
+msgid "Exclude when"
+msgstr "Enthält nicht"
+
+msgid "Execute \"After event\" during timespan"
+msgstr "Zeitspanne für \"nach der Aufnahme\""
+
+msgid "Executing..."
+msgstr "Ausführen…"
+
+msgid "Export"
+msgstr "Exportieren"
+
+msgid "Extras"
+msgstr "Extras"
+
+msgid "Fake Recording"
+msgstr "Scheinaufnahme"
+
+msgid "Fastscan"
+msgstr "Fastscan"
+
+msgid "February"
+msgstr "Februar"
+
+msgid "Find similar events"
+msgstr "Suche ähnliche Sendungen"
+
+msgid "Firmware version"
+msgstr "Firmware-Version"
+
+msgid "Folders"
+msgstr "Verzeichnisse"
+
+msgid "Force"
+msgstr "Erzwingen"
+
+msgid "Fr"
+msgstr "Fr"
+
+msgid "Free"
+msgstr "Frei"
+
+msgid "Free Memory"
+msgstr "Freier Speicher"
+
+msgid "Free space"
+msgstr "Freier Speicher"
+
+msgid "Fri"
+msgstr "Fr"
+
+msgid "Friday"
+msgstr "Freitag"
+
+msgid "From date"
+msgstr "Ausführung nicht nach"
+
+msgid "Front processor version"
+msgstr "Frontprozessor-Version"
+
+msgid "Full remote"
+msgstr "Vollständige Fernbedienung"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "GUI version"
+msgstr "GUI Version"
+
+msgid "Gateway"
+msgstr "Gateway"
+
+msgid "Get mutable list for new created alternative failed!"
+msgstr ""
+"Das Erhalten der Variablen Liste für die neu erstellte Alternative "
+"fehlgeschlagen!"
+
+msgid "Get mutable list for new created bouquet failed!"
+msgstr ""
+"Das Erhalten der Variablen Liste für das neu erstellte Bouquet "
+"fehlgeschlagen!"
+
+msgid "HH:MM"
+msgstr "HH:MM"
+
+msgid "Hard disk model"
+msgstr "Festplattenmodell"
+
+msgid "Hardware"
+msgstr "Hardware"
+
+msgid "Hide full remote"
+msgstr "Vollständige Fernbedienung ausblenden"
+
+msgid "High Resolution"
+msgstr "Hohe Auflösung"
+
+msgid "Hold to drag"
+msgstr "Halten zum Verschieben"
+
+msgid "Hour"
+msgstr "Stunde"
+
+msgid "IPTV / URL name"
+msgstr "IPTV / URL Name"
+
+msgid "IPv4 address"
+msgstr "IPv4-Adresse"
+
+msgid "IPv4-only Python/Twisted"
+msgstr "Python/Twisted ohne IPv6-Unterstützung"
+
+msgid "IPv4-only kernel"
+msgstr "Kernel ohne IPv6-Unterstützung"
+
+msgid "IPv6 address(es)"
+msgstr "IPv6-Adresse(n)"
+
+msgid "Import"
+msgstr "Importieren"
+
+msgid "Include description"
+msgstr "Beschreibung einbeziehen"
+
+msgid "Include extended description"
+msgstr "Lange Beschreibung einbeziehen"
+
+msgid "Include short description"
+msgstr "Kurzbeschreibung einbeziehen"
+
+msgid "Include when"
+msgstr "Enthält"
+
+msgid "Infinite Instant recording started"
+msgstr "Unbegrenzte Sofortaufnahme gestartet"
+
+msgid "Info"
+msgstr "Informationen"
+
+msgid "Information"
+msgstr "Information"
+
+msgid "Inherit AutoTimer"
+msgstr "Sender aus AutoTimern übernehmen"
+
+msgid "Install Package"
+msgstr "Installiere Paket"
+
+msgid "Installed"
+msgstr "Installiert"
+
+msgid "Instant Record"
+msgstr "Sofortaufnahme"
+
+msgid "Instant record for current Event started"
+msgstr "Sofortaufnahme für aktuelle Sendung gestartet"
+
+msgid "Internal error!"
+msgstr "Interner Fehler!"
+
+msgid "Internal flash memory"
+msgstr "Interner Flashspeicher"
+
+#, python-format
+msgid "Interval (in %s)"
+msgstr "Intervall (in %s)"
+
+msgid "Interval (min.)"
+msgstr "Intervall (Min.)"
+
+msgid "Interval (sec.)"
+msgstr "Intervall (Sek.)"
+
+msgid "January"
+msgstr "Januar"
+
+msgid "Javascript Libraries"
+msgstr "Javascript-Bibliothek"
+
+msgid "July"
+msgstr "Juli"
+
+msgid "June"
+msgstr "Juni"
+
+msgid "Just play"
+msgstr "Umschalttimer"
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "LCD"
+msgstr "LCD"
+
+msgid "LCD4Linux Setup"
+msgstr "LCD4Linux-Einstellungen"
+
+msgid "Label series"
+msgstr ""
+
+msgid "Last refresh"
+msgstr "Letzte Auffrischung"
+
+msgid "Legacy via port 8002"
+msgstr ""
+
+msgid "License"
+msgstr "Lizenz"
+
+msgid "Link speed"
+msgstr "Verbindungsgeschwindigkeit"
+
+msgid "List of Timers has been cleaned"
+msgstr "Timerliste wurde aufgeräumt"
+
+msgid "Loading..."
+msgstr "Laden…"
+
+msgid "Location"
+msgstr "Ort"
+
+msgid "Locked"
+msgstr "Gesperrt"
+
+msgid "MAC address"
+msgstr "MAC-Adresse"
+
+msgid "MB"
+msgstr "MB"
+
+msgid "Main"
+msgstr "Hauptmenü"
+
+msgid "Main memory"
+msgstr "Hauptspeicher"
+
+msgid "March"
+msgstr "März"
+
+msgid "Margin"
+msgstr ""
+
+msgid "Marker added."
+msgstr "Marker hinzugefügt."
+
+msgid "Marker name"
+msgstr "Name des Markers"
+
+msgid "Match text"
+msgstr "Finde in Titel"
+
+msgid "Max Days"
+msgstr "Max. Anzahl Tage"
+
+msgid "May"
+msgstr "Mai"
+
+msgid "Message sent successfully!"
+msgstr "Nachricht erfolgreich verschickt!"
+
+msgid "Method"
+msgstr "Methode"
+
+msgid "Minimal EPG list"
+msgstr "Minimale EPG Liste"
+
+msgid "Minimal movie list"
+msgstr "Minimal Aufnahmeliste"
+
+msgid "Minimal timer list"
+msgstr "Minimale Timer Liste"
+
+msgid "Minute"
+msgstr "Minute"
+
+#, python-format
+msgid "Missing mandatory parameter '%s'"
+msgstr "Der benötigte Parameter '%s' fehlt"
+
+msgid "Missing request parameter: sRef"
+msgstr "Parameter fehlt: sRef"
+
+msgid "Mo"
+msgstr "Mo"
+
+msgid "Model"
+msgstr "Modell"
+
+msgid "Mon"
+msgstr "Mo"
+
+msgid "Monday"
+msgstr "Montag"
+
+msgid "Monthly"
+msgstr "Monatlich"
+
+msgid "More"
+msgstr "Mehr"
+
+msgid "More details"
+msgstr "Mehr Details"
+
+msgid "Mount point"
+msgstr "Mountpunkt"
+
+msgid "Move Recording"
+msgstr "Aufnahme Verschieben"
+
+msgid "Movie database for EPG"
+msgstr "Filmdatenbank für EPG"
+
+msgid "Movielist"
+msgstr "Aufnahmeliste"
+
+msgid "Movies"
+msgstr "Aufnahmen"
+
+msgid "Multi-Bouquet is not enabled!"
+msgstr "Multi-Bouquet ist nicht aktiviert!"
+
+msgid "MultiBoot Slots"
+msgstr ""
+
+msgid "MultiEPG"
+msgstr "Multi-EPG"
+
+msgid "Mute/Unmute"
+msgstr ""
+
+msgid "NCam Webinterface"
+msgstr "NCam-Webinterface"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Name (a-z)"
+msgstr ""
+
+msgid "Name (z-a)"
+msgstr ""
+
+msgid "Namespace"
+msgstr "Namensraum"
+
+msgid "Network Interface"
+msgstr "Netzwerkschnittstelle"
+
+msgid "Network Shares"
+msgstr "Netzwerk-Freigaben"
+
+msgid "Never"
+msgstr "Niemals"
+
+msgid "New"
+msgstr "Neu"
+
+msgid "New Bookmark:"
+msgstr "Neuer Favorit:"
+
+msgid "New Name"
+msgstr "Neuer Name"
+
+msgid "Next Event"
+msgstr "Nächste Sendung"
+
+msgid "No"
+msgstr "Nein"
+
+msgid "No EPG data available."
+msgstr "keine EPG Daten verfügbar"
+
+msgid "No Parent Control Setup Pin given!"
+msgstr "Keine PIN im Jugendschutz eingegeben!"
+
+msgid "No answer in time"
+msgstr "Keine rechtzeitige Antwort"
+
+msgid "No bouquet given!"
+msgstr "Kein Bouquet angegeben!"
+
+msgid "No bouquet name given!"
+msgstr "Kein Bouquet Name eingegeben!"
+
+msgid "No current service given!"
+msgstr "Kein aktueller Service angegeben!"
+
+msgid "No event found! Not recording!"
+msgstr "Keine Sendung gefunden! Keine Aufnahme!"
+
+msgid "No free tuner available for this channel."
+msgstr ""
+
+msgid "No marker-name given!"
+msgstr "Kein Marker-Name angegeben!"
+
+msgid "No matches were found in the EPG"
+msgstr "Kein entsprechender EPG Eintrag gefunden"
+
+msgid "No matching Timer found"
+msgstr "Kein entsprechender Timer gefunden"
+
+msgid "No network connection"
+msgstr "Keine Netzwerkverbindung"
+
+msgid "No new servicename given!"
+msgstr "Kein neuer Service-Name angegeben!"
+
+msgid "No position given!"
+msgstr "Keine Position angegeben!"
+
+msgid "No provider given!"
+msgstr "Kein Provider angegeben!"
+
+msgid "No service given!"
+msgstr "Kein Service angegeben!"
+
+msgid "No, cancel"
+msgstr "Nein, Abbrechen"
+
+msgid "None"
+msgstr "Nichts"
+
+msgid "Nothing"
+msgstr "Nichts"
+
+msgid "Nothing playing."
+msgstr "Keine Wiedergabe"
+
+msgid "Notify if Conflict"
+msgstr "Bei Konflikt benachrichtigen"
+
+msgid "Notify if Similar"
+msgstr "Bei ähnlicher Sendung benachrichtigen"
+
+msgid "November"
+msgstr "November"
+
+msgid "Now"
+msgstr "Jetzt"
+
+msgid "Now/Next Columns"
+msgstr "Jetzt/Später Spalten"
+
+msgid "Number of recordings remaining"
+msgstr "Verbleibende Anzahl Aufnahmen"
+
+msgid "ONID"
+msgstr ""
+
+msgid "OSCam Webinterface"
+msgstr "OSCam-Webinterface"
+
+msgid "OSD"
+msgstr "OSD"
+
+msgid "October"
+msgstr "Oktober"
+
+msgid "Offset after recording (mins)"
+msgstr "Nachlauf der Aufnahme (in Min.)"
+
+msgid "Offset before recording (mins)"
+msgstr "Vorlauf der Aufnahme (in Min.)"
+
+msgid "On"
+msgstr "Ein"
+
+msgid "On any service"
+msgstr "Auf jedem Sender"
+
+msgid "On same service"
+msgstr "Auf dem gleichen Sender"
+
+msgid "Only match between dates"
+msgstr "Auf bestimmtes Datum beschränken"
+
+msgid "Only match during timespan"
+msgstr "Suche nur innerhalb einer Zeitspanne"
+
+msgid "Oops, no results matched your search"
+msgstr "Apps, keine Ergebnisse"
+
+msgid "Oops..."
+msgstr "Ups..."
+
+msgid "Open Source Web Interface for Linux set-top box"
+msgstr "Quelloffenes Webinterface für Linux-Receiver"
+
+msgid "Open in new window"
+msgstr "In neuem Fenster öffnen"
+
+msgid "OpenWebif Browser Settings"
+msgstr "OpenWebif Browser Einstellungen"
+
+msgid "OpenWebif Settings"
+msgstr "OpenWebif Einstellungen"
+
+#, fuzzy
+msgid "OpenWebif url:"
+msgstr "OpenWebif-URL:"
+
+msgid "Orbital Position"
+msgstr ""
+
+msgid "Override found with alternative service"
+msgstr "Sendung durch Alternative ersetzen"
+
+msgid "PCR PID"
+msgstr ""
+
+msgid "PMT PID"
+msgstr ""
+
+msgid "Packages"
+msgstr "Pakete"
+
+msgid "Parent Control Setup Pin is wrong!"
+msgstr "Jugendschutz PIN ist falsch!"
+
+msgid "Parent Control is not activated."
+msgstr "Jugendschutz ist nicht aktiviert."
+
+msgid "Parse AutoTimer"
+msgstr "AutoTimer auswerten"
+
+msgid "PiP"
+msgstr "PiP"
+
+msgid "Picture in Picture"
+msgstr "Bild im Bild (PiP)"
+
+msgid "Picture in Picture (hidden)"
+msgstr "Bild im Bild (versteckt)"
+
+msgid "Plain"
+msgstr "Einfach"
+
+msgid "Playback"
+msgstr "Abspielen"
+
+msgid "Playlist"
+msgstr "Wiedergabeliste"
+
+#, fuzzy
+msgid "Playlist format"
+msgstr "Wiedergabeliste"
+
+msgid "Power Control"
+msgstr "Ausschaltmenü"
+
+msgid "PowerTimer feature not available"
+msgstr "PowerTimer-Funktion nicht verfügbar"
+
+msgid "Preview"
+msgstr "Vorschau"
+
+msgid "Primetimes"
+msgstr "Hauptzeit"
+
+msgid "Process"
+msgstr "Parsen"
+
+msgid "Provider"
+msgstr "Anbieter"
+
+msgid "Providers"
+msgstr "Anbieter"
+
+msgid "REC"
+msgstr ""
+
+msgid "Radio"
+msgstr "Radio"
+
+msgid "Reboot Box"
+msgstr "Receiver neustarten"
+
+msgid "Receiver"
+msgstr ""
+
+msgid "Record a maximum of # times"
+msgstr "Höchstens X-mal aufnehmen"
+
+msgid "Recording"
+msgstr "Aufnahme"
+
+msgid "Recording Type"
+msgstr "Aufnahmetyp"
+
+msgid "Refresh"
+msgstr "Aktualisieren"
+
+msgid "Refresh Timer"
+msgstr "Timer neu Laden"
+
+msgid "Refresh automatically every"
+msgstr "Aktualisiere automatisch alle"
+
+msgid "Refresh now"
+msgstr "Jetzt auffrischen"
+
+msgid "Reload"
+msgstr "Aktualisieren"
+
+msgid "Remote"
+msgstr "Fernbedienung"
+
+msgid "Remove Package"
+msgstr "Paket entfernen"
+
+msgid "Remove filter"
+msgstr "Filter entfernen"
+
+msgid "Rename"
+msgstr "Umbenennen"
+
+msgid "Rename Bouquet"
+msgstr "Bouquet umbenennen"
+
+msgid "Rename Recording"
+msgstr "Aufnahme umbenennen"
+
+msgid "Repeated"
+msgstr "Wiederhole"
+
+msgid "Require description to be unique"
+msgstr "Beschreibung muss eindeutig sein"
+
+msgid "Reset"
+msgstr "Zurücksetzten"
+
+msgid "Reset count"
+msgstr "Setze Zähler zurück"
+
+msgid "Restart GUI"
+msgstr "GUI neustarten"
+
+msgid "Restrict to bouquets"
+msgstr "Limitiert auf Favoriten"
+
+msgid "Restrict to channels"
+msgstr "Limitiert auf Sender"
+
+msgid "Root"
+msgstr "Hauptverzeichnis"
+
+msgid "Run Script"
+msgstr "Starte Script"
+
+msgid "SLAAC"
+msgstr "SL-AAC"
+
+msgid "SNR"
+msgstr "SNR"
+
+msgid "SRef"
+msgstr ""
+
+msgid "Sa"
+msgstr "Sa"
+
+msgid "Safe mode"
+msgstr "Sicherheitsmodus"
+
+msgid "Sat"
+msgstr "Sa"
+
+msgid "Satellites"
+msgstr "Satelliten"
+
+msgid "Satfinder"
+msgstr "Satellitenfinder"
+
+msgid "Saturday"
+msgstr "Samstag"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Saving..."
+msgstr "Speichern…"
+
+msgid "Screenshot"
+msgstr "Bildschirmfoto"
+
+msgid "Script completed"
+msgstr "Script Ausgeführt"
+
+msgid "Scripts"
+msgstr ""
+
+msgid "Search"
+msgstr "Suchen"
+
+msgid "Search CSFD"
+msgstr "Durchsuche CSFD"
+
+msgid "Search EPG"
+msgstr "EPG Suche"
+
+msgid "Search IMDb"
+msgstr "Durchsuche IMDb"
+
+msgid "Search KinoPoisk"
+msgstr "Suche KinoPoisk"
+
+#, fuzzy
+msgid "Search TV Guide UK"
+msgstr "Zeitschrift"
+
+msgid "Search by name, sd / hd / uhd, or provider"
+msgstr "Suchen Sie nach Name, SD/HD/UHD oder Anbieter"
+
+#, fuzzy
+msgid "Search strictness"
+msgstr "Suche KinoPoisk"
+
+msgid "Search type"
+msgstr "Such-Typ"
+
+msgid "Select Directory"
+msgstr "Verzeichnis wählen"
+
+msgid "Select IPK file for upload"
+msgstr "Wählen Sie die 'IPK' Datei zum Hochladen"
+
+msgid "Select..."
+msgstr "Auswählen..."
+
+msgid "Send"
+msgstr "Senden"
+
+msgid "Send Message"
+msgstr "Nachricht senden"
+
+msgid "Send a Message"
+msgstr "Nachricht senden"
+
+msgid "September"
+msgstr "September"
+
+msgid "Service"
+msgstr "Service"
+
+#, python-format
+msgid "Service %s added."
+msgstr "Service %s hinzugefügt."
+
+#, python-format
+msgid "Service %s already exists in bouquet %s."
+msgstr "Service %s existiert bereits im Bouquet %s."
+
+#, python-format
+msgid "Service %s can not be removed."
+msgstr "Service %s kann nicht entfernt werden"
+
+#, python-format
+msgid "Service %s is locked."
+msgstr "Service %s ist gesperrt."
+
+#, python-format
+msgid "Service %s is unlocked."
+msgstr "Service %s ist entsperrt."
+
+#, python-format
+msgid "Service %s moved."
+msgstr "Service %s verschoben."
+
+#, python-format
+msgid "Service %s removed from bouquet %s."
+msgstr "Service %s vom Bouquet %s entfernt."
+
+#, python-format
+msgid "Service %s removed."
+msgstr "Service %s entfernt."
+
+msgid "Service ID (SID)"
+msgstr ""
+
+msgid "Service can not be moved."
+msgstr "Service %s kann nicht entfernt werden."
+
+msgid "Service can not be renamed."
+msgstr "Service %s kann nicht umbenannt werden."
+
+msgid "Service is not an alternative."
+msgstr "Service ist keine Alternative."
+
+msgid "Service renamed successfully."
+msgstr "Service erfolgreich umbenannt"
+
+msgid "Services"
+msgstr "Service"
+
+msgid "Serving stream"
+msgstr ""
+
+msgid "Set maximum duration"
+msgstr "Finde maximale Länge"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Show Compact EPG List"
+msgstr "EPG-Liste kompakt"
+
+msgid "Show Compact Timer List"
+msgstr "Timerliste kompakt"
+
+msgid "Show EPG History"
+msgstr "Zeige EPG Historie"
+
+msgid "Show EPG for"
+msgstr "Zeige EPG für"
+
+msgid "Show Full OpenWebif"
+msgstr "Desktop-Version OpenWebif"
+
+msgid "Show IPTV channels in selection (eg. Autotimer)"
+msgstr "IPTV-Kanäle in der Auswahl anzeigen (z. B. Autotimer)"
+
+msgid "Show all packages"
+msgstr "Alle Pakete anzeigen"
+
+msgid "Show box name in header"
+msgstr "Boxnamen in der Kopfzeile anzeigen"
+
+msgid "Show description"
+msgstr "Beschreibung Anzeigen"
+
+msgid "Show details"
+msgstr "Zeige Details"
+
+msgid "Show full remote"
+msgstr "Vollständige Fernbedienung einblenden"
+
+msgid "Show in Extensions menu"
+msgstr "Im Erweiterungsmenü anzeigen"
+
+msgid "Show picon background"
+msgstr "Zeige Piconhintergrund"
+
+msgid "Show picons"
+msgstr "Zeige Picons"
+
+msgid "Show picons in channel list"
+msgstr "Zeige Picon in Senderliste"
+
+msgid "Show service type in channel list"
+msgstr "Zeige Sendertyp in Senderliste"
+
+msgid "Shutdown"
+msgstr "Ausschalten"
+
+msgid "Shutdown after refresh."
+msgstr ""
+
+msgid "Signal Power (AGC)"
+msgstr ""
+
+msgid "Signal Quality (SNR DB)"
+msgstr "Signalqualität (SNR DB)"
+
+msgid "Signal Quality (SNR)"
+msgstr "Signalqualität (SNR)"
+
+msgid "Simulate"
+msgstr "Simulieren"
+
+msgid "Site and sources"
+msgstr "Webseite und Quellcode"
+
+msgid "Skins"
+msgstr ""
+
+msgid "SleepTimer error"
+msgstr "SleepTimer Fehler"
+
+msgid "Sleeptimer has been disabled"
+msgstr "SleepTimer wurde deaktiviert"
+
+msgid "Sleeptimer is disabled"
+msgstr "SleepTimer deaktiviert"
+
+msgid "Sleeptimer is enabled"
+msgstr "SleepTimer aktiviert"
+
+#, python-format
+msgid "Sleeptimer set to %d minutes"
+msgstr "SleepTimer eingestellt auf %d Minuten"
+
+msgid "Small remote layout"
+msgstr "Kleinere Fernbedienung"
+
+msgid "Software"
+msgstr "Software"
+
+msgid "Sorry this page is not yet implemented"
+msgstr "Entschuldigung, diese Seite existiert noch nicht"
+
+msgid "Sort"
+msgstr ""
+
+msgid "Spinner"
+msgstr "'IN-ARBEIT Symbol"
+
+msgid "Standby"
+msgstr "Standby"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Start Instant Record"
+msgstr "Starte Sofortaufnahme"
+
+msgid "Start time is after end time"
+msgstr "Die Startzeit liegt vor dem Endzeitpunkt"
+
+msgid "Start typing..."
+msgstr "BEGINNT SCHREIBEN"
+
+msgid "State"
+msgstr ""
+
+msgid "Storage"
+msgstr ""
+
+msgid "Stream"
+msgstr "Stream"
+
+msgid "Stream Clients"
+msgstr "Stream Clients"
+
+msgid "Su"
+msgstr "So"
+
+msgid "Subdirectories"
+msgstr "Unterverzeichnisse"
+
+msgid "Subnet mask"
+msgstr "Subnetzmaske"
+
+msgid "Subservices"
+msgstr ""
+
+msgid "Sun"
+msgstr "So"
+
+msgid "Sunday"
+msgstr "Sonntag"
+
+msgid "System OE"
+msgstr "OE-System"
+
+msgid "TB"
+msgstr "TB"
+
+msgid "TSID"
+msgstr ""
+
+msgid "TV"
+msgstr "TV"
+
+msgid "TV Guide"
+msgstr "Zeitschrift"
+
+msgid "TV Multi EPG"
+msgstr "TV-Multi-EPG"
+
+msgid "Tags"
+msgstr "Stichworte"
+
+msgid "Teletext"
+msgstr "Videotext"
+
+msgid "Teletext PID"
+msgstr "Teletext PID"
+
+msgid "Television"
+msgstr "Fernsehen"
+
+msgid "Template Engine"
+msgstr "Vorlagenart"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Terrestrial"
+msgstr "Terrestrisch"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Th"
+msgstr "Do"
+
+#, python-format
+msgid "The parameter '%s' can't be empty"
+msgstr "Der Parameter '%s' darf nicht leer sein"
+
+msgid "The parameter 'command' must be a number"
+msgstr "Der Parameter 'command' muss eine Zahl sein"
+
+#, python-format
+msgid "The timer '%s' has been %s successfully"
+msgstr "Timer '%s' wurde erfolgreich %s"
+
+#, python-format
+msgid "The timer '%s' has been deleted successfully"
+msgstr "Timer '%s' erfolgreich gelöscht"
+
+#, python-format
+msgid "The timer '%s' now recorded! Not disabled!"
+msgstr "Der Timer '%s' ist aufgezeichnet! Nicht deaktiviert!"
+
+msgid "Theme"
+msgstr "Design-Thema"
+
+msgid "Theme mode"
+msgstr "Design-Modus"
+
+msgid "This service can not be added."
+msgstr "Dieser Service kann nicht hinzugefügt werden."
+
+msgid "Thu"
+msgstr "Do"
+
+msgid "Thursday"
+msgstr "Donnerstag"
+
+msgid "Time"
+msgstr "Zeit"
+
+msgid "Timeline"
+msgstr "Zeitstrahl"
+
+msgid "Timeout"
+msgstr "Zeitüberschreitung"
+
+msgid "Timer"
+msgstr "Timer"
+
+#, python-format
+msgid "Timer '%s' added"
+msgstr "Timer '%s' zugefügt"
+
+#, python-format
+msgid "Timer '%s' already exists!"
+msgstr "Timer '%s' existiert bereits!"
+
+#, python-format
+msgid "Timer '%s' changed"
+msgstr "Timer '%s' geändert"
+
+#, python-format
+msgid "Timer '%s' not enabled while Conflict"
+msgstr "Timer '%s' wegen Konflikt nicht aktiviert "
+
+#, python-format
+msgid "Timer '%s' not saved while Conflict"
+msgstr "Timer '%s' wegen Konflikt nicht gespeichert"
+
+msgid "Timer Added"
+msgstr "Timer hinzugefügt"
+
+msgid "Timer Conflict"
+msgstr "Timerkonflikt"
+
+msgid "Timer added"
+msgstr "Timer hinzugefügt"
+
+msgid "Timer conflict detected! Not recording!"
+msgstr "Timerkonflikt gefunden! Keine Aufnahme!"
+
+msgid "Timer type"
+msgstr "Timer-Art"
+
+msgid "TimerList has been saved"
+msgstr "Timerliste wurde gespeichert"
+
+msgid "Timerlist"
+msgstr "Timerliste"
+
+msgid "Timers"
+msgstr "Timer"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "To date"
+msgstr "Ausführung nicht vor"
+
+msgid "Today"
+msgstr "Heute"
+
+msgid "Toggle Standby"
+msgstr "Standby Umschalten"
+
+msgid "Transcode"
+msgstr "Transcodieren"
+
+msgid "Transcoding Mode"
+msgstr "Transcoding-Modus"
+
+msgid "Translation to Spanish"
+msgstr "Übersetzung ins Spanische"
+
+msgid "Try guessing"
+msgstr "Versuche zu raten"
+
+msgid "Tu"
+msgstr "Di"
+
+msgid "Tue"
+msgstr "Di"
+
+msgid "Tuesday"
+msgstr "Dienstag"
+
+msgid "Tuner Number"
+msgstr "Tuner-Nummer"
+
+msgid "Tuner Signal"
+msgstr "Tunersignal"
+
+msgid "Tuner Type"
+msgstr "Tunerart"
+
+msgid "Tuners"
+msgstr "Tuner"
+
+msgid "Type"
+msgstr "Typ"
+
+#, python-format
+msgid "Unknown Volume command %s"
+msgstr "Unbekannter Befehl %s für die Lautstärkesteuerung"
+
+#, python-format
+msgid "Unknown command: '%s'"
+msgstr "Unbekanntes Kommando: '%s'"
+
+msgid "Upcoming Events"
+msgstr "Nachfolgende Sendungen"
+
+msgid "Update"
+msgstr "Aktualisieren"
+
+msgid "Update Package"
+msgstr "Paket aktualisieren"
+
+msgid "Update from feed"
+msgstr "Update vom Feed"
+
+msgid "Upgrade all packages"
+msgstr "Alle Pakete aktualisieren"
+
+msgid "Upload File Error"
+msgstr "Datei-Upload Fehler"
+
+msgid "Upload package"
+msgstr "Paket hochladen"
+
+msgid "Uploaded Files"
+msgstr "Hochgeladene Dateien"
+
+msgid "Use Channelname for screenshots"
+msgstr "Nutze Sendername für Screenshots"
+
+msgid "Use a custom location"
+msgstr "Angepasstes Aufnahmeverzeichnis"
+
+msgid "Use as PiP if possible"
+msgstr "Nutze PiP wenn möglich"
+
+msgid "Use classic interface"
+msgstr "Nutze klassisches Design"
+
+msgid "Use custom box name"
+msgstr "Eigenen Boxnamen verwenden"
+
+msgid "Use modern design"
+msgstr "Nutze modernes Design"
+
+msgid "Use modern interface"
+msgstr "Nutze neues Design"
+
+msgid "VPS"
+msgstr "VPS"
+
+msgid "VPS plugin not found"
+msgstr "VPS Plugin nicht gefunden"
+
+msgid "Version"
+msgstr "Version"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Video Height"
+msgstr "Bildhöhe"
+
+msgid "Video PID (VPID)"
+msgstr ""
+
+msgid "Video Width"
+msgstr "Bildbreite"
+
+msgid "Visibly"
+msgstr "Sichtbar"
+
+msgid "Volume"
+msgstr "Lautstärke"
+
+msgid "Volume Control"
+msgstr "Lautstärke"
+
+msgid "W"
+msgstr "W"
+
+msgid "Waiting for answer ..."
+msgstr "Warte auf Antwort ..."
+
+#, fuzzy
+msgid "Wake Up"
+msgstr "Aufwecken"
+
+msgid "Wakeup"
+msgstr "Aufwecken"
+
+msgid "Warning"
+msgstr "Warnung"
+
+msgid "We"
+msgstr "Mi"
+
+msgid "Web TV"
+msgstr "Web TV"
+
+msgid "Wed"
+msgstr "Mi"
+
+msgid "Wednesday"
+msgstr "Mittwoch"
+
+msgid "Weekly (Monday)"
+msgstr "Wöchentlich (Montag)"
+
+msgid "Weekly (Sunday)"
+msgstr "Wöchentlich (Sonntag)"
+
+msgid "Widescreen"
+msgstr "Breitbild"
+
+msgid "Wizard"
+msgstr "Assistent"
+
+msgid "Would you like to save your changes?"
+msgstr "Möchten Sie Ihre Änderungen speichern?"
+
+#, python-format
+msgid "Wrong parameter format 'set=%s'. Use set=set15 "
+msgstr "Falsches Parameter-Format 'set=%s'. Korrekt: set=set15 "
+
+msgid "YYYY-MM-DD"
+msgstr ""
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "Yes/No"
+msgstr "Ja/Nein"
+
+msgid "Yesterday"
+msgstr "Gestern"
+
+msgid "Zap"
+msgstr "Umschalten"
+
+msgid "Zap & Record"
+msgstr "Umschalten und aufnehmen"
+
+msgid "Zap before streaming"
+msgstr "vor dem Streamen umschalten"
+
+msgid "Zap to"
+msgstr "Umschalten auf"
+
+msgid "Zapped to"
+msgstr "Umgeschaltet auf"
+
+msgid "any time"
+msgstr "Jederzeit"
+
+msgid "auto"
+msgstr "Automatisch"
+
+msgid "box_ip"
+msgstr ""
+
+msgid "case-insensitive"
+msgstr "Groß-/Kleinschreibung nicht beachten"
+
+msgid "case-sensitive"
+msgstr "Groß-/Kleinschreibung beachten"
+
+msgid "descramble and record ecm"
+msgstr "Entschlüsseln und ECM Aufzeichnen"
+
+msgid "description contains"
+msgstr "in der Beschreibung"
+
+msgid "description match"
+msgstr "Beschreibung"
+
+msgid "disabled"
+msgstr "deaktiviert"
+
+msgid "do nothing"
+msgstr "Nichts"
+
+msgid "don't descramble, record ecm"
+msgstr "Nicht Entschlüsseln, ECM Aufzeichnen"
+
+msgid "error! Loading Page"
+msgstr "Fehler beim Laden der Seite"
+
+msgid "exact title match"
+msgstr "exakter Titel"
+
+msgid "favourite desc match"
+msgstr ""
+
+msgid "finished"
+msgstr "beendet"
+
+msgid "go to deep standby"
+msgstr "Ausschalten"
+
+msgid "go to standby"
+msgstr "Standby"
+
+msgid "hour"
+msgstr "Stunde"
+
+msgid "kB"
+msgstr "kB"
+
+msgid "loading"
+msgstr "lade"
+
+msgid "manual/disabled"
+msgstr "manuell/deaktiviert"
+
+#, fuzzy
+msgid "mins"
+msgstr "Minuten"
+
+#, fuzzy
+msgid "minute"
+msgstr "Minute"
+
+msgid "no description available"
+msgstr "keine Beschreibung verfügbar"
+
+msgid "none/IPv4-only network"
+msgstr "keine/reines IPv4-Netzwerk"
+
+msgid "normal"
+msgstr ""
+
+msgid "on day"
+msgstr ""
+
+msgid "on weekday"
+msgstr "an einem Wochentag"
+
+#, fuzzy
+msgid "one two three four unknown command"
+msgstr "eins zwei drei vier unbekannter Befehl"
+
+msgid "partial title match"
+msgstr "Teil des Titels"
+
+msgid "r/o"
+msgstr ""
+
+msgid "r/w"
+msgstr ""
+
+msgid "record"
+msgstr "Aufnehmen"
+
+msgid "regex match (experimental)"
+msgstr "Regex-Übereinstimmung (experimentell)"
+
+msgid "running"
+msgstr "laufend"
+
+msgid "seconds"
+msgstr "Sekunden"
+
+msgid "select bouquets"
+msgstr "Favoriten auswählen"
+
+msgid "select channels"
+msgstr "Sender auswählen"
+
+msgid "select tags"
+msgstr "Stichworte auswählen"
+
+msgid "short description contains"
+msgstr "in der Kurzbeschreibung"
+
+msgid "short description match"
+msgstr "Kurzbeschreibung"
+
+msgid "standard"
+msgstr "Standard"
+
+msgid "static"
+msgstr "statisch"
+
+msgid "this service is protected by a parental control pin"
+msgstr "Dieser Sender ist durch eine Kindersicherungs-PIN geschützt"
+
+msgid "title contains"
+msgstr "im Titel"
+
+msgid "title ends with"
+msgstr "Titel endet mit"
+
+msgid "title or description match"
+msgstr "Titel oder Beschreibung"
+
+msgid "title or short description match"
+msgstr "Titels oder Kurzbeschreibung"
+
+msgid "title starts with"
+msgstr "Titel beginnt mit"
+
+msgid "transcoded"
+msgstr "transkodiert"
+
+#, python-format
+msgid "type %s is not a number"
+msgstr "der Typ %s ist keine Zahl"
+
+msgid "unknown"
+msgstr "unbekannt"
+
+msgid "using"
+msgstr "mittels"
+
+msgid "via"
+msgstr "über"
+
+msgid "waiting"
+msgstr "wartend"
+
+msgid "weekday"
+msgstr "Wochentag"
+
+msgid "weekend"
+msgstr "Wochenende"
+
+msgid "wrong filetype"
+msgstr "Falscher Dateityp"
+
+msgid "zap"
+msgstr "Umschalten"
+
+msgid "Add service name to stream information"
+msgstr "Servicenamen zu den Streaminformationen hinzufügen"
+
+msgid "Allow IPK Upload"
+msgstr "IPK Upload erlauben"
+
+msgid "Debug - Display Tracebacks in browser"
+msgstr "Debug - Zeige Tracebacks im Browser"
+
+msgid "Disable remote access for user root"
+msgstr "Externen Zugriff als Benutzer 'root' verbieten"
+
+msgid "Enable Authentication for streaming"
+msgstr "Authentifizierung für Streaming aktivieren"
+
+msgid "Enable HTTP Authentication"
+msgstr "Authentifizierung für HTTP aktivieren"
+
+msgid "Enable HTTPS"
+msgstr "Aktivierung von HTTPS"
+
+msgid "Enable HTTPS Authentication"
+msgstr "Authentifizierung für HTTPS aktivieren"
+
+msgid "Enable Parental Control"
+msgstr "Kindersicherung aktivieren"
+
+msgid "Enable access from VPNs"
+msgstr "Auch Zugriff aus VPNs erlauben"
+
+msgid "HTTP port"
+msgstr "Port für HTTP"
+
+msgid "HTTPS port"
+msgstr "Port für HTTPS"
+
+msgid "OpenWebInterface Enabled"
+msgstr "OpenWebinterface einschalten"
+
+msgid "OpenWebif Configuration"
+msgstr "OpenWebif-Konfiguration"
+
+msgid "Playback IPTV Streams in browser"
+msgstr "IPTV Streams im Browser abspielen"
+
+msgid "Require client cert for HTTPS"
+msgstr "Erzwinge zertifikatbasierte Anmeldung"
+
+msgid "Streaming port"
+msgstr "Streaming Port"
+
+msgid "Use custom Color"
+msgstr "Benutzerdefinierte Farbe"
+
+msgid "Without auth only local access is allowed!"
+msgstr "Ohne Anmeldung ist nur lokaler Zugriff möglich!"

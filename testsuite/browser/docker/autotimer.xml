@@ -1,0 +1,21 @@
+<?xml version="1.0" ?>
+<autotimer version="8" nextTimerId="4">
+
+ <timer name="Detectives &amp; more" match="City Detectives" enabled="yes" id="1" from="18:00" to="23:30" after="1796770800" before="1802127600" maxduration="90" location="/media/hdd/movie/" offset="3,7" lastBegin="0" counter="5" left="4" lastActivation="" counterFormat="%m" avoidDuplicateDescription="1" searchType="exact" searchCase="sensitive" overrideAlternatives="1">
+  <serviceref>1:0:19:101:DE01:DE00:C00000:0:0:0:</serviceref>
+  <serviceref>1:0:19:103:DE01:DE00:C00000:0:0:0:</serviceref>
+  <bouquet>1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "userbouquet.demo.tv" ORDER BY bouquet</bouquet>
+  <afterevent from="22:00" to="06:00">standby</afterevent>
+  <exclude where="title">Trailer</exclude>
+  <exclude where="dayofweek">6</exclude>
+  <include where="description">Episode</include>
+  <include where="dayofweek">weekday</include>
+ </timer>
+
+ <timer name="History" match="History of Flight" enabled="yes" id="2">
+ </timer>
+
+ <timer name="Switched off" match="Tennis" enabled="no" id="3" justplay="1">
+ </timer>
+
+</autotimer>

@@ -1,0 +1,437 @@
+{% set loopVars = namespace() %}
+{% set quote = pyimport("urllib.parse", "quote") %}
+{% set tstrings = pyimport("Plugins.Extensions.OpenWebif.controllers.i18n", "tstrings") %}
+{% set dumps = pyimport("json", "dumps") %}
+{% set localtime, strftime, mktime = pyimport("time", "localtime", "strftime", "mktime") %}
+{% set renderEvtBlock = pyimport("Plugins.Extensions.OpenWebif.controllers.views.responsive.ajax.renderevtblock", "renderEvtBlock") %}
+
+<!-- TODO: move styles to css file -->
+<style>
+	table { font-size: 13px; }
+	tr { vertical-align: top }
+	.float { float:left }
+	.service { font-weight: bold; font-size: 12px; padding-right: 4px; white-space: nowrap; overflow: hidden; }
+	.service img { width:50px; height:30px; float:none; margin-right:10px; border: 0; }
+	.serviceheader { padding: 10px; width: 190px; text-align: center; background-color: #bababa; box-shadow: inset -20px 40px 60px #fff; }
+	.theme--city-lights .serviceheader { background-color: #313443; box-shadow: inset -20px 40px 60px #282c37; }
+	.event { cursor: pointer; width: 190px; overflow:hidden; }
+	.bq { font-size: 12px; padding: 2px 4px; line-height: 18px; cursor: pointer; white-space: nowrap; display: inline-block; margin: 1px 1px 0px 0px;}
+	#bqlist { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto; width: 100%; }
+	#bqlist > li { flex-shrink: 0; }
+	#bqwrap { position: relative; padding-right: 36px; }
+	#bqwrap::after { content: '\276F'; position: absolute; right: 0; top: 0; bottom: 0; width: 36px; display: flex; align-items: center; justify-content: center; background: linear-gradient(to right, transparent, #fff 50%); pointer-events: none; font-weight: bold; font-size: 14px; }
+	#bqwrap.at-end::after { display: none; }
+	.theme--city-lights #bqwrap::after { background: linear-gradient(to right, transparent, #282c37 50%); }
+	.plusclick { font-size: 14px; }
+	.navtab-active { cursor: pointer; margin-right:8px; font-weight: bold; border-bottom-width: 2px; border-bottom-style: solid; background-color: transparent !important; bottom: 2px;}
+	.navtab-inactive { cursor: pointer; margin-right:8px; border:None; background-color: transparent !important;  }
+	.timer { font-weight: bold; font-size: 10px; color:red; }
+	#eventdescription { width: 375px; height: auto; position: fixed; top: 205px; left: 350px; z-index: 100; display: none; overflow: auto; }
+	#navepg { margin-bottom: 1px; }
+{% if mode != 2 %}
+	#tbl1 tbody { width: 100%; height: 100%; overflow-y: auto; display: block; overflow-x: hidden;}
+	#tbl2 tbody { width: 100%; height: 100%; overflow-y: hidden; display: block; overflow-x: hidden;}
+	#fulltbl { width: 100%; height: 100%; overflow-y: hidden; display: block; overflow-x: auto;}
+{% endif %}
+	.notablemargin { margin: 0px;}
+	.ui-widget-content.nobg , .ui-widget-header.nobg{ background-image: none; } 
+	.wrapper { overflow-x: auto; width: 100%; -ms-overflow-style: -ms-autohiding-scrollbar;}
+	td.border { width: 190px; }
+
+	.epg__event { display: flex; flex-wrap: wrap; padding: 0 0.2em 1em; }
+	.epg__time--start { flex: 0 1 2.8em }
+	.epg__title { font-weight: bold; margin-bottom: 0.2ex; flex: 1 0 0; display: block; }
+	.epg__desc { cursor: pointer; width: 190px; overflow:hidden; max-height: 3.75em; overflow: hidden; line-height: 1.25em; font-size: 12px; text-align: justify; padding-right: 1em; }
+	@supports (-webkit-line-clamp: 4) { .epg__desc { max-height: none; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; } }
+	img[src*="default_picon"] { filter: grayscale(1) opacity(0.5); }
+
+	#fulltbl .table-striped>tbody>tr:hover,
+	#fulltbl .table-striped>tbody>tr:nth-of-type(odd):hover,
+	#fulltbl .theme--city-lights .table-striped>tbody>tr:hover,
+	#fulltbl .theme--city-lights .table-striped>tbody>tr:nth-of-type(odd):hover { 
+	/* background-color: initial; */
+	}
+	.epg__event:hover {
+		filter: brightness(1.2);
+	}
+	.epg__event:hover .epg__title {
+			text-decoration: underline;
+	}
+	.epg__event.event--has-timer {
+    position: relative;
+    overflow: visible;
+	}
+	.epg__event.event--has-timer::after {
+	content: '';
+    display: block;
+    border-radius: 0;
+    top: -25%;
+    right: 0;
+    bottom: -10%;
+    left: -10px;
+    position: absolute;
+    border-width: 0 0 0 3px;
+	border-style: solid;
+  	}
+	.epg__timer-status .material-icons {
+		font-size: 1.2em;
+    margin-right: 0.6ex;
+    /* margin-bottom: 0.2ex; */
+    vertical-align: text-top;
+    /* line-height: 1.2; */
+    float: left;
+	}
+	.epg__row {
+    border: solid;
+    border-width: 1px 0px 0px 0px;
+    height: 60px !important;
+    margin: 0;
+    box-shadow: 5px 0px 2px -3px rgba(0, 0, 0, 0.2);
+	}
+	.epg__channel {
+    width: 125px !important;
+    margin-left: 15px;
+    padding-right: 18px;
+	}
+	.epg__channel label {
+    font-size: 11px;
+    line-height: 1;
+	}
+</style>
+
+<div id="navepg">
+<ul class="nav nav-tabs tab--skinned" style="margin-top: -10px;height:auto;">
+{% for slot in list(range(0,7)) %}
+	<li><div class="plusclick navtab-{{ 'active' if (slot==day) else 'inactive' }}" data-day="{{ slot }}">{{ tstrings[("day_" + (time.strftime("%w", time.localtime(time.time()+86400*slot))))] }}</div></li>
+{% endfor %}
+{% if mode == 2 %}
+<li><div class="plusclick lbl">&nbsp;{{ tstrings['prime_times'] }}:&nbsp;</div></li>
+<li><div id="pt0" class="plusclick navtab-inactive" data-day="201">06:00</div></li>
+<li><div id="pt1" class="plusclick navtab-inactive" data-day="202">12:00</div></li>
+<li><div id="pt2" class="plusclick navtab-inactive" data-day="203">20:00</div></li>
+{% if day == 0 %}
+		<li><div id="pt3" class="plusclick navtab-inactive">&nbsp;</div>
+<li><div id="pt4" class="plusclick navtab-active" data-day="200">{{ tstrings['now'] }}</div></li>
+{% endif %}
+
+{% else %}
+<li><div class="plusclick lbl">&nbsp;{{ tstrings['cw'] }}:&nbsp;</div></li>
+{% for wk in list(range(0,3)) %}
+	{% set loopVars.w = wk + 1000 %}
+	<li><div class="plusclick navtab-{{ 'active' if (wk==week) else 'inactive' }}" data-day="{{ loopVars.w }}">{{ time.strftime("%V",time.localtime(time.time()+604800*wk)) }}</div></li>
+{% endfor %}
+{% endif %}
+<li><div class=" lbl">&nbsp;{{ tstrings['display_mode'] }}:&nbsp;</div></li>
+<li><div class="plusclick navtab-{{ 'active' if (mode==1) else 'inactive' }}" data-day="101">{{ tstrings['tv_guide'] }}</div></li>
+<li><div class="plusclick navtab-{{ 'active' if (mode==2) else 'inactive' }}" data-day="102">{{ tstrings['timeline'] }}</div></li>
+</ul>
+
+	<br clear="all">
+
+<div id="bqwrap">
+<ul id="bqlist" class="nav nav-tabs tab--skinned" style="margin-top: -10px;height:auto;">
+{% for bq in bouquets %}
+	<li><div class="bq navtab-{{ 'active' if (bq[0]==bref) else 'inactive' }}" data-ref="{{ quote(bq[0]) }}">{{ bq[1] }}</div></li>
+{% endfor %}
+</ul>
+</div>
+</div>
+<script>
+(function() {
+	var list = document.getElementById('bqlist');
+	var wrap = document.getElementById('bqwrap');
+	if (!list || !wrap) return;
+	function update() {
+		wrap.classList.toggle('at-end', list.scrollLeft + list.clientWidth >= list.scrollWidth - 2);
+	}
+	list.addEventListener('scroll', update);
+	update();
+})();
+</script>
+
+{% if mode == 2 %}
+<style>
+	.picon { display: inline-block; margin:0; max-width: 100px;}
+	.picon > img { max-height: 30px;}
+	.timetable { border:none; height: 0px;}
+	.timetable > div { display:table; margin:0px 0px 0px -110px; padding:0;}
+	.timetable-now { position: relative;top: 0;left: 0px;z-index: 1;width: 2px;background-color: #0fb8fb;float:left;}
+	#tbl1 tbody { width: 100%; height: 100%; overflow-y: auto; display: block; overflow-x: hidden;}
+	.eventlist { display: inline-block; list-style-type: none; margin: 0px; padding: 0px 0px; width: calc(100% - 105px); }
+	.event { display: block; position: relative; vertical-align: top; clear: left; border: none; }
+	.event a,.event > span { padding: 0px; height:58px; width:100%; display: block; white-space: normal; overflow: hidden; }
+	.event a:link:hover { text-decoration: none; }
+	.ename { display: block; width: 100%; padding-left:5px; padding-top:10px; float: left; font-weight: 200; line-height: 1,4; font-size: 14px; }
+	.etime,.etimer  { display: inline-block; padding-left: 5px; font-weight: 200; line-height: 1,4; font-size: 12px; }
+	.event { display: inline-block; border:solid; border-width: 0px 0px 0px 1px; padding: 0px 0px 0px 0px!important; margin:0px 0px 0px -3px!important;}
+	.event .ename,.event .etime,.event .etimer { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+	.channel-listing { list-style-type: none;}
+	.curevent { background: #e9e9e9; }
+	.etimesmall, .etime, .ename {
+		color: #000000;
+		text-decoration: none;
+	}
+	.etimesmall, .etime {
+		font-size: 10px;
+	}
+	.theme--city-lights .event a {
+		color: inherit;
+	}
+	.theme--city-lights .event a:hover {
+		color: inherit;
+	}
+	.theme--city-lights .curevent {
+		color: #f1f1f1;
+		background: #313443;
+	}
+	.theme--city-lights .ename,
+	.theme--city-lights .etimesmall, 
+	.theme--city-lights .etime { 
+		color: inherit;
+	}
+</style>
+
+{% set now = mktime(localtime()) %}
+
+{% if day == 0 %}
+{% set first = now - 3600 %}
+{% else %}
+{% set first = now + (day * 3600 * 24) %}
+{% endif %}
+
+{% set s = strftime("%S",localtime(first)) %}
+{% set m = strftime("%M",localtime(first)) %}
+{% set offset = int(m) * 60 %}
+{% set offset = offset + int(s) %}
+
+{% if day > 0 %}
+{% set h = strftime("%H",localtime(first)) %}
+{% set offset = offset + int(h) * 60 * 60 %}
+{% set offset = offset + 3600 %}
+{% endif %}
+
+{% set first = first - offset %}
+
+{% endif %}
+
+{% if mode == 1 %}
+{% set renderEventBlock = renderEvtBlock() %}
+<div id="fulltbl" class="responsive-table">
+	<table border="0" cellpadding="0" cellspacing="0" width="100%" id="tbl2">
+		<tbody id="tbl2body">
+			<tr style="background-color:#bababa;">
+{% for sname, eventlist in events.items() %}
+{% set loopVars.evl = eventlist[0] %}
+{% set loopVars.ref = "" %}
+{% if loopVars.evl %}
+	{% set loopVars.ev = loopVars.evl[0] %}
+	{% set loopVars.ref = "data-ref='" + loopVars.ev.ref + "'" %}
+{% endif %}
+				<td class="serviceheader">
+					<div class="service event" {{ loopVars.ref }}><img src="{{ picons[sname] }}" loading="lazy">{{ channelnames[sname] }}</div>
+				</td>
+{% endfor %}
+			</tr>
+			<tr>
+					<table border="0" cellpadding="0" cellspacing="0" width="100%" id="tbl1" class="table table-striped">
+						<tbody id="tbl1body">
+{% set even = 0 %}
+{% for slot in list(range(0,12)) %}
+							<tr>
+	{% for sname, eventlist in events.items() %}
+								<td class="border" style="white-space:normal;">
+		{% for event in eventlist[slot] %}
+			{{ renderEventBlock.render(event) }}
+		{% endfor %}
+		{% if len(eventlist[slot]) == 0 %}
+									<article class="epg__event event"></article>
+		{% endif %}
+								</td>
+	{% endfor %}
+							</tr>
+{% endfor %}
+						</tbody>
+					</table>
+			</tr>
+		</tbody>
+	<table>
+</div>
+
+{% else %}
+<div id="fulltbl" class="responsive-table" style="overflow-y:auto;overflow-x:hidden">
+	<table>
+		<tbody>
+			<tr>
+				<td>
+					<table>
+						<tbody>
+							<tr>
+								<td>
+{% for sname, eventlist in events.items() %}
+									<div class="row epg__row">
+										<div class="epg__channel float-start">
+											<h2 class="picon"><img src="{{ picons[sname] }}" title="{{ channelnames[sname] }}" loading="lazy"></h2>
+											</br><label>{{ channelnames[sname] }}</label>
+										</div>
+									</div>
+{% endfor %}
+								</td>
+							<tr>
+						<tbody>
+					</table>
+				</td>
+				<td>
+					<table class="table-striped">
+						<tbody>
+							<tr style="background-color: initial;">
+								<td>
+									<div style="overflow:auto" id="tblinner">
+										<div class="timetable">
+											<div>
+												<div class="timetable-now"></div>
+											</div>
+										</div>
+{% for sname, eventlist in events.items() %}
+										<div class="row" style="width:30000px;border:solid;border-width:1px 0px 0px 0px;height:60px !important;">
+											<ol class="eventlist">
+	{% set loopVars.c = 0 %}
+	{% set loopVars.ref = '' %}
+	{% for event in eventlist[0] %}
+		{% set loopVars.pad = 0 %}
+		{% if loopVars.c == 0 %}
+			{% set loopVars.ref = quote(event['ref'], safe=' ~@#$()*!+=:;,.?/\'') %}
+			{% set loopVars.pad = 58 + (event.begin_timestamp - first) / 6 %}
+												<li class="event" style="width:{{ loopVars.pad }}px;border:none;">
+												</li>
+		{% endif %}
+		{% set loopVars.end = event.begin_timestamp + event.duration %}
+		{% set loopVars.iscurr = "" %}
+		{% if event.begin_timestamp < now and loopVars.end > now %}
+			{% set loopVars.iscurr = " curevent" %}
+		{% endif %}
+												<li class="event" data-ref="{{ loopVars.ref }}" data-id="{{ event.id }}" data-bs-toggle="modal" data-bs-target="#EventModal" onclick="loadeventepg('{{ event.id }}', '{{ loopVars.ref }}');return false;" style="width:{{ event.duration/6 }}px;padding:10px;">
+													<a href="javascript:void(0);" class="ui-widget-content {{ loopVars.iscurr }}" title="{{ event['title'] }}">
+														<span class="ename">{{ event['title'] }}<span class="etimesmall"> ({{ strftime("%d.%m", localtime(event['begin_timestamp'])) }})</span></span>
+														<span class="etime">{{ strftime("%H:%M", localtime(event['begin_timestamp'])) }} - {{ strftime("%H:%M", localtime(event['begin_timestamp'] + event['duration'])) }}</span>
+			{% if event['timerStatus'] != '' %}
+														<span class="etimer {{ event['timerStatus'] }}">{{ tstrings['timer'] }}</span>
+			{% endif %}
+													</a>
+												</li>
+		{% set loopVars.c = loopVars.c + 1 %}
+	{% endfor %}
+											</ol>
+										</div>
+{% endfor %}
+									</div>
+								</td>
+							<tr>
+						</tbody>
+					</table>
+					
+				</td>
+			<tr>
+		</tbody>
+	<table>
+</div>
+</div>
+
+</div>
+{% endif %}
+<div id="eventdescription"></div>
+
+<script>
+var picons = {{ dumps(picons) }};
+var reloadTimers = false;
+
+(function() {
+	const epgmode = '{{ epgmode }}';
+	const day = {{ day }};
+	const week = {{ week }};
+	const mode = {{ mode }};
+	const all = (selector) => document.querySelectorAll(selector);
+	const load = (values) => load_tvcontent_spin('ajax/multiepg?' + new URLSearchParams(values));
+	const table = byId('tblinner');
+	const navigation = byId('navepg');
+
+	function fixTableHeight() {
+		if (!navigation.isConnected) { // Another page is shown.
+			window.removeEventListener('resize', fixTableHeight);
+			return;
+		}
+		// The height without the padding.
+		const inner = (id) => {
+			const element = byId(id);
+			if (!element) return 0;
+			const style = getComputedStyle(element);
+			return element.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+		};
+		const width = (byId('epgcard').clientWidth - 40) + 'px';
+		const height = inner('epgcard') * (mode == 1 ? 0.85 : 0.9) - inner('epgcardheaderI') - inner('epgcardheaderII') - inner('navepg') - 2;
+{% if mode == 1 %}
+		byId('tbl1body').style.height = height + 'px';
+		byId('fulltbl').style.width = width;
+		byId('fulltbl').style.height = (inner('leftsidemenu') - 300) + 'px';
+{% else %}
+		byId('fulltbl').style.height = height + 'px';
+		table.style.width = width;
+{% endif %}
+	}
+	fixTableHeight();
+	window.addEventListener('resize', fixTableHeight);
+
+	all('.bq').forEach((tab) => tab.addEventListener('click', () => {
+		load_tvcontent_spin('ajax/multiepg?bref=' + tab.dataset.ref + '&day=' + day + '&epgmode=' + epgmode);
+		SetLSValue('lastmbq_' + epgmode, tab.dataset.ref);
+	}));
+
+	all('.service').forEach((service) => service.addEventListener('click', () => {
+		if (service.dataset.ref !== undefined) zapChannel(service.dataset.ref, '');
+	}));
+
+	// 0 to 6: day, 101 and 102: display mode, 200 to 203: time, from 1000: week
+	all('.plusclick').forEach((tab) => tab.addEventListener('click', () => {
+		if (tab.dataset.day === undefined) return;
+		const value = Number(tab.dataset.day);
+		const page = { bref: decodeURIComponent('{{ quote(bref, safe='') }}'), day, epgmode, week };
+		if (value >= 1000) load({ ...page, week: value - 1000 });
+		else if (value >= 200) scrollToTime(value === 200 ? '' : tab.textContent);
+		else if (value > 100) {
+			if (value - 100 !== mode) sendRequest('api/setwebconfig?mepgmode=' + (value - 100), { success: () => load(page) });
+		} else load({ ...page, day: value });
+	}));
+
+{% if mode == 2 %}
+	const first = {{ first }}; // The time at the left edge, 6 seconds are one pixel.
+	const now = document.querySelector('.timetable-now');
+	const position = (time) => Math.max(0, (time - first) / 6);
+
+{% if day == 0 %}
+	const showNow = () => { now.style.left = (151 + position(Date.now() / 1000)) + 'px'; };
+	now.style.height = table.clientHeight + 'px';
+	now.style.left = (151 + position({{ now }})) + 'px';
+	const timer = setInterval(() => {
+		if (now.isConnected) showNow();
+		else clearInterval(timer);
+	}, 10000);
+{% else %}
+	now.style.height = '0';
+{% endif %}
+
+	// time is hh:mm, without it now.
+	function scrollToTime(time) {
+		let target = Date.now() / 1000;
+		if (time) {
+			const [hours, minutes] = time.split(':').map(Number);
+			const date = new Date(first * 1000);
+			date.setHours(hours, minutes, 0, 0);
+			if (date.getTime() / 1000 < first) date.setDate(date.getDate() + 1);
+			target = date.getTime() / 1000;
+		}
+		table.scrollTo({ left: Math.max(0, position(target) - 49), behavior: 'smooth' });
+	}
+
+	table.style.overflowY = GetLSValue('MultiEPGScrollStyle', '0') == '0' ? 'hidden' : '';
+{% endif %}
+})();
+</script>

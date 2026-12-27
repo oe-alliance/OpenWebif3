@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+	<channel>
+		<title>{{ title|websafe }}</title>
+		<link>
+			http://
+		</link>
+		<description>{{ description|websafe }}</description>
+		<generator>{{ generator|websafe }}</generator>
+		{% for event in events %}
+		<item>
+			<title>{{ event.title|websafe }} ({{ event.date|websafe }} {{ event.begin|websafe }})</title>
+			<description>
+				Service: {{ event.sname|websafe }}
+				<br/>
+				Start Time: {{ event.date|websafe }} {{ event.begin|websafe }}
+				<br/>
+				Duration: {{ event.duration|websafe }} minutes
+				<br/>
+				{% if event.shortdesc %}
+				{{ event.shortdesc|websafe }}
+				<br/>
+				{% endif %}
+				<br/>
+				{{ event.longdesc|websafe }}
+			</description>
+			<author>{{ event.sname|websafe }}</author>
+		</item>
+		{% endfor %}
+	</channel>
+</rss>

@@ -1,0 +1,98 @@
+name: browser-test
+
+# Tests the web interface in a real browser, see testsuite/browser/README.md.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browser-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  assets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            sourcefiles/package-lock.json
+            sourcefiles/modern/package-lock.json
+
+      - name: Check that the built JS and CSS files match their sources
+        run: CI/check_assets.sh
+
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: OpenWebif3/testsuite/browser
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          path: OpenWebif3
+
+      - name: Checkout demo data
+        uses: actions/checkout@v7
+        with:
+          repository: openatv/enigma2-plugin-test
+          path: enigma2-plugin-test
+
+      - name: Checkout AutoTimer
+        uses: actions/checkout@v7
+        with:
+          repository: oe-alliance-plugins/AutoTimer
+          path: oe-alliance-plugins/AutoTimer
+
+      - name: Checkout EPGRefresh
+        uses: actions/checkout@v7
+        with:
+          repository: oe-alliance-plugins/EPGRefresh
+          path: oe-alliance-plugins/EPGRefresh
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: OpenWebif3/testsuite/browser/package-lock.json
+
+      - name: Install Playwright
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium-headless-shell
+
+      - name: Start the box
+        run: npm run up
+
+      - name: Test
+        run: npm test
+
+      - name: Save the enigma2 log
+        if: always()
+        run: |
+          mkdir -p logs
+          docker compose logs --no-log-prefix box > logs/box.log 2>&1
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: browser-test-report
+          path: |
+            OpenWebif3/testsuite/browser/report
+            OpenWebif3/testsuite/browser/logs

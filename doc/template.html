@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<style>
+:root {
+	color-scheme: light dark;
+	--back: light-dark(#f6f7f9, #14171b);
+	--card: light-dark(#fff, #1c2026);
+	--text: light-dark(#1f2630, #dde3ea);
+	--muted: light-dark(#5b6673, #98a3b0);
+	--line: light-dark(#dfe3e8, #2d333b);
+	--link: light-dark(#0b62b8, #6cb2f7);
+	--code: light-dark(#eef1f5, #262c34);
+	--key: light-dark(#0b62b8, #7cc0ff);
+	--string: light-dark(#2f7238, #93cf98);
+	--number: light-dark(#a04a00, #f0ab68);
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body { margin: 0; display: grid; grid-template-columns: 17rem minmax(0, 1fr); background: var(--back); color: var(--text); font: 16px/1.55 system-ui, sans-serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .875em; }
+code { background: var(--code); border-radius: 4px; padding: .1em .35em; overflow-wrap: anywhere; }
+nav { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 1.25rem 1rem; border-right: 1px solid var(--line); background: var(--card); }
+nav h2 { font-size: .875rem; margin: 1.25rem 0 .25rem; }
+nav h2 a { color: var(--text); }
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav li a { display: block; padding: .1rem 0 .1rem .75rem; font-size: .875rem; overflow-wrap: anywhere; }
+#search { width: 100%; padding: .5rem .75rem; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
+main { padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; max-width: 62rem; min-width: 0; }
+h1 { margin: 0; font-size: 1.9rem; line-height: 1.25; }
+.version { margin: .25rem 0 1.5rem; color: var(--muted); }
+main h2 { margin: 2.5rem 0 1rem; font-size: 1.4rem; }
+article { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.25rem; margin: 0 0 1rem; }
+article:target { border-color: var(--link); }
+article > :last-child { margin-bottom: 0; }
+h3 { margin: 0 0 .5rem; font-size: 1.1rem; overflow-wrap: anywhere; }
+h3 a { color: inherit; }
+.paths { list-style: none; margin: 0 0 .75rem; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.format { color: var(--muted); font-size: .8rem; margin-right: .4rem; }
+.format:empty { display: none; }
+.table { overflow-x: auto; margin: 0 0 1rem; }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; }
+th, td { text-align: left; vertical-align: top; padding: .4rem .75rem .4rem 0; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; }
+td:first-child { min-width: 9rem; }
+details { margin: 0 0 .5rem; }
+summary { cursor: pointer; color: var(--link); }
+pre { margin: .5rem 0; padding: .85rem 1rem; background: var(--code); border-radius: 6px; overflow: auto; max-height: 30rem; tab-size: 4; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+pre b { color: var(--key); font-weight: normal; }
+pre i { color: var(--string); font-style: normal; }
+pre em { color: var(--number); font-style: normal; }
+[hidden] { display: none !important; }
+@media (max-width: 800px) {
+	body { display: block; }
+	td:first-child { min-width: 6rem; }
+	nav { position: static; height: auto; max-height: 45vh; border-right: 0; border-bottom: 1px solid var(--line); }
+}
+@media print {
+	body { display: block; }
+	nav { display: none; }
+}
+</style>
+</head>
+<body>
+<nav aria-label="Endpoints">
+<input type="search" id="search" placeholder="Search" aria-label="Search">
+{{navigation}}
+</nav>
+<main>
+<h1>{{title}}</h1>
+<p class="version">Version {{version}} · <a href="{{source}}">Source code</a></p>
+{{intro}}
+{{content}}
+<p id="nothing" hidden>Nothing found.</p>
+</main>
+<script>
+const articles = [...document.querySelectorAll('article')];
+const links = new Map([...document.querySelectorAll('nav li a')].map((x) => [x.hash.slice(1), x.parentNode]));
+const search = document.getElementById('search');
+search.addEventListener('input', () => {
+	const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+	for (const article of articles) {
+		article.hidden = !words.every((x) => article.dataset.search.includes(x));
+		links.get(article.id).hidden = article.hidden;
+	}
+	for (const section of document.querySelectorAll('main > section')) section.hidden = words.length > 0 && !section.querySelector('article:not([hidden])');
+	for (const list of document.querySelectorAll('nav ul')) {
+		const hidden = words.length > 0 && !list.querySelector('li:not([hidden])');
+		list.hidden = hidden;
+		if (list.previousElementSibling?.localName === 'h2') list.previousElementSibling.hidden = hidden;
+	}
+	document.getElementById('nothing').hidden = articles.some((x) => !x.hidden);
+});
+</script>
+</body>
+</html>

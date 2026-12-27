@@ -1,0 +1,16 @@
+{
+  "name": "openwebif-browsertest",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "up": "bash docker/up.sh",
+    "test": "playwright test",
+    "update": "playwright test --update-snapshots",
+    "report": "playwright show-report report",
+    "logs": "docker compose logs",
+    "down": "docker compose down"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

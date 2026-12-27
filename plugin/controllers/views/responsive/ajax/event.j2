@@ -1,0 +1,130 @@
+{% set dumps = pyimport("json", "dumps") %}
+{% set quote = pyimport("urllib.parse", "quote") %}
+{% set tstrings = pyimport("Plugins.Extensions.OpenWebif.controllers.i18n", "tstrings") %}
+{% set showPicons, showPiconBackground = pyimport("Plugins.Extensions.OpenWebif.controllers.defaults", "showPicons", "showPiconBackground") %}
+
+{% set etime = time.localtime(event.begin) %}
+{% set channel = event.channel %}
+{% set channelQuoteEscaped = channel.replace("&#x27;", "\\'") %}
+{% set title = event.title.replace("'", "\\'") %}
+{% set sref = quote(event.sref, safe=' ~@#$()*!+=:;,.?/\'') %}
+{% set atTitle = quote(event.title, safe='') %}
+{% set atSref = quote(event.sref, safe='') %}
+{% set sRefQuoteEscaped = sref.replace("'", "\\'") %}
+{% set endTime = int(event.begin + event.duration) %}
+{% set metadata = dumps({ 'sref': quote(event.sref), 'id': event.id, 'begin': event.begin, 'end': int(event.begin + event.duration) }, indent=None, separators=(",", ":")) %}
+
+{% set piconCssClass = '' %}
+{% if showPiconBackground() %}
+	{% set piconCssClass = 'picon--with-background' %}
+{% endif %}
+
+<div data-metadata='{{ metadata }}'>
+<div class="row clearfix float-end">
+	<div class="col-12">
+
+{% if showPicons() and 'picon' in event %}
+	{% set piconHTML = '<img class="img-fluid" src="%s" alt="Channel logo">' % event.picon %}
+		<div class="event-detail__picon {{ piconCssClass }}" style="margin: 0 auto;">
+			<a href="javascript:zapChannel('{{ sRefQuoteEscaped }}', '{{ channelQuoteEscaped }}');" title="{{ tstrings['zap_to'] }} {{ channel }}">{{ piconHTML }}</a>
+		</div>
+{% else %}
+		<h4>{{ channel }}</h4>
+{% endif %}
+
+		<div class="event-detail__actions m-b-10">
+		{% if type == "radio" %}
+			<!-- button type="button" onclick="addTimer('', '{{ sRefQuoteEscaped }}', '{{ channelQuoteEscaped }}', '');" class="link--not-skinned" title="{{ tstrings['add_timer'] }}"><i class="icon material-icons material-icons-centered">alarm_add</i></button -->
+		{% endif %}
+
+			<button type="button" onclick="zapChannel('{{ sRefQuoteEscaped }}', '{{ channelQuoteEscaped }}');" class="link--not-skinned" title="{{ tstrings['zap_to'] }} {{ channel }}"><i class="icon material-icons material-icons-centered">settings_remote</i></button>
+
+		{% if event.link != "" %}
+			{% if event.link != "NoStream" %}
+				<a href="{{ event.link }}" class="now-next__external-link link--not-skinned" target="extlink" title="{{ tstrings['open_in_new_window'] }}"><i class="material-icons material-icons-centered">phonelink</i></a>
+			{% endif %}
+		{% else %}
+			<button type="button" onclick="open_epg_dialog('{{ sRefQuoteEscaped }}', '{{ channelQuoteEscaped }}');" class="link--not-skinned" title="{{ tstrings['show_epg_for'] }} {{ channel }}" data-bs-toggle="modal" data-bs-target="#EPGModal"><i class="icon material-icons material-icons-centered">event_note</i></button>
+			<button type="button" onclick="jumper8001('{{ sRefQuoteEscaped }}', '{{ channelQuoteEscaped }}');" class="link--not-skinned" title="{{ tstrings['stream'] }} {{ channel }}"><i class="icon material-icons material-icons-centered">ondemand_video</i></button>
+			{% if transcoding %}
+			<button type="button" onclick="jumper8002('{{ sRefQuoteEscaped }}', '{{ channelQuoteEscaped }}');" class="link--not-skinned" title="{{ tstrings['stream'] }} ({{ tstrings['transcoded'] }}) {{ channel }}"><i class="icon material-icons material-icons-centered">smartphone</i></button>
+			{% endif %}
+		{% endif %}
+		</div>
+	</div>
+</div>
+
+<div class="row clearfix float-start">
+	<div class="col-12">
+		<h4 class="event-detail__title">{{ event.title }}</h4>
+		<h5 class="event-detail__time">{{ tstrings[("day_" + (time.strftime("%w", etime)))] }}. {{ time.strftime("%d", etime) }}. {{ tstrings[("month_" + (time.strftime("%m", etime)))] }} {{ event.begin_str }} - {{ event.end }}&nbsp;&nbsp;({{ int(event.duration/60) }} min)</h5>
+	</div>
+</div>
+<div class="row clearfix">
+	<div class="col-12">
+{% if event.title != event.shortdesc %}
+		<p class="event-detail__description">{{ event.shortdesc }}</p>
+{% endif %}
+	</div>
+</div>
+<div class="row clearfix">
+	<div class="col-12 m-t-10">
+		<p class="event-detail__description">
+			{{ event.longdesc.replace("\n","<br/>").replace("\u008a","<br/>") }}
+		</p>
+	</div>
+</div>
+{% if extEventInfoProvider %}
+<div class="row clearfix">
+	<div class="col-12 m-b-10">
+		<a href="{{ extEventInfoProvider['url'] }}{{ quote(event.title) }}" class="link--skinned" title="{{ tstrings['search_'+extEventInfoProvider['id']] }}" target="extdb">
+			<i class="material-icons material-icons-centered" style="margin-right: 0;">open_in_new</i>
+			{{ extEventInfoProvider['name'] }}
+		</a>
+	</div>
+</div>
+{% endif %}
+
+<div class="row clearfix">
+	<div class="col-12 event-detail__actions">
+
+{% if event.timer %}
+	{% if event.timer.isEnabled %}
+		<button onclick="toggleTimerStatus('{{ sRefQuoteEscaped }}', '{{ event.begin }}', '{{ event.end }}');" class="link--not-skinned" title="{{ tstrings['disable_timer'] }}">
+			<i class="material-icons material-icons-centered">alarm_off</i>
+		</button>
+	{% else %}
+		<button onclick="toggleTimerStatus('{{ sRefQuoteEscaped }}', '{{ event.begin }}', '{{ event.end }}');" class="link--not-skinned" title="{{ tstrings['enable_timer'] }}">
+			<i class="material-icons material-icons-centered">alarm_on</i>
+		</button>
+	{% endif %}
+		<button class="link--not-skinned" data-bs-target="#TimerModal" data-bs-toggle="modal" data-bs-dismiss="modal" title="{{ tstrings['edit_timer'] }}">
+			<i class="material-icons material-icons-centered">edit</i>
+		</button>
+		<button onclick="delTimerEvent('{{ sRefQuoteEscaped }}', '{{ event.id }}');" class="link--not-skinned" title="{{ tstrings['delete_timer'] }}">
+			<i class="material-icons material-icons-centered">delete</i>
+		</button>
+{% else %}
+		<button onclick="addTimerEvent('{{ sRefQuoteEscaped }}', '{{ event.id }}', false);" class="link--not-skinned" title="{{ tstrings['add_timer'] }}">
+			<i class="material-icons material-icons-centered">alarm_add</i>
+		</button>
+		<button class="link--not-skinned" data-bs-target="#TimerModal" data-bs-toggle="modal" data-bs-dismiss="modal" title="{{ tstrings['add'] }} & {{ tstrings['edit_timer'] }}">
+			<i class="material-icons material-icons-centered">alarm_add</i>
+			<i class="material-icons material-icons-centered">edit</i>
+		</button>
+		<button onclick="addTimerEvent('{{ sRefQuoteEscaped }}', '{{ event.id }}', true);" class="link--not-skinned" title="{{ tstrings['add_zaptimer'] }}">
+			<i class="material-icons material-icons-centered">add_alert</i>
+		</button>
+{% endif %}
+
+{% if at %}
+		<button onclick='location.href="#/at/new?name={{ atTitle }}&match={{ atTitle }}&timespanFrom={{ event.begin_str }}&timespanTo={{ event.end }}&sref={{ atSref }}";' class="link--not-skinned" title="{{ tstrings['add_autotimer'] }}" data-bs-dismiss="modal">
+			<i class="material-icons material-icons-centered">av_timer</i>
+		</button>
+{% endif %}
+		<button type="button" onclick="open_epg_similar_dialog('{{ sRefQuoteEscaped }}', '{{ event.id }}');" class="link--not-skinned" title="{{ tstrings['find_similar_events'] }}" data-bs-toggle="modal" data-bs-target="#EPGModal">
+			<i class="icon material-icons material-icons-centered">dynamic_feed</i>
+		</button>
+	</div>
+</div>
+</div>

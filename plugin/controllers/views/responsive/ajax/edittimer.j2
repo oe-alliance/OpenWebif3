@@ -1,0 +1,186 @@
+{% set loopVars = namespace() %}
+{% set tstrings = pyimport("Plugins.Extensions.OpenWebif.controllers.i18n", "tstrings") %}
+
+{% set dayNamesShort = [tstrings['mo'], tstrings['tu'], tstrings['we'], tstrings['th'], tstrings['fr'], tstrings['sa'], tstrings['su']] %}
+
+<form>
+<div class="form-group">
+	<div class="row clearfix">
+		<div class="col-sm-6">
+			<input type="checkbox" name="enabled" id="enabled" value="1">
+			<label for="enabled">{{ tstrings['enabled'] }}</label>
+		</div>
+	</div>
+	<div class="row clearfix">
+		<div class="col-sm-6">
+			<input type="checkbox" name="justplay" id="justplay" value="0">
+			<label for="justplay">{{ tstrings['just_play'] }}</label>
+		</div>
+		<div class="col-sm-6">
+			<input type="checkbox" name="always_zap" id="always_zap" value="0">
+			<label for="always_zap">{{ tstrings['zap_record'] }}</label>
+		</div>
+		{% if pipzap %}
+		<div class="col-sm-6">
+			<input type="checkbox" name="pipzap" id="pipzap" value="0">
+			<label for="pipzap">{{ tstrings['pipifposible'] }}</label>
+		</div>
+		{% else %}
+		<input type="checkbox" name="pipzap" id="pipzap" value="0" style="display:none">
+		{% endif %}
+	</div>
+	{% if allow_duplicate %}
+	<div class="row clearfix">
+		<div class="col-sm-6">
+			<input type="checkbox" name="allow_duplicate" id="allow_duplicate" value="1">
+			<label for="allow_duplicate">{{ tstrings['allow_duplicate'] }}:</label>
+		</div>
+	</div>
+	{% else %}
+	<input type="checkbox" name="allow_duplicate" id="allow_duplicate" value="0" style="display:none">
+	{% endif %}
+	<div class="row clearfix">
+		<div class="col-sm-3">
+			<label>{{ tstrings['name'] }}:</label>
+		</div>
+		<div class="col-sm-9">
+			<div class="form-line">
+				<input type="text" name="timername" id="timername" class="form-control" placeholder="{{ tstrings['name'] }}">
+			</div>
+		</div>
+	</div>
+	<div class="row clearfix">
+		<div class="col-sm-3">
+			<label>{{ tstrings['description'] }}:</label>
+		</div>
+		<div class="col-sm-9">
+			<div class="form-line">
+				<textarea rows="1" class="form-control no-resize auto-growth" name="description" id="description" placeholder="{{ tstrings['description'] }}"></textarea>
+			</div>
+		</div>
+	</div>
+	<div class="row clearfix"><p>&nbsp;</p></div>
+	<div class="row clearfix">
+		<div class="col-sm-3">
+			<label>{{ tstrings['channel'] }}:</label>
+		</div>
+		<!-- div class="col-sm-3">
+			<input type="checkbox" name="group1[]" id="cbradio">
+			<label for="cbradio">({{ tstrings['radio'] }})</label>
+		</div -->
+		<div class="col-sm-9">
+			<select class="form-control show-tick no-default-select ts-searchable" id="bouquet_select" name="bouquet_select">
+				<option value="0">{{ tstrings['nothing'] }}</option>
+			</select>
+		</div>
+	</div>
+	<div class="row clearfix"><p>&nbsp;</p></div>
+	<div class="row clearfix">
+		<div class="col-sm-6">
+			<label>{{ tstrings['start'] }}:</label>
+			<input type="datetime-local" name="timerbegin" id="timerbegin" class="form-control">
+		</div>
+		<div class="col-sm-6">
+			<label>{{ tstrings['end'] }}:</label>
+			<input type="datetime-local" name="timerend" id="timerend" class="form-control">
+		</div>
+	</div>
+	<div class="row clearfix">
+		<div class="col-sm-12">
+			<label>{{ tstrings['repeated'] }}:</label>
+		</div>
+	</div>
+	<div class="row clearfix">
+		<div class="col-sm-12" style="display: flex; justify-content: space-around;">
+		{% set loopVars.i = 0 %}
+		{% for day in dayNamesShort %}
+			{% set loopVars.value = 2 ** loopVars.i %}
+			<span>
+				<input type="checkbox" name="repeated" value="{{ loopVars.value }}" id="day{{ loopVars.i }}">
+				<label for="day{{ loopVars.i }}">{{ day }}</label>
+			</span>
+			{% set loopVars.i = loopVars.i+1 %}
+		{% endfor %}
+		</div>
+	</div>
+	<div class="row clearfix">
+		<div class="col-sm-3">
+			<label>{{ tstrings['location'] }}:</label>
+		</div>
+		<div class="col-sm-9">
+			<select class="form-control show-tick" id="dirname" name="dirname" >
+				<option value="None">{{ tstrings['default'] }}</option>
+			</select>
+		</div>
+	</div>
+	<div class="row clearfix">
+		<div class="col-sm-9 m-t-5 m-b-5 float-end">
+			<p>* Add a new location in the <strong>Bookmarks</strong> section of <a href="/#settings" target="settings">Settings</a></p><!-- TODO: i10n -->
+		</div>
+	</div>
+	<div class="row clearfix">
+		<div class="col-sm-3">
+			<label>{{ tstrings['after_event'] }}:</label>
+		</div>
+		<div class="col-sm-9">
+			<div class="form-group">
+			<select class="form-control show-tick" id="afterevent" name="afterevent">
+			<option value="0">{{ tstrings['nothing'] }}</option>
+			<option value="1">{{ tstrings['standby'] }}</option>
+			<option value="2">{{ tstrings['shutdown'] }}</option>
+			<option value="3" selected="">{{ tstrings['auto'] }}</option>
+			</select>
+			</div>
+		</div>
+	</div>
+
+	<span id="has_vpsplugin1">
+		<div class="row clearfix">
+			<div class="col-sm-6">
+				<input type="checkbox" name="vpsplugin_enabled" id="vpsplugin_enabled" value="0">
+				<label for="vpsplugin_enabled">{{ tstrings['vps'] }}:</label>
+			</div>
+			<span id="has_vpsplugin2">
+				<div class="col-sm-6">
+					<input type="checkbox" name="vpsplugin_safemode" id="vpsplugin_safemode" value="0">
+					<label for="vpsplugin_safemode">{{ tstrings['safe_mode'] }}:</label>
+				</div>
+			</span>
+		</div>
+	</span>
+
+	<div class="row clearfix">
+		<div class="col-sm-3">
+			<label>{{ tstrings['tags'] }}:</label>
+		</div>
+		<div class="col-sm-9">
+			<span id="tagsnew" style="margin:5px"></span>
+		</div>
+	</div>
+</div>
+</form>
+
+<script>
+	initTimerEditBegin();
+
+	document.querySelectorAll('.cbtvr').forEach((box) => box.addEventListener('click', () => {
+		document.querySelectorAll(`input[name="${box.name}"]`).forEach((other) => {
+			if (other !== box) other.checked = false;
+		});
+		initTimerBQ(isChecked('cbradio'));
+	}));
+
+	document.getElementById('vpsplugin_enabled').addEventListener('click', checkVPS);
+
+	document.getElementById('always_zap').addEventListener('click', function() {
+		document.getElementById('justplay').disabled = this.checked;
+	});
+
+	autosize(document.querySelectorAll('textarea.auto-growth'));
+	initBouquetSelect();
+
+	checkVPS();
+
+	AdminBSB.input.activate();
+	AdminBSB.select.activate();
+</script>

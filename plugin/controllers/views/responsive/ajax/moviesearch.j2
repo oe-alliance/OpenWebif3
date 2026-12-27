@@ -1,0 +1,221 @@
+{% set loopVars = namespace() %}
+{% set quote = pyimport("urllib.parse", "quote") %}
+{% set tstrings = pyimport("Plugins.Extensions.OpenWebif.controllers.i18n", "tstrings") %}
+{% set isSettingEnabled = pyimport("Plugins.Extensions.OpenWebif.controllers.defaults", "isSettingEnabled") %}
+
+{% if isSettingEnabled('min_movielist') == 'checked' %}
+
+	<div class="col-12 col-sm-12 col-md-12 col-lg-12">
+		<div class="card">
+			<div class="header">
+				<div class="row clearfix">
+					<div class="col-12 col-sm-6">
+						<h2><i class="material-icons material-icons-centered">movie</i>{{ tstrings['movies'] }}</h2>
+					</div>
+				</div>
+				<ul class="header-dropdown">
+					<li>
+						<li class="dropdown"><li class="dropdown"><a href="javascript:void(0);" onclick="lastcontenturl = '\'; load_maincontent_spin('ajax/movies'); return false;" ><i class="material-icons">autorenew</i></a>
+						<a href="javascript:void(0);" class="dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><i class="material-icons">more_vert</i></a>
+						<ul class="dropdown-menu float-end" id="timerbuttons">
+						<li><a href="javascript:void(0);" onclick="changeMoviesortSearch('name'); return false" ><i class="material-icons material-icons-centered">vertical_align_bottom</i>{{ tstrings['name'] }}</a></li>
+						<li><a href="javascript:void(0);" onclick="changeMoviesortSearch('named'); return false" ><i class="material-icons material-icons-centered">vertical_align_top</i>{{ tstrings['name'] }}</a></li>
+						<li><a href="javascript:void(0);" onclick="changeMoviesortSearch('date'); return false" ><i class="material-icons material-icons-centered">vertical_align_bottom</i>{{ tstrings['date'] }}</a></li>
+						<li><a href="javascript:void(0);" onclick="changeMoviesortSearch('dated'); return false" ><i class="material-icons material-icons-centered">vertical_align_top</i>{{ tstrings['date'] }}</a></li>
+						</ul>
+					</li>
+				</ul>
+				</div>
+				<div class="body">
+				<div id="content_main">
+				<div id="tvcontentmain">
+
+	{% set path = '' %}
+	<div class="row clearfix">
+		<div class="col-12" id="movies">
+	
+	{% set loopVars.count = 0 %}
+	{% for movie in movies %}
+
+	<div class="row row-striped clearfix pad-top-15">
+		<div class="col-12 col-md-6">
+	
+	{% if movie.descriptionExtended == '' %}
+		{% if movie.eventname != '' %}
+			<b><i class="material-icons material-icons-centered">movie</i>
+			{{ movie.eventname }} - {{ movie.servicename }}</b>
+			<span data-bs-toggle="collapse" data-bs-target="#eventid{{ loopVars.count }}" aria-expanded="false"aria-controls="collapseExample" style="cursor:pointer;"><b>
+			{{ movie.description }}</b><i class="material-icons material-icons-centered">expand_more</i></span>
+		{% else %}
+			<b><i class="material-icons material-icons-centered">movie</i>
+			{{ movie.filename }}</b>
+			<span data-bs-toggle="collapse" data-bs-target="#eventid{{ loopVars.count }}" aria-expanded="false"aria-controls="collapseExample" style="cursor:pointer;"><b>
+			{{ movie.description }}</b><i class="material-icons material-icons-centered">expand_more</i></span>
+		{% endif %}
+	{% elif movie.eventname != '' %}
+		<b><i class="material-icons material-icons-centered">movie</i>{{ movie.eventname }} - {{ movie.servicename }}</b>
+	{% else %}
+		<b><i class="material-icons material-icons-centered">movie</i>{{ movie.filename }}</b>
+	{% endif %}
+	</div>
+	<div class="col-12 col-md-3">
+	{% if movie.eventname != '' %}
+		{% set loopVars.da = tstrings[("day_" + (time.strftime("%w", time.localtime(movie.recordingtime))))] %}
+		<span>{{ loopVars.da }}. {{ movie.begintime }} | {{ movie.length }} min. / {{ movie.filesize_readable }}</span>
+	{% endif %}
+	</div>
+	<div class="col-12 col-md-3 align-right">
+	
+		<a href="javascript:void(0);" class="link--skinned" onclick="playRecording('{{ quote(movie.serviceref) }}');" title="{{ tstrings['playback'] }}"><i class="material-icons material-icons-centered">play_circle_outline</i></a>
+		{% if transcoding %}
+		<a href="javascript:void(0);" class="link--skinned" onclick="jumper80('{{ quote(movie.filename) }}');" title="{{ tstrings['stream'] }}: {{ movie.eventname }}"><i class="material-icons material-icons-centered">tv</i></a>
+		<a href="javascript:void(0);" class="link--skinned" onclick="jumper8003('{{ quote(movie.filename) }}');" title="{{ tstrings['stream'] }} ({{ tstrings['transcoded'] }}): {{ movie.eventname }}"><i class="material-icons material-icons-centered">phone_android</i></a>
+		{% else %}
+		<a href="web/ts.m3u?file={{ quote(movie.filename) }}" class="link--skinned" title="{{ tstrings['stream'] }} {{ movie.eventname }}" target="_blank"><i class="material-icons material-icons-centered">tv</i></a>
+		{% endif %}
+		
+		{% set loopVars.eventname_escaped = movie.eventname.replace("'", "\\'") %}
+		<a href="/file?action=download&file={{ quote(movie.filename) }}" class="link--skinned" title="{{ tstrings['download'] }} {{ movie.eventname }}"><i class="material-icons material-icons-centered">cloud_download</i></a>
+		<a href="javascript:void(0);" class="link--skinned" onclick="renameMovie('{{ quote(movie.serviceref) }}','{{ loopVars.eventname_escaped }}');" title="{{ tstrings['rename_recording'] }}"><i class="material-icons material-icons-centered">edit</i></a>
+		<a href="javascript:void(0);" class="link--skinned" onclick="deleteMovie('{{ quote(movie.serviceref) }}', '{{ loopVars.count }}', '{{ loopVars.eventname_escaped }}'); return false;" title="{{ tstrings['delete_recording'] }}"><i class="material-icons material-icons-centered">delete</i></a>
+	</div>
+	<div class="col-12 collapse" id="eventid{{ loopVars.count }}">
+	<p>{{ movie.descriptionExtended }}</p>
+	</div></div>
+	{% set loopVars.count = loopVars.count + 1 %}
+			{% endfor %}
+			</div>
+		</div>
+	</div>
+</div>
+
+</div></div></div>
+
+{% else %}
+	<div class="col-12 col-sm-12 col-md-12 col-lg-12">
+		<div class="card">
+			<div class="header">
+				<div class="row clearfix">
+					<div class="col-12 col-sm-6">
+						<h2><i class="material-icons material-icons-centered">movie</i>{{ tstrings['movies'] }}</h2>
+					</div>
+				</div>
+				<ul class="header-dropdown">
+					<li>
+						<li class="dropdown"><li class="dropdown"><a href="javascript:void(0);" onclick="lastcontenturl = '\'; load_maincontent_spin('ajax/movies'); return false;" ><i class="material-icons">autorenew</i></a>
+						<a href="javascript:void(0);" class="dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><i class="material-icons">more_vert</i></a>
+						<ul class="dropdown-menu float-end" id="timerbuttons">
+						<li><a href="javascript:void(0);" onclick="changeMoviesortSearch('name'); return false" ><i class="material-icons material-icons-centered">vertical_align_bottom</i>{{ tstrings['name'] }}</a></li>
+						<li><a href="javascript:void(0);" onclick="changeMoviesortSearch('named'); return false" ><i class="material-icons material-icons-centered">vertical_align_top</i>{{ tstrings['name'] }}</a></li>
+						<li><a href="javascript:void(0);" onclick="changeMoviesortSearch('date'); return false" ><i class="material-icons material-icons-centered">vertical_align_bottom</i>{{ tstrings['date'] }}</a></li>
+						<li><a href="javascript:void(0);" onclick="changeMoviesortSearch('dated'); return false" ><i class="material-icons material-icons-centered">vertical_align_top</i>{{ tstrings['date'] }}</a></li>
+						</ul>
+					</li>
+				</ul>
+				</div>
+				<div class="body">
+				<div id="content_main">
+				<div id="tvcontentmain">
+				{% set path = '' %}
+	<div class="row clearfix">
+	<div class="col-12" id="movies">
+
+	{% set loopVars.count = 0 %}
+	{% for movie in movies %}
+	
+	<div class="card" id="{{ loopVars.count }}">
+	<div class="header">
+	<div class="row clearfix">
+	<div class="col-8">
+
+	{% if movie.eventname != '' %}
+		{% set loopVars.da = tstrings[("day_" + (time.strftime("%w", time.localtime(movie.recordingtime))))] %}
+		<span>{{ loopVars.da }}. {{ movie.begintime }} | {{ movie.length }} min. / {{ movie.filesize_readable }}</span>
+	{% endif %}
+
+	{% if movie.descriptionExtended == '' %}
+		{% if movie.eventname != '' %}
+			<b><i class="material-icons material-icons-centered">movie</i>
+			{{ movie.eventname }} - {{ movie.servicename }}</b>
+			<span data-bs-toggle="collapse" data-bs-target="#eventid{{ loopVars.count }}" aria-expanded="false"aria-controls="collapseExample" style="cursor:pointer;"><b>
+			{{ movie.description }}</b><i class="material-icons material-icons-centered">expand_more</i></span>
+		{% else %}
+			<b><i class="material-icons material-icons-centered">movie</i>
+			{{ movie.filename }}</b>
+			<span data-bs-toggle="collapse" data-bs-target="#eventid{{ loopVars.count }}" aria-expanded="false"aria-controls="collapseExample" style="cursor:pointer;"><b>
+			{{ movie.description }}</b><i class="material-icons material-icons-centered">expand_more</i></span>
+		{% endif %}
+	{% elif movie.eventname != '' %}
+		<b><i class="material-icons material-icons-centered">movie</i>{{ movie.eventname }} - {{ movie.servicename }}</b>
+	{% else %}
+		<b><i class="material-icons material-icons-centered">movie</i>{{ movie.filename }}</b>
+	{% endif %}
+	</div>
+	<div class="col-12 col-md-3">
+	{% if movie.eventname != '' %}
+		<h2><i class="material-icons material-icons-centered">movie</i>{{ movie.eventname }} - {{ movie.servicename }}</h2>
+	{% else %}
+		<h2><i class="material-icons material-icons-centered">movie</i>{{ movie.filename }}</h2>
+	{% endif %}
+	</div>
+	<div class="col-4">
+	<ul class="header-dropdown">
+		<li><span role="button"><a href='#' onclick="playRecording('{{ quote(movie.serviceref) }}');" title="{{ tstrings['playback'] }}"><i class="material-icons material-icons-centered">play_circle_outline</i></a></span></li>
+		{% if transcoding %}
+		<li><span role="button"><a href="javascript:void(0);" onclick="jumper80('{{ quote(movie.filename) }}');" title="{{ tstrings['stream'] }}: {{ movie.eventname }}"><i class="material-icons material-icons-centered">tv</i></a></span></li>
+		<li><span role="button"><a href="javascript:void(0);" onclick="jumper8003('{{ quote(movie.filename) }}');" title="{{ tstrings['stream'] }} ({{ tstrings['transcoded'] }}): {{ movie.eventname }}"><i class="material-icons material-icons-centered">phone_android</i></a></span></li>
+		{% else %}
+		<li><span role="button"><a target="_blank" href='web/ts.m3u?file={{ quote(movie.filename) }}' title="{{ tstrings['stream'] }} {{ movie.eventname }}"><i class="material-icons material-icons-centered">tv</i></a></span></li>
+		{% endif %}
+
+		{% set loopVars.eventname_escaped = movie.eventname.replace("'", "\\'") %}
+		<li><span role="button"><a href='/file?action=download&file={{ quote(movie.filename) }}' title="{{ tstrings['download'] }} {{ movie.eventname }}"><i class="material-icons material-icons-centered">cloud_download</i></a></span></li>
+		<li><span role="button"><a href='#' onclick="renameMovie('{{ quote(movie.serviceref) }}','{{ loopVars.eventname_escaped }}');" title="{{ tstrings['rename_recording'] }}"><i class="material-icons material-icons-centered">edit</i></a></span></li>
+		<li><span role="button"><a href='#' onclick="deleteMovie('{{ quote(movie.serviceref) }}', '{{ loopVars.count }}', '{{ loopVars.eventname_escaped }}'); return false;" title="{{ tstrings['delete_recording'] }}"><i class="material-icons material-icons-centered">delete</i></a></span></li>
+	</ul>
+	</div></div>
+<div class="row clearfix" style="margin-bottom:-25px;">
+	<div class="col-8">
+			{% set loopVars.da = tstrings[("day_" + (time.strftime("%w", time.localtime(movie.recordingtime))))] %}
+			<span>{{ loopVars.da }}</span>
+				{% set loopVars.w = movie.lastseen %}
+				{% set loopVars.size = '0' %}
+				{% if loopVars.w > 0 %}
+					{% set loopVars.w = loopVars.w * 70 / 100 %}
+					{% set loopVars.size = str(loopVars.w) %}
+					<div class="ui-progressbar ui-corner-all ui-widget ui-widget-content">
+						<div class="ui-progressbar-value ui-corner-left ui-widget-header" style="width: {{ loopVars.size }};"></div>
+					</div>
+				{% endif %}
+				<div class="progress progress-striped" style="margin-bottom:0px;width:35%;max-width:200px;min-width:100px;height:10px;">
+					<div class="progress-bar bg--skinned" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:{{ loopVars.size }}%;"></div>
+				</div>
+				<span>{{ movie.length }} min. / {{ movie.filesize_readable }}</span>
+	</div>
+	</div>
+
+	</div>
+									<div class="body">
+										<div class="row clearfix" style="margin-bottom:-25px;">
+											<div class="col-12">
+												<span data-bs-toggle="collapse" data-bs-target="#eventid{{ loopVars.count }}" aria-expanded="false"aria-controls="collapseExample" style="cursor:pointer;"><b>{{ movie.description }}</b><i class="material-icons material-icons-centered">expand_more</i></span>
+												<div class="collapse" id="eventid{{ loopVars.count }}">
+													<p>{{ movie.descriptionExtended }}</p>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+						</div>
+					</div>
+					
+	{% set loopVars.count = loopVars.count + (1) %}
+			{% endfor %}
+			</div>
+		</div>
+	</div>
+</div>
+
+</div></div></div>
+
+{% endif %}

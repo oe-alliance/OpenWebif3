@@ -1,0 +1,119 @@
+{% set tstrings = pyimport("Plugins.Extensions.OpenWebif.controllers.i18n", "tstrings") %}
+{% macro select(config) %}
+<tr>
+<td{{ (' style="padding-left: %dpx;"' % (config.indent * 20 + 4)) if config.indent else '' }}>{{ config.description }}</td>
+<td>
+	<select id="{{ config.path }}" data-config-type="select" onchange="updateConfig('{{ config.path }}', this.value, '{{ key }}');">
+		{% for choice in config.data.choices %}
+			{% if str(config.data.current) == str(choice[0]) %}
+				<option value="{{ choice[0] }}" selected="true">{{ choice[1] }}</option>
+			{% else %}
+				<option value="{{ choice[0] }}">{{ choice[1] }}</option>
+			{% endif %}
+		{% endfor %}
+	</select>
+</td>
+</tr>
+{% endmacro %}
+
+{% macro checkbox(config) %}
+<tr>
+<td{{ (' style="padding-left: %dpx;"' % (config.indent * 20 + 4)) if config.indent else '' }}>{{ config.description }}</td>
+<td>
+	{% if config.data.current %}
+		<input type="checkbox" id="{{ config.path }}" data-config-type="checkbox" checked="true" onclick="updateConfig('{{ config.path }}', this.checked, '{{ key }}');" />
+	{% else %}
+		<input type="checkbox" id="{{ config.path }}" data-config-type="checkbox" onclick="updateConfig('{{ config.path }}', this.checked, '{{ key }}');" />
+	{% endif %}
+</td>
+</tr>
+{% endmacro %}
+
+{% macro multicheckbox(config) %}
+<tr>
+<td{{ (' style="padding-left: %dpx;"' % (config.indent * 20 + 4)) if config.indent else '' }}>{{ config.description }}</td>
+<td>
+	{% for choice in config.data.choices %}
+		{% if choice in config.data.current %}
+			<input type="checkbox" id="{{ config.path }}_{{ choice }}" data-config-type="multicheckbox" data-config-group="{{ config.path }}" checked="true" onclick="updateConfig('{{ config.path }}', {{ choice }}, '{{ key }}');" />
+		{% else %}
+			<input type="checkbox" id="{{ config.path }}_{{ choice }}" data-config-type="multicheckbox" data-config-group="{{ config.path }}" onclick="updateConfig('{{ config.path }}', {{ choice }}, '{{ key }}');" />
+		{% endif %}
+		{{ choice }}
+	{% endfor %}
+</td>
+</tr>
+{% endmacro %}
+
+{% macro number(config) %}
+<tr>
+<td{{ (' style="padding-left: %dpx;"' % (config.indent * 20 + 4)) if config.indent else '' }}>{{ config.description }}</td>
+<td>
+	<input type="text" id="{{ config.path }}" data-config-type="number" value="{{ config.data.current }}" onkeydown="numberTextboxKeydownFilter(event);" onchange="updateConfig('{{ config.path }}', this.value, '{{ key }}');">
+</td>
+</tr>
+{% endmacro %}
+
+{% macro text(config) %}
+<tr>
+<td{{ (' style="padding-left: %dpx;"' % (config.indent * 20 + 4)) if config.indent else '' }}>{{ config.description }}</td>
+<td>
+	<input type="text" id="{{ config.path }}" data-config-type="text" value="{{ config.data.current }}" onchange="updateConfig('{{ config.path }}', this.value, '{{ key }}');">
+</td>
+</tr>
+{% endmacro %}
+
+{% macro heading(config) %}
+<tr>
+<td colspan="2" class="ui-widget-header" style="padding: 4px 6px;">{{ config.description }}</td>
+</tr>
+{% endmacro %}
+
+{% macro password(config) %}
+<tr>
+<td{{ (' style="padding-left: %dpx;"' % (config.indent * 20 + 4)) if config.indent else '' }}>{{ config.description }}</td>
+<td>
+	<input type="password" id="{{ config.path }}" data-config-type="password" value="" placeholder="{{ '&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;' if config.data.isset else '' }}" autocomplete="new-password" onchange="updateConfig('{{ config.path }}', this.value, '{{ key }}');">
+</td>
+</tr>
+{% endmacro %}
+
+<div id="content_main">
+	<h3 class="ui-widget-header">{{ title }}</h3>
+	<table id="configuration">
+		{% for config in configs %}
+			{% if config.data.type == "select" %}
+				{{ select(config) }}
+			{% elif config.data.type == "checkbox" %}
+				{{ checkbox(config) }}
+			{% elif config.data.type == "multicheckbox" %}
+				{{ multicheckbox(config) }}
+			{% elif config.data.type == "number" %}
+				{{ number(config) }}
+			{% elif config.data.type == "text" %}
+				{{ text(config) }}
+			{% elif config.data.type == "password" %}
+				{{ password(config) }}
+			{% elif config.data.type == "slider" %}
+				{{ number(config) }}
+			{% elif config.data.type == "heading" %}
+				{{ heading(config) }}
+			{% endif %}
+		{% endfor %}
+	</table>
+	<div style="margin-top: 15px; padding: 10px; text-align: right;">
+		<button id="btn_cancel" class="ui-button ui-widget ui-corner-all" style="margin-right: 10px;">{{ tstrings['cancel'] }}</button>
+		<button id="btn_save" class="ui-button ui-widget ui-corner-all ui-button-primary">{{ tstrings['save'] }}</button>
+	</div>
+</div>
+
+<script type="text/javascript">
+onReady(function() {
+	byId('btn_save').addEventListener('click', function() {
+		saveAllConfig('{{ key }}');
+	});
+	byId('btn_cancel').addEventListener('click', function() {
+		cancelAllConfig('{{ key }}');
+	});
+});
+</script>

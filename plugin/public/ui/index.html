@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>OpenWebif</title>
+	<link rel="icon" href="../images/favicon.png">
+	<script>
+		// Before anything is drawn, otherwise the page flashes in the other colours.
+		document.documentElement.dataset.theme = localStorage.getItem('owif.ui.theme') ?? 'auto';
+	</script>
+	<link rel="stylesheet" href="ui.css">
+	<script type="module" src="tv.js"></script>
+</head>
+<body>
+	<header>
+		<h1 data-text="television"></h1>
+		<span id="onair"></span>
+		<div id="themes" role="group">
+			<button type="button" data-theme-choice="auto" data-title="theme_auto">◐</button>
+			<button type="button" data-theme-choice="light" data-title="theme_light">☀</button>
+			<button type="button" data-theme-choice="dark" data-title="theme_dark">☾</button>
+		</div>
+	</header>
+	<div class="layout">
+		<nav id="bouquets" data-label="bouquets"></nav>
+		<section id="channels" data-label="channels">
+			<input type="search" id="search" autocomplete="off" data-placeholder="search">
+			<div id="list"></div>
+		</section>
+		<main id="details" hidden></main>
+	</div>
+	<div id="message" role="status" hidden></div>
+</body>
+</html>

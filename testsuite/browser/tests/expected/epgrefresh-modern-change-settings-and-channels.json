@@ -1,0 +1,41 @@
+{
+  "settings": [
+    "config.plugins.epgrefresh.enabled",
+    "False",
+    "config.plugins.epgrefresh.enablemessage",
+    "True",
+    "config.plugins.epgrefresh.begin",
+    "1797370200",
+    "config.plugins.epgrefresh.end",
+    "1797316200",
+    "config.plugins.epgrefresh.interval_seconds",
+    "45",
+    "config.plugins.epgrefresh.delay_standby",
+    "25",
+    "config.plugins.epgrefresh.inherit_autotimer",
+    "False",
+    "config.plugins.epgrefresh.afterevent",
+    "False",
+    "config.plugins.epgrefresh.force",
+    "True",
+    "config.plugins.epgrefresh.wakeup",
+    "True",
+    "config.plugins.epgrefresh.parse_autotimer",
+    "never",
+    "config.plugins.epgrefresh.lastscan",
+    "0",
+    "config.plugins.epgrefresh.adapter",
+    "main",
+    "config.plugins.epgrefresh.skipProtectedServices",
+    "bg_only",
+    "False",
+    "True",
+    "1.4"
+  ],
+  "services": [
+    "Demo TV",
+    "Movie Max HD",
+    "News 24 HD",
+    "Sport One HD"
+  ]
+}

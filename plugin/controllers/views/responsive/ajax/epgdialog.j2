@@ -1,0 +1,159 @@
+{% set loopVars = namespace() %}
+{% set dumps = pyimport("json", "dumps") %}
+{% set quote = pyimport("urllib.parse", "quote") %}
+{% set tstrings = pyimport("Plugins.Extensions.OpenWebif.controllers.i18n", "tstrings") %}
+{% set isSettingEnabled, showPiconBackground = pyimport("Plugins.Extensions.OpenWebif.controllers.defaults", "isSettingEnabled", "showPiconBackground") %}
+
+{% set piconCssClass = '' %}
+{% if showPiconBackground() %}
+	{% set piconCssClass = 'picon--with-background' %}
+{% endif %}
+
+<div class="col-12 col-sm-12 col-md-12 col-lg-12">
+	<div class="card">
+		<div class="header">
+			<div class="row clearfix">
+				<div class="col-12 col-sm-6">
+					<h2><i class="icon material-icons material-icons-centered">manage_search</i>{{ tstrings['epgsearch'] }}</h2>
+				</div>
+			</div>
+		</div>
+		<div class="body" id="epgcards">
+
+{% if len(events) == 0 %}
+			<p>{{ tstrings['epg_no_matches'] }}</p>
+{% else %}
+
+{% set loopVars.dataid = 0 %}
+{% for event in events %}
+		{% set loopVars.metadata = dumps({ 'sref': quote(event.sref), 'id': event.id, 'begin': event.begin, 'end': event.end }, indent=None, separators=(",", ":")) %}
+
+		{% set loopVars.channel = event.sname.replace("'", "\\'") %}
+		{% set loopVars.title = event.title.replace("'", "\\'") %}
+		{% set loopVars.sref = quote(event.sref, safe=' ~@#$()*!+=:;,.?/\'') %}
+		{% set loopVars.atTitle = quote(event.title, safe='') %}
+		{% set loopVars.atSref = quote(event.sref, safe='') %}
+
+{% if isSettingEnabled('minepglist') == 'checked' %}
+
+		<div class="row row-striped clearfix pad-top-15">
+			<div class="col-12 col-md-6">
+				<div class="row" data-metadata='{{ loopVars.metadata }}'><!-- single quotes are required for json output -->
+					<div class="col-3">
+						<span class="epg__picon {{ piconCssClass }}">
+							<img src="{{ event.picon }}" title="" class="img-fluid" style="width:80px;margin-top:-10px">
+						</span>
+							</div>
+							<div class="col-9">
+								<span data-bs-toggle="collapse" data-bs-target="#evenid{{ loopVars.dataid }}" aria-expanded="false"aria-controls="collapseExample" style="cursor:pointer;">
+								<b>{{ event.sname }}</b> - {{ event.title }}<i class="material-icons material-icons-centered">expand_more</i>
+								</span>
+							</div>
+						</div>
+					</div>
+					<div class="col-12 col-md-3">
+						<span>{{ event.date }} - {{ event.begin }}&nbsp;-&nbsp;{{ event.end }}&nbsp;({{ event.duration }} min.)</span>
+					</div>
+					<div class="col-12 col-md-3 align-right">
+						<a href="javascript:void(0);" class="link--skinned" onclick="addTimerEvent('{{ loopVars.sref }}',{{ event.id }},false);return false;" title="{{ tstrings['add_timer'] }}"><i class="material-icons material-icons-centered">alarm_add</i></a>
+						<a href="javascript:void(0);" class="deltimer link--skinned" onclick="delTimerEvent('{{ loopVars.sref }}',{{ event.id }});return false;" title="{{ tstrings['delete_timer'] }}"></a>
+						<a href="javascript:void(0);" class="link--skinned" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#TimerModal" data-evid="{{ event.id }}" data-ref="{{ loopVars.sref }}" title="{{ tstrings['edit_timer'] }}"><i class="material-icons material-icons-centered">alarm</i></a>
+						<a href="javascript:void(0);" class="link--skinned" onclick="addTimerEvent('{{ loopVars.sref }}',{{ event.id }},true);return false;" title="{{ tstrings['add_zaptimer'] }}"><i class="material-icons material-icons-centered">rotate_90_degrees_ccw</i></a>
+					{% if at %}
+						<a href="javascript:void(0);" data-bs-dismiss="modal" onclick='location.href="#/at/new?name={{ loopVars.atTitle }}&match={{ loopVars.atTitle }}&timespanFrom={{ event.begin }}&timespanTo={{ event.end }}&sref={{ loopVars.atSref }}";' class="link--skinned" title="{{ tstrings['add_autotimer'] }}">
+							<i class="material-icons material-icons-centered">av_timer</i>
+						</a>
+					{% endif %}
+					{% if extEventInfoProvider %}
+						<a href="{{ extEventInfoProvider['url'] }}{{ quote(event.title) }}" class="link--skinned" title="{{ tstrings['search_'+extEventInfoProvider['id']] }}" target="extdb">[{{ extEventInfoProvider['name'] }}]</a>
+					{% endif %}
+					</div>
+					<div class="col-12 collapse" id="evenid{{ loopVars.dataid }}">
+					<p>{{ event.shortdesc }}</p>
+					<p>
+					{{ event.longdesc.replace('\n','<br/>').replace('\8a','<br/>') }}
+					</p>
+				</div>
+			</div>
+
+{% else %}
+
+		<div class="row clearfix">
+			<div class="col-12">
+				<div class="card" style="margin-bottom:-25px;" data-metadata='{{ loopVars.metadata }}'><!-- single quotes are required for json output -->
+					<div class="header">
+						<div class="row clearfix">
+							<div class="col-12 col-md-2" style="margin-bottom:-10px;">
+								<span class="epg__picon {{ piconCssClass }}">
+									<img src="{{ event.picon }}" title="" class="img-fluid" style="width:100px;">
+								</span>
+								<label style="display:block;">{{ event.sname }}</label>
+								{% if 'ns' in event %}
+									<br />
+									<span>
+									{% if '4097:' in event.sref or '5002:' in event.sref or 'http%3a' in event.sref or 'https%3a' in event.sref %}
+										IPTV
+									{% else %}
+										{{ event.service_type }} / {{ event.ns }}
+									{% endif %}
+									</span>
+								{% endif %}
+								</div>
+								<div class="col-12 col-md-6" style="word-break: break-all">
+								<h2>{{ event.title }}</h2>
+								<div>
+								<a href="javascript:void(0);" class="link--skinned" onclick="addTimerEvent('{{ loopVars.sref }}',{{ event.id }},false);return false;" title="{{ tstrings['add_timer'] }}"><i class="material-icons material-icons-centered">alarm_add</i></a>
+								<a href="javascript:void(0);" class="deltimer link--skinned" onclick="delTimerEvent('{{ loopVars.sref }}',{{ event.id }});return false;" title="{{ tstrings['delete_timer'] }}"></a>
+								<a href="javascript:void(0);" class="link--skinned" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#TimerModal" data-evid="{{ event.id }}" data-ref="{{ loopVars.sref }}" title="{{ tstrings['edit_timer'] }}"><i class="material-icons material-icons-centered">alarm</i></a>
+								<a href="javascript:void(0);" class="link--skinned" onclick="addTimerEvent('{{ loopVars.sref }}',{{ event.id }},true);return false;" title="{{ tstrings['add_zaptimer'] }}"><i class="material-icons material-icons-centered">rotate_90_degrees_ccw</i></a>
+							{% if at %}
+								<a href="javascript:void(0);" data-bs-dismiss="modal" onclick='location.href="#/at/new?name={{ loopVars.atTitle }}&match={{ loopVars.atTitle }}&timespanFrom={{ event.begin }}&timespanTo={{ event.end }}&sref={{ loopVars.atSref }}";' class="link--skinned" title="{{ tstrings['add_autotimer'] }}">
+								<i class="material-icons material-icons-centered">av_timer</i>
+								</a>
+							{% endif %}
+							{% if extEventInfoProvider %}
+								<a href="{{ extEventInfoProvider['url'] }}{{ quote(event.title) }}" class="link--skinned" title="{{ tstrings['search_'+extEventInfoProvider['id']] }}" target="extdb">{{ extEventInfoProvider['name'] }}</a>
+							{% endif %}
+							</div>
+						</div>
+						<div class="col-12 col-md-4 align-right" style="word-break: break-all">
+						<h2>{{ event.date }}</h2>
+						<span>{{ event.begin }}&nbsp;-&nbsp;{{ event.end }}&nbsp;({{ event.duration }} min.)</span>
+						</div>
+					</div>
+				</div>
+				<div class="body">
+					<div class="row clearfix">
+						<div class="col-12">
+						{% if event.longdesc != '' %}
+						<span data-bs-toggle="collapse" data-bs-target="#evenid{{ loopVars.dataid }}" aria-expanded="false"aria-controls="collapseExample" style="cursor:pointer;">
+						<p>{{ event.shortdesc }}</p>
+						<i class="material-icons material-icons-centered">expand_more</i></span>
+						<div class="collapse" id="evenid{{ loopVars.dataid }}">
+						<p>{{ event.longdesc.replace('\n','<br/>').replace('\8a','<br/>') }}</p>
+						</div>
+						{% else %}
+						<span><p>{{ event.shortdesc }}</p></span>
+						{% endif %}
+					</div>
+				</div>
+			</div>
+		</div>
+		</div>
+		</div>
+
+{% endif %}
+
+	{% set loopVars.dataid = loopVars.dataid+1 %}
+	{% endfor %}
+
+<script>
+	var reloadTimers = true;
+	loadInto('#editTimerForm', 'ajax/edittimer');
+</script>
+
+{% endif %}
+
+		</div>
+	</div>
+</div>

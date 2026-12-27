@@ -1,0 +1,217 @@
+{% set loopVars = namespace() %}
+{% set dumps = pyimport("json", "dumps") %}
+{% set quote = pyimport("urllib.parse", "quote") %}
+{% set localtime, strftime = pyimport("time", "localtime", "strftime") %}
+{% set tstrings = pyimport("Plugins.Extensions.OpenWebif.controllers.i18n", "tstrings") %}
+{% set isSettingEnabled = pyimport("Plugins.Extensions.OpenWebif.controllers.defaults", "isSettingEnabled") %}
+
+<div class="col-12 col-sm-12 col-md-12 col-lg-12">
+	<div class="card">
+		<div class="header">
+			<div class="row clearfix">
+				<div class="col-12 col-sm-6">
+					<h2><i class="material-icons material-icons-centered">alarm</i>{{ tstrings['timers']|websafe }}</h2>
+				</div>
+			</div>
+			<ul class="header-dropdown m-r-5">
+				<li class="dropdown">
+					<a href="javascript:void(0);" class="dropdown-toggle m-l-5 m-r-5" title="{{ tstrings['sort']|websafe }}" data-bs-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><i class="material-icons">sort</i></a>
+					<ul class="dropdown-menu float-end">
+						<li><a href="javascript:void(0);" onclick="lastcontenturl='';load_maincontent('ajax/timers'); return false;"><i class="material-icons material-icons-centered">vertical_align_center</i>{{ tstrings['default']|websafe }}</a></li>
+						<li><a href="javascript:void(0);" onclick="lastcontenturl='';load_maincontent('ajax/timers?sort=name'); return false;"><i class="material-icons material-icons-centered">vertical_align_bottom</i>{{ tstrings['name']|websafe }}</a></li>
+						<li><a href="javascript:void(0);" onclick="lastcontenturl='';load_maincontent('ajax/timers?sort=named'); return false;"><i class="material-icons material-icons-centered">vertical_align_top</i>{{ tstrings['name']|websafe }}</a></li>
+						<li><a href="javascript:void(0);" onclick="lastcontenturl='';load_maincontent('ajax/timers?sort=date'); return false;"><i class="material-icons material-icons-centered">vertical_align_bottom</i>{{ tstrings['date']|websafe }}</a></li>
+						<li><a href="javascript:void(0);" onclick="lastcontenturl='';load_maincontent('ajax/timers?sort=dated'); return false;"><i class="material-icons material-icons-centered">vertical_align_top</i>{{ tstrings['date']|websafe }}</a></li>
+					</ul>
+				</li>
+				<li>
+					<a href="javascript:void(0);" class="dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><i class="material-icons">more_vert</i></a>
+					<ul class="dropdown-menu float-end" id="timerbuttons">
+						<li class="dropdown"><a href="javascript:void(0);" onclick="lastcontenturl='';load_maincontent('ajax/timers'); return false;"><i class="material-icons">autorenew</i>{{ tstrings['reload']|websafe }}</a>
+						<li><a href="#addtimer" data-bs-toggle="modal" data-bs-target="#TimerModal" id="timerbutton0"><i class="material-icons material-icons-centered">alarm_add</i>{{ tstrings['add_timer']|websafe }}</a></li>
+						<li><a href="javascript:void(0);" onclick="lastcontenturl='';cleanupTimer(); return false"><i class="material-icons material-icons-centered">delete_forever</i>{{ tstrings['cleanup_timer']|websafe }}</a></li>
+						<li><a href="javascript:void(0);" onclick="lastcontenturl='';load_maincontent('ajax/timers'); return false;"><i class="material-icons material-icons-centered">autorenew</i>{{ tstrings['refresh_timer']|websafe }}</a></li>
+					</ul>
+				</li>
+			</ul>
+		</div>
+		<div class="body">
+			<div id="content_main" >
+				<div id="tvcontentmain">
+
+{% if isSettingEnabled('mintimerlist') == 'checked' %}
+<div class="row clearfix" id="timers">
+	<div class="col-12">
+{% else %}
+<div id="timers">
+	{% if len(timers) == 0 %}
+		<p><a href="#addtimer" class="link--skinned" data-bs-toggle="modal" data-bs-target="#TimerModal" id="timerbutton0"><i class="material-icons material-icons-centered">alarm_add</i>{{ tstrings['add_timer']|websafe }}</a></p>
+	{% endif %}
+{% endif %}
+
+{% for timer in timers %}
+
+{% set loopVars.sref = quote(timer.serviceref, safe=' ~@#$()*!+=:;,.?/\'') %}
+{% set loopVars.tname = quote(timer.name) %}
+{% set loopVars.metadata = dumps({ 'sref': quote(timer.serviceref), 'begin': timer.begin, 'end': timer.end }, indent=None, separators=(",", ":")) %}
+
+<div {{ 'class="row row-striped clearfix pad-top-15"' if (isSettingEnabled('mintimerlist') == 'checked') else '' }} id="{{ timer.begin|websafe }}-{{ timer.end|websafe }}" data-metadata='{{ loopVars.metadata|websafe }}'>
+
+{% if isSettingEnabled('mintimerlist') == 'checked' %}
+<div class="col-12 col-md-6">
+	<b>
+	{% if timer.disabled %}
+		<i class="material-icons material-icons-centered">alarm_off</i>
+	{% else %}
+		<i class="material-icons material-icons-centered">alarm_on</i>
+	{% endif %}
+		{{ timer.name|websafe }} - {{ timer.servicename|websafe }}
+	</b>
+	</div>
+	<div class="col-12 col-md-3">
+	<b>{{ tstrings[("day_" + (time.strftime("%w", time.localtime(timer.begin))))]|websafe }}</b>
+	<time>{{ timer.realbegin|websafe }}</time> - <time>{{ timer.realend|websafe }}</time>
+	<b>
+	{% if timer.disabled %}
+		{{ tstrings['disabled']|websafe }}
+	{% elif timer.state == 0 %}
+		{{ tstrings['waiting']|websafe }}
+	{% elif timer.state == 2 %}
+		{{ tstrings['running']|websafe }}
+	{% elif timer.state == 3 %}
+		{{ tstrings['finished']|websafe }}
+	{% endif %}
+	</b>
+{% if timer.repeated != 0 %}
+	<div>
+	{{ tstrings['every_timer']|websafe }}
+	{% set loopVars.flags = timer.repeated %}
+	{% set loopVars.timerDays = [] %}
+	{% for day in [tstrings['monday'],tstrings['tuesday'],tstrings['wednesday'],tstrings['thursday'],tstrings['friday'],tstrings['saturday'],tstrings['sunday']] %}
+		{% if loopVars.flags % 2 %}
+			{{ loopVars.timerDays.append(day)|websafe }}
+		{% endif %}
+		{% set loopVars.flags = loopVars.flags // 2 %}
+	{% endfor %}
+{{ (', '.join(loopVars.timerDays))|websafe }}	</div>
+{% endif %}
+</div>
+<div class="col-12 col-md-3 align-right">
+	<a href="#edittimer" class="link--skinned" data-bs-toggle="modal" data-bs-target="#TimerModal" data-ref="{{ loopVars.sref|websafe }}" data-begin="{{ timer.begin|websafe }}" data-end="{{ timer.end|websafe }}" title="{{ tstrings['edit_timer']|websafe }}">
+		<i class="material-icons material-icons-mg-right">edit</i>
+	</a>
+{% if timer.disabled %}
+	<a href="javascript:void(0);" class="link--skinned" onclick="toggleTimerStatus('{{ loopVars.sref|websafe }}', '{{ timer.begin|websafe }}', '{{ timer.end|websafe }}'); lastcontenturl=''; setTimeout(function(){load_maincontent('ajax/timers')}, 200); return false;" title="{{ tstrings['enable_timer']|websafe }}">
+		<i class="material-icons material-icons-mg-right">alarm_on</i>
+	</a>
+{% else %}
+	<a href="javascript:void(0);" class="link--skinned" onclick="toggleTimerStatus('{{ loopVars.sref|websafe }}', '{{ timer.begin|websafe }}', '{{ timer.end|websafe }}'); lastcontenturl=''; setTimeout(function(){load_maincontent('ajax/timers')}, 200); return false;" title="{{ tstrings['disable_timer']|websafe }}">
+		<i class="material-icons material-icons-mg-right">alarm_off</i>
+	</a>
+{% endif %}
+	<a href="javascript:void(0);" class="link--skinned" onclick="deleteTimer('{{ loopVars.sref|websafe }}', '{{ timer.begin|websafe }}', '{{ timer.end|websafe }}', '{{ loopVars.tname|websafe }}'); lastcontenturl=''; setTimeout(function(){load_maincontent('ajax/timers')}, 200); return false;" title="{{ tstrings['delete_timer']|websafe }}">
+		<i class="material-icons material-icons-mg-right">delete</i>
+	</a>
+</div></div>
+
+{% else %}
+<div class="card">
+	<div class="header">
+		<div class="row clearfix m-b--20">
+		<div class="col-6">
+			<h2 style="line-height: 1.4;">
+	{% if timer.disabled %}
+				<i class="material-icons material-icons-centered">alarm_off</i>
+	{% elif timer.state == 0 %}
+		{% if timer.justplay == 1 %}
+				<i class="material-icons material-icons-centered">settings_remote</i>
+		{% else %}
+				<i class="material-icons material-icons-centered">alarm</i>
+		{% endif %}
+	{% elif timer.state == 2 %}
+				<i class="material-icons material-icons-centered">update</i>
+	{% elif timer.state == 3 %}
+				<i class="material-icons material-icons-centered">done</i>
+	{% endif %}
+				{{ timer.name|websafe }}
+				<span style="opacity: 0.4;"> - {{ timer.servicename|websafe }}</span>
+			</h2>
+		</div>
+		<div class="col-6">
+		{% set loopVars.sref = quote(timer.serviceref, safe=' ~@#$()*!+=:;,.?/\'') %}
+		{% set loopVars.tname = quote(timer.name) %}
+
+		<ul class="header-dropdown" style="top: 0; right: 5px;">
+			<li><span role="button"><a href="#edittimer" data-bs-toggle="modal" data-bs-target="#TimerModal" title="{{ tstrings['edit_timer']|websafe }}"><i class="material-icons material-icons-mg-right">edit</i></a></span></li>
+			<li><span role="button"><a href="javascript:void(0);" onclick="toggleTimerStatus('{{ loopVars.sref|websafe }}', '{{ timer.begin|websafe }}', '{{ timer.end|websafe }}'); lastcontenturl=''; setTimeout(function(){load_maincontent('ajax/timers')}, 200); return false;"
+			{% if timer.disabled %}
+				title="{{ tstrings['enable_timer']|websafe }}"><i class="material-icons material-icons-mg-right">alarm_on</i></a></span></li>
+			{% else %}
+				title="{{ tstrings['disable_timer']|websafe }}"><i class="material-icons material-icons-mg-right">alarm_off</i></a></span></li>
+			{% endif %}
+			<li><span role="button"><a href="javascript:void(0);" onclick="deleteTimer('{{ loopVars.sref|websafe }}', '{{ timer.begin|websafe }}', '{{ timer.end|websafe }}', '{{ loopVars.tname|websafe }}'); lastcontenturl=''; setTimeout(function(){load_maincontent('ajax/timers')}, 200); return false;" title="{{ tstrings['delete_timer']|websafe }}"><i class="material-icons material-icons-mg-right">delete</i></a></span></li>
+		</ul>
+		</div>
+	</div>
+</div>
+
+	<div class="body">
+		<div class="row clearfix m-b--20">
+			<div class="col-sm-4">
+				<time style="white-space: nowrap;">{{ timer.realbegin|websafe }}</time>
+			{% if timer.justplay != 1 %}
+				 - <time style="white-space: nowrap;">{{ timer.realend|websafe }}</time>
+				 <span class="event__duration" style="opacity: 0.4; margin-left: 0.4ch;">({{ int(timer.duration / 60)|websafe }} {{ tstrings['mins']|websafe }})</span>
+			{% endif %}
+			{% if timer.repeated != 0 %}
+				<div>
+				{{ tstrings['every_timer']|websafe }}
+				{% set loopVars.flags = timer.repeated %}
+				{% set loopVars.timerDays = [] %}
+				{% for day in [tstrings['monday'],tstrings['tuesday'],tstrings['wednesday'],tstrings['thursday'],tstrings['friday'],tstrings['saturday'],tstrings['sunday']] %}
+					{% if loopVars.flags % 2 %}
+						{{ loopVars.timerDays.append(day)|websafe }}
+					{% endif %}
+					{% set loopVars.flags = loopVars.flags // 2 %}
+				{% endfor %}
+{{ (', '.join(loopVars.timerDays))|websafe }}				</div>
+			{% endif %}
+
+				<div class="m-t-10" style="font-weight: bold;">
+				{% if timer.disabled %}
+					{{ tstrings['disabled']|websafe }}
+				{% elif timer.state == 0 %}
+					{{ tstrings['waiting']|websafe }}
+				{% elif timer.state == 2 %}
+					{{ tstrings['running']|websafe }}
+				{% elif timer.state == 3 %}
+					{{ tstrings['finished']|websafe }}
+				{% endif %}
+				</div>
+			</div>
+			<div class="col-sm-8">
+				{{ timer.description|websafe }}
+			</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+{% endif %}
+
+{% endfor %}
+
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+	var reloadTimers = true;
+	if (!timeredit_initialized) {
+		loadInto('#editTimerForm', 'ajax/edittimer');
+	}
+</script>

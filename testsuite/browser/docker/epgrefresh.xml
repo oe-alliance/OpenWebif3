@@ -1,0 +1,6 @@
+<?xml version="1.0" ?>
+<epgrefresh version="1">
+ <service>1:0:19:101:DE01:DE00:C00000:0:0:0:</service>
+ <service>1:0:19:103:DE01:DE00:C00000:0:0:0:</service>
+ <bouquet>1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "userbouquet.demo.tv" ORDER BY bouquet</bouquet>
+</epgrefresh>

@@ -1,0 +1,146 @@
+{% set loopVars = namespace() %}
+{% set quote = pyimport("urllib.parse", "quote") %}
+{% set localtime, strftime = pyimport("time", "localtime", "strftime") %}
+{% set tstrings = pyimport("Plugins.Extensions.OpenWebif.controllers.i18n", "tstrings") %}
+{% set isSettingEnabled = pyimport("Plugins.Extensions.OpenWebif.controllers.defaults", "isSettingEnabled") %}
+
+<div class="col-12 col-sm-12 col-md-12 col-lg-12">
+	<div class="card">
+		<div class="header">
+			<div class="row clearfix">
+				<div class="col-12 col-sm-6">
+					<h2><i class="material-icons material-icons-centered">movie</i>{{ tstrings['movies'] }}</h2>
+				</div>
+			</div>
+			<ul class="header-dropdown">
+				<li>
+				<li class="dropdown">
+				<a href="#movies"><i class="material-icons">autorenew</i></a>
+				<a href="javascript:void(0);" class="dropdown-toggle m-l-5 m-r-5" title="{{ tstrings['sort'] }}" data-bs-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><i class="material-icons">sort</i></a>
+					<ul class="dropdown-menu float-end" id="timerbuttons">
+						<li><a href="javascript:void(0);" onclick="changeMoviesort('name'); return false;"><i class="material-icons material-icons-centered">vertical_align_bottom</i>{{ tstrings['name_asc'] }}</a></li>
+						<li><a href="javascript:void(0);" onclick="changeMoviesort('named'); return false;"><i class="material-icons material-icons-centered">vertical_align_top</i>{{ tstrings['name_desc'] }}</a></li>
+						<li><a href="javascript:void(0);" onclick="changeMoviesort('date'); return false;"><i class="material-icons material-icons-centered">vertical_align_bottom</i>{{ tstrings['date_asc'] }}</a></li>
+						<li><a href="javascript:void(0);" onclick="changeMoviesort('dated'); return false;"><i class="material-icons material-icons-centered">vertical_align_top</i>{{ tstrings['date_desc'] }}</a></li>
+					</ul>
+				</li>
+			</ul>
+		</div>
+		<div class="body">
+			<div id="content_main">
+				<div id="tvcontentmain">
+					<div class="row clearfix m-l-20 m-b-20">
+						<nav>
+{% set loopVars.path = '' %}
+{% set dirs = directory[0:].split("/")[1:-1] %}
+{% set dirDepth = len(dirs) %}
+{% set loopVars.index = 1 %}
+
+{% for dir in dirs %}
+	{% set loopVars.path = loopVars.path + ('/' + dir) %}
+	{% if loopVars.index != dirDepth %}
+								<a href="javascript:void(0);" class="link--skinned p-r-10" onclick="load_maincontent_spin('ajax/movies?dirname='+escape('{{ loopVars.path }}'));">
+									<i class="material-icons material-icons-centered">folder_open</i>
+									{{ dir }}
+								</a>
+								<i class="material-icons material-icons-centered">chevron_right</i>
+	{% else %}
+		{% set loopVars.movieCountText = _("%d movies") % len(movies) %}
+								<span class="p-r-10 p-l-0" id="moviedirbtn">
+									<i class="material-icons material-icons-centered">folder_open</i>
+									{{ dir }}
+								</span>
+								[ {{ loopVars.movieCountText }} ]
+	{% endif %}
+	{% set loopVars.index = loopVars.index + 1 %}
+{% endfor %}
+
+{% if len(bookmarks) %}
+							<i class="material-icons material-icons-centered">chevron_right</i>
+							<span class="form-group" style="width: auto;">
+								<select class="form-control" id="directory" style="display: inline-block; padding-left: 0; width: auto;">
+									<option>&rdsh; {{ tstrings['subdirectories'] }}</option>
+	{% for bookmark in bookmarks %}
+									<option value="{{ directory }}{{ bookmark }}">{{ bookmark }}</option>
+	{% endfor %}
+								</select>
+							</span>
+{% endif %}
+						</nav>
+					</div>
+					{% set loopVars.count = 0 %}
+					{% for movie in movies %}
+					{% set loopVars.mname = movie.eventname.replace("\"", "'") %}
+					<div class="row clearfix">
+						<div class="col-12" id="movies">
+								<div class="card" id="{{ loopVars.count }}">
+									<div class="header">
+										<div class="row clearfix">
+											<div class="col-8">
+												<h2><i class="material-icons material-icons-centered">movie</i>{{ movie.eventname }} - {{ movie.servicename }}</h2>
+											</div>
+											<div class="col-4">
+													<ul class="header-dropdown">
+														<li><span role="button"><a href="javascript:void(0);" onclick="playRecording('{{ quote(movie.serviceref) }}');" title="{{ tstrings['playback'] }}"><i class="material-icons material-icons-centered">play_circle_outline</i></a></span></li>
+														{% if transcoding %}
+														<li><span role="button"><a href="javascript:void(0);" onclick="jumper80('{{ quote(movie.filename) }}');" title="{{ tstrings['stream'] }}: {{ loopVars.mname }}"><i class="material-icons material-icons-centered">tv</i></a></span></li>
+														<li><span role="button"><a href="javascript:void(0);" onclick="jumper8003('{{ quote(movie.filename) }}');" title="{{ tstrings['stream'] }} ({{ tstrings['transcoded'] }}): {{ loopVars.mname }}"><i class="material-icons material-icons-centered">phone_android</i></a></span></li>
+														{% else %}
+														<li><span role="button"><a href="web/ts.m3u?file={{ quote(movie.filename) }}" title="{{ tstrings['stream'] }} {{ loopVars.mname }}" target="_blank"><i class="material-icons material-icons-centered">tv</i></a></span></li>
+														{% endif %}
+														
+														{% set loopVars.eventname_escaped = movie.eventname.replace("'", "\\'").replace('"', "\\'") %}
+														<li><span role="button"><a href="/file?action=download&file={{ quote(movie.filename) }}" title="{{ tstrings['download'] }} {{ loopVars.mname }}"><i class="material-icons material-icons-centered">cloud_download</i></a></span></li>
+														<li><span role="button"><a href='javascript:void(0);' onclick="renameMovie('{{ quote(movie.serviceref) }}','{{ loopVars.eventname_escaped }}');" title="{{ tstrings['rename_recording'] }}"><i class="material-icons material-icons-centered">edit</i></a></span></li>
+														<li><span role="button"><a href='javascript:void(0);' onclick="deleteMovie('{{ quote(movie.serviceref) }}', '{{ loopVars.count }}', '{{ loopVars.eventname_escaped }}'); return false;" title="{{ tstrings['delete_recording'] }}"><i class="material-icons material-icons-centered">delete</i></a></span></li>
+													</ul>
+											</div>
+										</div>
+											<div class="row clearfix" style="margin-bottom:-25px;">
+												<div class="col-8">
+														{% set loopVars.dateRecorded = time.strftime("%c", time.localtime(movie.recordingtime)) %}
+														<span>{{ loopVars.dateRecorded }}</span>
+															{% set loopVars.w = movie.lastseen %}
+															{% set loopVars.size = '0' %}
+															{% if loopVars.w > 0 %}
+																{% set loopVars.w = loopVars.w * 70 / 100 %}
+																{% set loopVars.size = str(loopVars.w) %}
+																<div class="ui-progressbar ui-corner-all ui-widget ui-widget-content">
+																	<div class="ui-progressbar-value ui-corner-left ui-widget-header" style="width: {{ loopVars.size }};"></div>
+																</div>
+															{% endif %}
+															<div class="progress progress-striped" style="margin-bottom:0px;width:35%;max-width:200px;min-width:100px;height:10px;">
+																<div class="progress-bar bg--skinned" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:{{ loopVars.size }}%;"></div>
+															</div>
+															<span>{{ movie.length }} min. / {{ movie.filesize_readable }}</span>
+												</div>
+											</div>
+									</div>
+									<div class="body">
+										<div class="row clearfix" style="margin-bottom:-25px;">
+											<div class="col-12">
+												<span data-bs-toggle="collapse" data-bs-target="#eventid{{ loopVars.count }}" aria-expanded="false"aria-controls="collapseExample" style="cursor:pointer;"><b>{{ movie.description }}</b><i class="material-icons material-icons-centered">expand_more</i></span>
+												<div class="collapse" id="eventid{{ loopVars.count }}">
+													<p>{{ movie.descriptionExtended }}</p>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+						</div>
+					</div>
+					{% set loopVars.count = loopVars.count + (1) %}
+					{% endfor %}
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+{% if len(bookmarks) %}
+<script>
+	document.getElementById('directory').addEventListener('change', function() {
+		load_maincontent_spin('ajax/movies?dirname=' + escape(this.value).replace('+','%2B'));
+	});
+</script>
+{% endif %}

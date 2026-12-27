@@ -1,0 +1,1797 @@
+{
+ "about": {
+  "data": {
+   "info": {
+    "driverdate": 0,
+    "enigmaver": null,
+    "fp_version": "a<b> & \"q\" 'x'",
+    "hdd": [
+     {
+      "capacity": "a<b> & \"q\" 'x'",
+      "free": false,
+      "model": 1,
+      "mount": [
+       [
+        "t",
+        1
+       ]
+      ]
+     },
+     {
+      "capacity": null,
+      "free": "ü 100% %s {x} {{y}}",
+      "model": false,
+      "mount": [
+       [
+        "t",
+        1
+       ]
+      ]
+     },
+     {
+      "capacity": "a<b> & \"q\" 'x'",
+      "free": 1.5,
+      "model": 0,
+      "mount": "ü 100% %s {x} {{y}}"
+     }
+    ],
+    "ifaces": [
+     {
+      "dhcp": "ü 100% %s {x} {{y}}",
+      "gw": 1.5,
+      "ip": "",
+      "mac": false,
+      "mask": "ü 100% %s {x} {{y}}"
+     },
+     {
+      "dhcp": -3,
+      "gw": "line\nbreak",
+      "ip": null,
+      "mac": 0,
+      "mask": false
+     },
+     {
+      "dhcp": 1,
+      "gw": "line\nbreak",
+      "ip": true,
+      "mac": 1,
+      "mask": false
+     }
+    ],
+    "imagedistro": "",
+    "imagever": [
+     [
+      "t",
+      1
+     ]
+    ],
+    "model": -3,
+    "oever": "line\nbreak",
+    "tuners": [
+     {
+      "live": "line\nbreak",
+      "name": 1.5,
+      "rec": 0,
+      "type": 1.5
+     },
+     {
+      "live": null,
+      "name": null,
+      "rec": false,
+      "type": ""
+     },
+     {
+      "live": 1,
+      "name": "N",
+      "rec": -3,
+      "type": "a<b> & \"q\" 'x'"
+     }
+    ],
+    "webifver": [
+     [
+      "t",
+      1
+     ]
+    ]
+   },
+   "service": {
+    "apid": "a<b> & \"q\" 'x'",
+    "aspect": 1,
+    "height": [
+     [
+      "t",
+      1
+     ]
+    ],
+    "name": "ü 100% %s {x} {{y}}",
+    "namespace": "a<b> & \"q\" 'x'",
+    "onid": false,
+    "pcrpid": true,
+    "pmtpid": true,
+    "provider": -3,
+    "sid": "line\nbreak",
+    "tsid": 1.5,
+    "txtpid": 1,
+    "vpid": "line\nbreak",
+    "width": "a<b> & \"q\" 'x'"
+   }
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2abouts>\n\t<e2about>\n\t\t<e2oeversion>line\nbreak</e2oeversion>\n\t\t<e2enigmaversion></e2enigmaversion>\n\t\t<e2distroversion></e2distroversion>\n\t\t<e2imageversion>[['t', 1]]</e2imageversion>\n\t\t<e2driverdate>0</e2driverdate>\n\t\t<e2webifversion>[['t', 1]]</e2webifversion>\n\t\t<e2fpversion>a&lt;b&gt; &amp; \"q\" 'x'</e2fpversion>\n\t\t<e2model>-3</e2model>\n\t\t<e2lanmac>False</e2lanmac>\n\t\t<e2landhcp>ü 100% %s {x} {{y}}</e2landhcp>\n\t\t<e2lanip></e2lanip>\n\t\t<e2lanmask>ü 100% %s {x} {{y}}</e2lanmask>\n\t\t<e2langw>1.5</e2langw>\n\t\t<e2hddinfo>\n\t\t\t<model>1</model>\n\t\t\t<capacity>a&lt;b&gt; &amp; \"q\" 'x'</capacity>\n\t\t\t<free>False</free>\n\t\t\t<mount>[['t', 1]]</mount>\n\t\t</e2hddinfo>\n\t\t<e2tunerinfo>\n\t\t\t<e2nim>\n\t\t\t\t<name>1.5</name>\n\t\t\t\t<type>1.5</type>\n\t\t\t\t<live>line\nbreak</live>\n\t\t\t\t<rec>0</rec>\n\t\t\t</e2nim>\n\t\t\t<e2nim>\n\t\t\t\t<name></name>\n\t\t\t\t<type></type>\n\t\t\t\t<live></live>\n\t\t\t\t<rec>False</rec>\n\t\t\t</e2nim>\n\t\t\t<e2nim>\n\t\t\t\t<name>N</name>\n\t\t\t\t<type>a&lt;b&gt; &amp; \"q\" 'x'</type>\n\t\t\t\t<live>1</live>\n\t\t\t\t<rec>-3</rec>\n\t\t\t</e2nim>\n\t\t</e2tunerinfo>\n\t\t<e2servicename>ü 100% %s {x} {{y}}</e2servicename>\n\t\t<e2servicenamespace>a&lt;b&gt; &amp; \"q\" 'x'</e2servicenamespace>\n\t\t<e2serviceaspect>1</e2serviceaspect>\n\t\t<e2serviceprovider>-3</e2serviceprovider>\n\t\t<e2videowidth>a&lt;b&gt; &amp; \"q\" 'x'</e2videowidth>\n\t\t<e2videoheight>[['t', 1]]</e2videoheight>\n\t\t<e2servicevideosize>a&lt;b&gt; &amp; \"q\" 'x'x[['t', 1]]</e2servicevideosize>\n\t\t<e2apid>a&lt;b&gt; &amp; \"q\" 'x'</e2apid>\n\t\t<e2vpid>line\nbreak</e2vpid>\n\t\t<e2pcrpid>True</e2pcrpid>\n\t\t<e2pmtpid>True</e2pmtpid>\n\t\t<e2txtpid>1</e2txtpid>\n\t\t<e2tsid>1.5</e2tsid>\n\t\t<e2onid>False</e2onid>\n\t\t<e2sid>line\nbreak</e2sid>\n\t</e2about>\n</e2abouts>\n"
+ },
+ "addlocation": {
+  "data": {
+   "message": "a<b> & \"q\" 'x'",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>a&lt;b&gt; &amp; \"q\" 'x'</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "allservices": {
+  "data": {
+   "services": [
+    {
+     "servicename": true,
+     "servicereference": "a<b> & \"q\" 'x'"
+    },
+    {
+     "servicename": 0,
+     "servicereference": "ü 100% %s {x} {{y}}"
+    },
+    {
+     "servicename": "a<b> & \"q\" 'x'",
+     "servicereference": "line\nbreak"
+    }
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2servicelist>\n\t\t<e2service>\n\t\t\t<e2servicereference>a&lt;b&gt; &amp; \"q\" 'x'</e2servicereference>\n\t\t\t<e2servicename>True</e2servicename>\n\t\t</e2service>\n\t\t<e2service>\n\t\t\t<e2servicereference>ü 100% %s {x} {{y}}</e2servicereference>\n\t\t\t<e2servicename>0</e2servicename>\n\t\t</e2service>\n\t\t<e2service>\n\t\t\t<e2servicereference>line\nbreak</e2servicereference>\n\t\t\t<e2servicename>a&lt;b&gt; &amp; \"q\" 'x'</e2servicename>\n\t\t</e2service>\n</e2servicelist>\n"
+ },
+ "bouqueteditor/web/getprotectionsettings": {
+  "data": {
+   "ps": {
+    "Configured": "a<b> & \"q\"",
+    "SetupPin": "&lt;x&gt;",
+    "SetupPinActive": "a<b> & \"q\"",
+    "Type": "a<b> & \"q\""
+   }
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2protection>\n\t<e2serviceprotection>\n\t\t<e2serviceprotectionconfigured>a&lt;b&gt; &amp; \"q\"</e2serviceprotectionconfigured>\n\t\t<e2serviceprotectiontype>a&lt;b&gt; &amp; \"q\"</e2serviceprotectiontype>\n\t\t<e2serviceprotectionsetuppinactive>a&lt;b&gt; &amp; \"q\"</e2serviceprotectionsetuppinactive>\n\t\t<e2serviceprotectionsetuppin>&amp;lt;x&amp;gt;</e2serviceprotectionsetuppin>\n\t</e2serviceprotection>\n</e2protection>\n"
+ },
+ "bouqueteditor/web/getservices": {
+  "data": {
+   "services": [
+    {
+     "isgroup": "0",
+     "ismarker": "&lt;x&gt;",
+     "isprotected": "2",
+     "servicename": "&lt;x&gt;",
+     "servicereference": ""
+    },
+    {
+     "isgroup": "0",
+     "ismarker": "a<b> & \"q\"",
+     "isprotected": "a<b> & \"q\"",
+     "servicename": -1,
+     "servicereference": "a<b> & \"q\""
+    },
+    {
+     "isgroup": "0",
+     "ismarker": "a<b> & \"q\"",
+     "isprotected": "ü 100% %s {x}",
+     "servicename": "a<b> & \"q\"",
+     "servicereference": true
+    }
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2servicelist>\n\t<e2service>\n\t\t<e2servicereference></e2servicereference>\n\t\t<e2servicename>&amp;lt;x&amp;gt;</e2servicename>\n\t\t<e2serviceisgroup>0</e2serviceisgroup>\n\t\t<e2serviceismarker>&amp;lt;x&amp;gt;</e2serviceismarker>\n\t\t<e2serviceisprotected>2</e2serviceisprotected>\n\t</e2service>\n\t<e2service>\n\t\t<e2servicereference>a&lt;b&gt; &amp; \"q\"</e2servicereference>\n\t\t<e2servicename>-1</e2servicename>\n\t\t<e2serviceisgroup>0</e2serviceisgroup>\n\t\t<e2serviceismarker>a&lt;b&gt; &amp; \"q\"</e2serviceismarker>\n\t\t<e2serviceisprotected>a&lt;b&gt; &amp; \"q\"</e2serviceisprotected>\n\t</e2service>\n\t<e2service>\n\t\t<e2servicereference>True</e2servicereference>\n\t\t<e2servicename>a&lt;b&gt; &amp; \"q\"</e2servicename>\n\t\t<e2serviceisgroup>0</e2serviceisgroup>\n\t\t<e2serviceismarker>a&lt;b&gt; &amp; \"q\"</e2serviceismarker>\n\t\t<e2serviceisprotected>ü 100% %s {x}</e2serviceisprotected>\n\t</e2service>\n</e2servicelist>\n"
+ },
+ "bouquets": {
+  "data": {
+   "bouquets": [
+    [
+     "a<b> & \"q\" 'x'",
+     null
+    ],
+    [
+     "",
+     "ü 100% %s {x} {{y}}",
+     "a<b> & \"q\" 'x'",
+     0
+    ],
+    [
+     [
+      [
+       "t",
+       1
+      ]
+     ],
+     "ü 100% %s {x} {{y}}",
+     "a<b> & \"q\" 'x'",
+     1.5
+    ]
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2servicelist>\n\t<e2service>\n\t\t<e2servicereference>a&lt;b&gt; &amp; \"q\" 'x'</e2servicereference>\n\t\t<e2servicename></e2servicename>\n\t</e2service>\n\t<e2service>\n\t\t<e2servicereference></e2servicereference>\n\t\t<e2servicename>ü 100% %s {x} {{y}}</e2servicename>\n\t</e2service>\n\t<e2service>\n\t\t<e2servicereference>[['t', 1]]</e2servicereference>\n\t\t<e2servicename>ü 100% %s {x} {{y}}</e2servicename>\n\t</e2service>\n</e2servicelist>\n"
+ },
+ "currenttime": {
+  "data": {
+   "time": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2currenttime>\n\ta&lt;b&gt; &amp; \"q\" 'x'\n</e2currenttime>\n"
+ },
+ "deviceinfo": {
+  "data": {
+   "driverdate": 1,
+   "enigmaver": "a<b> & \"q\" 'x'",
+   "fp_version": "",
+   "hdd": [
+    {
+     "capacity": 1,
+     "free": true,
+     "model": -3,
+     "mount": true
+    },
+    {
+     "capacity": "ü 100% %s {x} {{y}}",
+     "free": "line\nbreak",
+     "model": "a<b> & \"q\" 'x'",
+     "mount": null
+    },
+    {
+     "capacity": "ü 100% %s {x} {{y}}",
+     "free": 1.5,
+     "model": "ü 100% %s {x} {{y}}",
+     "mount": 1.5
+    }
+   ],
+   "ifaces": [
+    {
+     "dhcp": "ü 100% %s {x} {{y}}",
+     "gw": "line\nbreak",
+     "ip": "",
+     "mac": "line\nbreak",
+     "mask": 1.5,
+     "name": false
+    },
+    {
+     "dhcp": null,
+     "gw": 0,
+     "ip": 1,
+     "mac": "a<b> & \"q\" 'x'",
+     "mask": -3,
+     "name": 1.5
+    },
+    {
+     "dhcp": "",
+     "gw": "N",
+     "ip": 0,
+     "mac": null,
+     "mask": -3,
+     "name": "a<b> & \"q\" 'x'"
+    }
+   ],
+   "imagedistro": 1,
+   "imagever": -3,
+   "model": "N",
+   "oever": 0,
+   "tuners": [
+    {
+     "name": null,
+     "type": null
+    },
+    {
+     "name": "ü 100% %s {x} {{y}}",
+     "type": -3
+    },
+    {
+     "name": "a<b> & \"q\" 'x'",
+     "type": 0
+    }
+   ],
+   "webifver": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2deviceinfo>\n\t<e2oeversion>0</e2oeversion>\n\t<e2enigmaversion>a&lt;b&gt; &amp; \"q\" 'x'</e2enigmaversion>\n\t<e2distroversion>1</e2distroversion>\n\t<e2imageversion>-3</e2imageversion>\n\t<e2driverdate>1</e2driverdate>\n\t<e2webifversion>a&lt;b&gt; &amp; \"q\" 'x'</e2webifversion>\n\t<e2fpversion></e2fpversion>\n\t<e2devicename>N</e2devicename>\n\t<e2frontends>\n\t\t<e2frontend>\n\t\t\t<e2name></e2name>\n\t\t\t<e2model></e2model>\n\t\t</e2frontend>\n\t\t<e2frontend>\n\t\t\t<e2name>ü 100% %s {x} {{y}}</e2name>\n\t\t\t<e2model>-3</e2model>\n\t\t</e2frontend>\n\t\t<e2frontend>\n\t\t\t<e2name>a&lt;b&gt; &amp; \"q\" 'x'</e2name>\n\t\t\t<e2model>0</e2model>\n\t\t</e2frontend>\n\t</e2frontends>\n\t<e2network>\n\t\t<e2interface>\n\t\t\t<e2name>False</e2name>\n\t\t\t<e2mac>line\nbreak</e2mac>\n\t\t\t<e2dhcp>ü 100% %s {x} {{y}}</e2dhcp>\n\t\t\t<e2ip></e2ip>\n\t\t\t<e2gateway>line\nbreak</e2gateway>\n\t\t\t<e2netmask>1.5</e2netmask>\n\t\t</e2interface>\n\t\t<e2interface>\n\t\t\t<e2name>1.5</e2name>\n\t\t\t<e2mac>a&lt;b&gt; &amp; \"q\" 'x'</e2mac>\n\t\t\t<e2dhcp></e2dhcp>\n\t\t\t<e2ip>1</e2ip>\n\t\t\t<e2gateway>0</e2gateway>\n\t\t\t<e2netmask>-3</e2netmask>\n\t\t</e2interface>\n\t\t<e2interface>\n\t\t\t<e2name>a&lt;b&gt; &amp; \"q\" 'x'</e2name>\n\t\t\t<e2mac></e2mac>\n\t\t\t<e2dhcp></e2dhcp>\n\t\t\t<e2ip>0</e2ip>\n\t\t\t<e2gateway>N</e2gateway>\n\t\t\t<e2netmask>-3</e2netmask>\n\t\t</e2interface>\n\t</e2network>\n\t<e2hdds>\n\t\t<e2hdd>\n\t\t\t<e2model>-3</e2model>\n\t\t\t<e2capacity>1</e2capacity>\n\t\t\t<e2free>True</e2free>\n\t\t\t<e2mount>True</e2mount>\n\t\t</e2hdd>\n\t\t<e2hdd>\n\t\t\t<e2model>a&lt;b&gt; &amp; \"q\" 'x'</e2model>\n\t\t\t<e2capacity>ü 100% %s {x} {{y}}</e2capacity>\n\t\t\t<e2free>line\nbreak</e2free>\n\t\t\t<e2mount></e2mount>\n\t\t</e2hdd>\n\t\t<e2hdd>\n\t\t\t<e2model>ü 100% %s {x} {{y}}</e2model>\n\t\t\t<e2capacity>ü 100% %s {x} {{y}}</e2capacity>\n\t\t\t<e2free>1.5</e2free>\n\t\t\t<e2mount>1.5</e2mount>\n\t\t</e2hdd>\n\t</e2hdds>\n</e2deviceinfo>\n"
+ },
+ "epgbouquet": {
+  "data": {
+   "events": [
+    {
+     "begin_timestamp": "a<b> & \"q\" 'x'",
+     "duration_sec": 1.5,
+     "genre": true,
+     "genreid": "line\nbreak",
+     "id": "line\nbreak",
+     "longdesc": "",
+     "now_timestamp": "ü 100% %s {x} {{y}}",
+     "shortdesc": "ü 100% %s {x} {{y}}",
+     "sname": false,
+     "sref": 1.5,
+     "title": "ü 100% %s {x} {{y}}"
+    },
+    {
+     "begin_timestamp": "line\nbreak",
+     "duration_sec": "",
+     "genre": "ü 100% %s {x} {{y}}",
+     "genreid": false,
+     "id": "ü 100% %s {x} {{y}}",
+     "longdesc": "a<b> & \"q\" 'x'",
+     "now_timestamp": null,
+     "shortdesc": "N",
+     "sref": "ü 100% %s {x} {{y}}",
+     "title": [
+      [
+       "t",
+       1
+      ]
+     ]
+    },
+    {
+     "begin_timestamp": 1,
+     "duration_sec": null,
+     "genre": "",
+     "genreid": "ü 100% %s {x} {{y}}",
+     "id": null,
+     "longdesc": true,
+     "now_timestamp": 1,
+     "shortdesc": "a<b> & \"q\" 'x'",
+     "sname": "line\nbreak",
+     "sref": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "title": null
+    }
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2eventlist>\n\t<e2event>\n\t\t<e2eventid>line\nbreak</e2eventid>\n\t\t<e2eventstart>a&lt;b&gt; &amp; \"q\" 'x'</e2eventstart>\n\t\t<e2eventduration>1.5</e2eventduration>\n\t\t<e2eventcurrenttime>ü 100% %s {x} {{y}}</e2eventcurrenttime>\n\t\t<e2eventtitle>ü 100% %s {x} {{y}}</e2eventtitle>\n\t\t<e2eventdescription>ü 100% %s {x} {{y}}</e2eventdescription>\n\t\t<e2eventdescriptionextended></e2eventdescriptionextended>\n\t\t<e2eventservicereference>1.5</e2eventservicereference>\n\t\t<e2eventservicename>False</e2eventservicename>\n\t\t<e2eventgenre id=\"line\nbreak\">True</e2eventgenre>\n\t</e2event>\n\t<e2event>\n\t\t<e2eventid>ü 100% %s {x} {{y}}</e2eventid>\n\t\t<e2eventstart>line\nbreak</e2eventstart>\n\t\t<e2eventduration></e2eventduration>\n\t\t<e2eventcurrenttime>None</e2eventcurrenttime>\n\t\t<e2eventtitle>[['t', 1]]</e2eventtitle>\n\t\t<e2eventdescription>N</e2eventdescription>\n\t\t<e2eventdescriptionextended>a&lt;b&gt; &amp; \"q\" 'x'</e2eventdescriptionextended>\n\t\t<e2eventservicereference>ü 100% %s {x} {{y}}</e2eventservicereference>\n\t\t<e2eventservicename></e2eventservicename>\n\t\t<e2eventgenre id=\"False\">ü 100% %s {x} {{y}}</e2eventgenre>\n\t</e2event>\n\t<e2event>\n\t\t<e2eventid>None</e2eventid>\n\t\t<e2eventstart>1</e2eventstart>\n\t\t<e2eventduration>None</e2eventduration>\n\t\t<e2eventcurrenttime>1</e2eventcurrenttime>\n\t\t<e2eventtitle>None</e2eventtitle>\n\t\t<e2eventdescription>a&lt;b&gt; &amp; \"q\" 'x'</e2eventdescription>\n\t\t<e2eventdescriptionextended>True</e2eventdescriptionextended>\n\t\t<e2eventservicereference>[['t', 1]]</e2eventservicereference>\n\t\t<e2eventservicename>line\nbreak</e2eventservicename>\n\t\t<e2eventgenre id=\"ü 100% %s {x} {{y}}\"></e2eventgenre>\n\t</e2event>\n</e2eventlist>\n"
+ },
+ "epgmulti": {
+  "data": {
+   "events": [
+    {
+     "begin_timestamp": "a<b> & \"q\" 'x'",
+     "duration_sec": 1.5,
+     "genre": "ü 100% %s {x} {{y}}",
+     "genreid": "line\nbreak",
+     "id": "line\nbreak",
+     "longdesc": "a<b> & \"q\" 'x'",
+     "now_timestamp": null,
+     "shortdesc": 1.5,
+     "sname": false,
+     "sref": "ü 100% %s {x} {{y}}",
+     "title": null
+    },
+    {
+     "begin_timestamp": null,
+     "duration_sec": 1,
+     "genre": "a<b> & \"q\" 'x'",
+     "genreid": "a<b> & \"q\" 'x'",
+     "id": 1.5,
+     "longdesc": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "now_timestamp": "line\nbreak",
+     "shortdesc": "ü 100% %s {x} {{y}}",
+     "sname": "line\nbreak",
+     "sref": null,
+     "title": 1.5
+    },
+    {
+     "begin_timestamp": null,
+     "duration_sec": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "genre": 1,
+     "genreid": "line\nbreak",
+     "id": -3,
+     "longdesc": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "now_timestamp": false,
+     "shortdesc": -3,
+     "sname": "a<b> & \"q\" 'x'",
+     "sref": "ü 100% %s {x} {{y}}",
+     "title": false
+    }
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2eventlist>\n\t<e2event>\n\t\t<e2eventid>line\nbreak</e2eventid>\n\t\t<e2eventstart>a&lt;b&gt; &amp; \"q\" 'x'</e2eventstart>\n\t\t<e2eventduration>1.5</e2eventduration>\n\t\t<e2eventcurrenttime>None</e2eventcurrenttime>\n\t\t<e2eventtitle>None</e2eventtitle>\n\t\t<e2eventdescription>1.5</e2eventdescription>\n\t\t<e2eventdescriptionextended>a&lt;b&gt; &amp; \"q\" 'x'</e2eventdescriptionextended>\n\t\t<e2eventservicereference>ü 100% %s {x} {{y}}</e2eventservicereference>\n\t\t<e2eventservicename>False</e2eventservicename>\n\t\t<e2eventgenre id=\"line\nbreak\">ü 100% %s {x} {{y}}</e2eventgenre>\n\t</e2event>\n\t<e2event>\n\t\t<e2eventid>1.5</e2eventid>\n\t\t<e2eventstart>None</e2eventstart>\n\t\t<e2eventduration>1</e2eventduration>\n\t\t<e2eventcurrenttime>line\nbreak</e2eventcurrenttime>\n\t\t<e2eventtitle>1.5</e2eventtitle>\n\t\t<e2eventdescription>ü 100% %s {x} {{y}}</e2eventdescription>\n\t\t<e2eventdescriptionextended>[['t', 1]]</e2eventdescriptionextended>\n\t\t<e2eventservicereference></e2eventservicereference>\n\t\t<e2eventservicename>line\nbreak</e2eventservicename>\n\t\t<e2eventgenre id=\"a&lt;b&gt; &amp; \"q\" 'x'\">a&lt;b&gt; &amp; \"q\" 'x'</e2eventgenre>\n\t</e2event>\n\t<e2event>\n\t\t<e2eventid>-3</e2eventid>\n\t\t<e2eventstart>None</e2eventstart>\n\t\t<e2eventduration>[['t', 1]]</e2eventduration>\n\t\t<e2eventcurrenttime>False</e2eventcurrenttime>\n\t\t<e2eventtitle>False</e2eventtitle>\n\t\t<e2eventdescription>-3</e2eventdescription>\n\t\t<e2eventdescriptionextended>[['t', 1]]</e2eventdescriptionextended>\n\t\t<e2eventservicereference>ü 100% %s {x} {{y}}</e2eventservicereference>\n\t\t<e2eventservicename>a&lt;b&gt; &amp; \"q\" 'x'</e2eventservicename>\n\t\t<e2eventgenre id=\"line\nbreak\">1</e2eventgenre>\n\t</e2event>\n</e2eventlist>\n"
+ },
+ "epgnext": {
+  "data": {
+   "events": [
+    {
+     "begin_timestamp": "a<b> & \"q\" 'x'",
+     "duration_sec": "line\nbreak",
+     "genre": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "genreid": "",
+     "id": -3,
+     "longdesc": "",
+     "shortdesc": "N",
+     "sname": 1.5,
+     "sref": "a<b> & \"q\" 'x'",
+     "title": null
+    },
+    {
+     "begin_timestamp": "ü 100% %s {x} {{y}}",
+     "duration_sec": "",
+     "genre": "a<b> & \"q\" 'x'",
+     "genreid": 1,
+     "id": "a<b> & \"q\" 'x'",
+     "longdesc": 1.5,
+     "now_timestamp": "line\nbreak",
+     "shortdesc": false,
+     "sname": true,
+     "sref": -3,
+     "title": "ü 100% %s {x} {{y}}"
+    },
+    {
+     "begin_timestamp": "line\nbreak",
+     "duration_sec": false,
+     "genre": "N",
+     "genreid": 1.5,
+     "id": "line\nbreak",
+     "longdesc": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "now_timestamp": "a<b> & \"q\" 'x'",
+     "shortdesc": -3,
+     "sname": true,
+     "sref": "ü 100% %s {x} {{y}}",
+     "title": 1.5
+    }
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2eventlist>\n\t<e2event>\n\t\t<e2eventid>-3</e2eventid>\n\t\t<e2eventstart>a&lt;b&gt; &amp; \"q\" 'x'</e2eventstart>\n\t\t<e2eventduration>line\nbreak</e2eventduration>\n\t\t<e2eventcurrenttime></e2eventcurrenttime>\n\t\t<e2eventtitle>None</e2eventtitle>\n\t\t<e2eventdescription>N</e2eventdescription>\n\t\t<e2eventdescriptionextended></e2eventdescriptionextended>\n\t\t<e2eventservicereference>a&lt;b&gt; &amp; \"q\" 'x'</e2eventservicereference>\n\t\t<e2eventservicename>1.5</e2eventservicename>\n\t\t<e2eventgenre id=\"\">[['t', 1]]</e2eventgenre>\n\t</e2event>\n\t<e2event>\n\t\t<e2eventid>a&lt;b&gt; &amp; \"q\" 'x'</e2eventid>\n\t\t<e2eventstart>ü 100% %s {x} {{y}}</e2eventstart>\n\t\t<e2eventduration></e2eventduration>\n\t\t<e2eventcurrenttime>line\nbreak</e2eventcurrenttime>\n\t\t<e2eventtitle>ü 100% %s {x} {{y}}</e2eventtitle>\n\t\t<e2eventdescription>False</e2eventdescription>\n\t\t<e2eventdescriptionextended>1.5</e2eventdescriptionextended>\n\t\t<e2eventservicereference>-3</e2eventservicereference>\n\t\t<e2eventservicename>True</e2eventservicename>\n\t\t<e2eventgenre id=\"1\">a&lt;b&gt; &amp; \"q\" 'x'</e2eventgenre>\n\t</e2event>\n\t<e2event>\n\t\t<e2eventid>line\nbreak</e2eventid>\n\t\t<e2eventstart>line\nbreak</e2eventstart>\n\t\t<e2eventduration>False</e2eventduration>\n\t\t<e2eventcurrenttime>a&lt;b&gt; &amp; \"q\" 'x'</e2eventcurrenttime>\n\t\t<e2eventtitle>1.5</e2eventtitle>\n\t\t<e2eventdescription>-3</e2eventdescription>\n\t\t<e2eventdescriptionextended>[['t', 1]]</e2eventdescriptionextended>\n\t\t<e2eventservicereference>ü 100% %s {x} {{y}}</e2eventservicereference>\n\t\t<e2eventservicename>True</e2eventservicename>\n\t\t<e2eventgenre id=\"1.5\">N</e2eventgenre>\n\t</e2event>\n</e2eventlist>\n"
+ },
+ "epgnow": {
+  "data": {
+   "events": [
+    {
+     "begin_timestamp": 0,
+     "duration_sec": "a<b> & \"q\" 'x'",
+     "genre": 1.5,
+     "genreid": null,
+     "id": true,
+     "longdesc": "ü 100% %s {x} {{y}}",
+     "now_timestamp": "a<b> & \"q\" 'x'",
+     "shortdesc": 1,
+     "sname": "",
+     "sref": false,
+     "title": [
+      [
+       "t",
+       1
+      ]
+     ]
+    },
+    {
+     "begin_timestamp": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "duration_sec": 1,
+     "genre": null,
+     "genreid": "N",
+     "id": "N",
+     "longdesc": "a<b> & \"q\" 'x'",
+     "now_timestamp": "a<b> & \"q\" 'x'",
+     "shortdesc": false,
+     "sname": 0,
+     "sref": "",
+     "title": "line\nbreak"
+    },
+    {
+     "begin_timestamp": "ü 100% %s {x} {{y}}",
+     "duration_sec": -3,
+     "genre": null,
+     "genreid": "ü 100% %s {x} {{y}}",
+     "id": true,
+     "longdesc": true,
+     "now_timestamp": "a<b> & \"q\" 'x'",
+     "shortdesc": false,
+     "sname": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "sref": "a<b> & \"q\" 'x'",
+     "title": ""
+    }
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2eventlist>\n\t<e2event>\n\t\t<e2eventid>True</e2eventid>\n\t\t<e2eventstart>0</e2eventstart>\n\t\t<e2eventduration>a&lt;b&gt; &amp; \"q\" 'x'</e2eventduration>\n\t\t<e2eventcurrenttime>a&lt;b&gt; &amp; \"q\" 'x'</e2eventcurrenttime>\n\t\t<e2eventtitle>[['t', 1]]</e2eventtitle>\n\t\t<e2eventdescription>1</e2eventdescription>\n\t\t<e2eventdescriptionextended>ü 100% %s {x} {{y}}</e2eventdescriptionextended>\n\t\t<e2eventservicereference>False</e2eventservicereference>\n\t\t<e2eventservicename></e2eventservicename>\n\t\t<e2eventgenre id=\"\">1.5</e2eventgenre>\n\t</e2event>\n\t<e2event>\n\t\t<e2eventid>N</e2eventid>\n\t\t<e2eventstart>[['t', 1]]</e2eventstart>\n\t\t<e2eventduration>1</e2eventduration>\n\t\t<e2eventcurrenttime>a&lt;b&gt; &amp; \"q\" 'x'</e2eventcurrenttime>\n\t\t<e2eventtitle>line\nbreak</e2eventtitle>\n\t\t<e2eventdescription>False</e2eventdescription>\n\t\t<e2eventdescriptionextended>a&lt;b&gt; &amp; \"q\" 'x'</e2eventdescriptionextended>\n\t\t<e2eventservicereference></e2eventservicereference>\n\t\t<e2eventservicename>0</e2eventservicename>\n\t\t<e2eventgenre id=\"N\"></e2eventgenre>\n\t</e2event>\n\t<e2event>\n\t\t<e2eventid>True</e2eventid>\n\t\t<e2eventstart>ü 100% %s {x} {{y}}</e2eventstart>\n\t\t<e2eventduration>-3</e2eventduration>\n\t\t<e2eventcurrenttime>a&lt;b&gt; &amp; \"q\" 'x'</e2eventcurrenttime>\n\t\t<e2eventtitle></e2eventtitle>\n\t\t<e2eventdescription>False</e2eventdescription>\n\t\t<e2eventdescriptionextended>True</e2eventdescriptionextended>\n\t\t<e2eventservicereference>a&lt;b&gt; &amp; \"q\" 'x'</e2eventservicereference>\n\t\t<e2eventservicename>[['t', 1]]</e2eventservicename>\n\t\t<e2eventgenre id=\"ü 100% %s {x} {{y}}\"></e2eventgenre>\n\t</e2event>\n</e2eventlist>\n"
+ },
+ "epgnownext": {
+  "data": {
+   "events": [
+    {
+     "begin_timestamp": 0,
+     "duration_sec": "ü 100% %s {x} {{y}}",
+     "genre": "a<b> & \"q\" 'x'",
+     "genreid": "a<b> & \"q\" 'x'",
+     "id": true,
+     "longdesc": null,
+     "now_timestamp": -3,
+     "shortdesc": null,
+     "sname": "ü 100% %s {x} {{y}}",
+     "sref": "a<b> & \"q\" 'x'",
+     "title": "ü 100% %s {x} {{y}}"
+    },
+    {
+     "begin_timestamp": "",
+     "duration_sec": "line\nbreak",
+     "genre": "",
+     "genreid": "",
+     "id": "N",
+     "longdesc": "ü 100% %s {x} {{y}}",
+     "now_timestamp": "ü 100% %s {x} {{y}}",
+     "shortdesc": -3,
+     "sname": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "sref": "",
+     "title": 0
+    },
+    {
+     "begin_timestamp": -3,
+     "duration_sec": null,
+     "genre": "line\nbreak",
+     "genreid": "ü 100% %s {x} {{y}}",
+     "id": 1.5,
+     "longdesc": false,
+     "now_timestamp": "a<b> & \"q\" 'x'",
+     "shortdesc": 0,
+     "sname": "a<b> & \"q\" 'x'",
+     "sref": "line\nbreak",
+     "title": false
+    }
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2eventlist>\n\t<e2event>\n\t\t<e2eventid>True</e2eventid>\n\t\t<e2eventstart>0</e2eventstart>\n\t\t<e2eventduration>ü 100% %s {x} {{y}}</e2eventduration>\n\t\t<e2eventcurrenttime>-3</e2eventcurrenttime>\n\t\t<e2eventtitle>ü 100% %s {x} {{y}}</e2eventtitle>\n\t\t<e2eventdescription>None</e2eventdescription>\n\t\t<e2eventdescriptionextended>None</e2eventdescriptionextended>\n\t\t<e2eventservicereference>a&lt;b&gt; &amp; \"q\" 'x'</e2eventservicereference>\n\t\t<e2eventservicename>ü 100% %s {x} {{y}}</e2eventservicename>\n\t\t<e2eventgenre id=\"a&lt;b&gt; &amp; \"q\" 'x'\">a&lt;b&gt; &amp; \"q\" 'x'</e2eventgenre>\n\t</e2event>\n\t<e2event>\n\t\t<e2eventid>N</e2eventid>\n\t\t<e2eventstart></e2eventstart>\n\t\t<e2eventduration>line\nbreak</e2eventduration>\n\t\t<e2eventcurrenttime>ü 100% %s {x} {{y}}</e2eventcurrenttime>\n\t\t<e2eventtitle>0</e2eventtitle>\n\t\t<e2eventdescription>-3</e2eventdescription>\n\t\t<e2eventdescriptionextended>ü 100% %s {x} {{y}}</e2eventdescriptionextended>\n\t\t<e2eventservicereference></e2eventservicereference>\n\t\t<e2eventservicename>[['t', 1]]</e2eventservicename>\n\t\t<e2eventgenre id=\"\"></e2eventgenre>\n\t</e2event>\n\t<e2event>\n\t\t<e2eventid>1.5</e2eventid>\n\t\t<e2eventstart>-3</e2eventstart>\n\t\t<e2eventduration>None</e2eventduration>\n\t\t<e2eventcurrenttime>a&lt;b&gt; &amp; \"q\" 'x'</e2eventcurrenttime>\n\t\t<e2eventtitle>False</e2eventtitle>\n\t\t<e2eventdescription>0</e2eventdescription>\n\t\t<e2eventdescriptionextended>False</e2eventdescriptionextended>\n\t\t<e2eventservicereference>line\nbreak</e2eventservicereference>\n\t\t<e2eventservicename>a&lt;b&gt; &amp; \"q\" 'x'</e2eventservicename>\n\t\t<e2eventgenre id=\"ü 100% %s {x} {{y}}\">line\nbreak</e2eventgenre>\n\t</e2event>\n</e2eventlist>\n"
+ },
+ "epgsearch": {
+  "data": {
+   "events": [
+    {
+     "begin_timestamp": 0,
+     "duration_sec": -3,
+     "genre": "a<b> & \"q\" 'x'",
+     "genreid": false,
+     "id": "",
+     "longdesc": "a<b> & \"q\" 'x'",
+     "now_timestamp": 1.5,
+     "shortdesc": "a<b> & \"q\" 'x'",
+     "sname": 0,
+     "sref": -3,
+     "title": null
+    },
+    {
+     "begin_timestamp": true,
+     "duration_sec": false,
+     "genre": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "genreid": 1.5,
+     "id": "a<b> & \"q\" 'x'",
+     "longdesc": "a<b> & \"q\" 'x'",
+     "now_timestamp": 0,
+     "shortdesc": false,
+     "sname": 1.5,
+     "sref": "a<b> & \"q\" 'x'",
+     "title": 1.5
+    },
+    {
+     "begin_timestamp": "line\nbreak",
+     "duration_sec": "a<b> & \"q\" 'x'",
+     "genre": "a<b> & \"q\" 'x'",
+     "genreid": "ü 100% %s {x} {{y}}",
+     "id": null,
+     "longdesc": "ü 100% %s {x} {{y}}",
+     "now_timestamp": 0,
+     "shortdesc": false,
+     "sname": null,
+     "sref": 1.5,
+     "title": 1
+    }
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2eventlist>\n\t<e2event>\n\t\t<e2eventid></e2eventid>\n\t\t<e2eventstart>0</e2eventstart>\n\t\t<e2eventduration>-3</e2eventduration>\n\t\t<e2eventcurrenttime>1.5</e2eventcurrenttime>\n\t\t<e2eventtitle>None</e2eventtitle>\n\t\t<e2eventdescription>a&lt;b&gt; &amp; \"q\" 'x'</e2eventdescription>\n\t\t<e2eventdescriptionextended>a&lt;b&gt; &amp; \"q\" 'x'</e2eventdescriptionextended>\n\t\t<e2eventservicereference>-3</e2eventservicereference>\n\t\t<e2eventservicename>0</e2eventservicename>\n\t\t<e2eventgenre id=\"False\">a&lt;b&gt; &amp; \"q\" 'x'</e2eventgenre>\n\t</e2event>\n\t<e2event>\n\t\t<e2eventid>a&lt;b&gt; &amp; \"q\" 'x'</e2eventid>\n\t\t<e2eventstart>True</e2eventstart>\n\t\t<e2eventduration>False</e2eventduration>\n\t\t<e2eventcurrenttime>0</e2eventcurrenttime>\n\t\t<e2eventtitle>1.5</e2eventtitle>\n\t\t<e2eventdescription>False</e2eventdescription>\n\t\t<e2eventdescriptionextended>a&lt;b&gt; &amp; \"q\" 'x'</e2eventdescriptionextended>\n\t\t<e2eventservicereference>a&lt;b&gt; &amp; \"q\" 'x'</e2eventservicereference>\n\t\t<e2eventservicename>1.5</e2eventservicename>\n\t\t<e2eventgenre id=\"1.5\">[['t', 1]]</e2eventgenre>\n\t</e2event>\n\t<e2event>\n\t\t<e2eventid>None</e2eventid>\n\t\t<e2eventstart>line\nbreak</e2eventstart>\n\t\t<e2eventduration>a&lt;b&gt; &amp; \"q\" 'x'</e2eventduration>\n\t\t<e2eventcurrenttime>0</e2eventcurrenttime>\n\t\t<e2eventtitle>1</e2eventtitle>\n\t\t<e2eventdescription>False</e2eventdescription>\n\t\t<e2eventdescriptionextended>ü 100% %s {x} {{y}}</e2eventdescriptionextended>\n\t\t<e2eventservicereference>1.5</e2eventservicereference>\n\t\t<e2eventservicename></e2eventservicename>\n\t\t<e2eventgenre id=\"ü 100% %s {x} {{y}}\">a&lt;b&gt; &amp; \"q\" 'x'</e2eventgenre>\n\t</e2event>\n</e2eventlist>\n"
+ },
+ "epgservice": {
+  "data": {
+   "events": [
+    {
+     "begin_timestamp": "ü 100% %s {x} {{y}}",
+     "duration_sec": 1.5,
+     "genre": "N",
+     "genreid": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "id": "line\nbreak",
+     "longdesc": "a<b> & \"q\" 'x'",
+     "now_timestamp": false,
+     "shortdesc": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "sname": "",
+     "sref": "ü 100% %s {x} {{y}}",
+     "title": "ü 100% %s {x} {{y}}"
+    },
+    {
+     "begin_timestamp": "a<b> & \"q\" 'x'",
+     "genre": true,
+     "genreid": "",
+     "id": false,
+     "longdesc": true,
+     "now_timestamp": null,
+     "shortdesc": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "sname": "ü 100% %s {x} {{y}}",
+     "sref": "line\nbreak",
+     "title": false
+    },
+    {
+     "begin_timestamp": 1,
+     "duration_sec": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "genre": -3,
+     "genreid": 0,
+     "id": 1,
+     "longdesc": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "now_timestamp": "a<b> & \"q\" 'x'",
+     "shortdesc": "",
+     "sname": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "sref": "line\nbreak",
+     "title": "a<b> & \"q\" 'x'"
+    }
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2eventlist>\n\t<e2event>\n\t\t<e2eventid>line\nbreak</e2eventid>\n\t\t<e2eventstart>ü 100% %s {x} {{y}}</e2eventstart>\n\t\t<e2eventduration>1.5</e2eventduration>\n\t\t<e2eventcurrenttime>False</e2eventcurrenttime>\n\t\t<e2eventtitle>ü 100% %s {x} {{y}}</e2eventtitle>\n\t\t<e2eventdescription>[['t', 1]]</e2eventdescription>\n\t\t<e2eventdescriptionextended>a&lt;b&gt; &amp; \"q\" 'x'</e2eventdescriptionextended>\n\t\t<e2eventservicereference>ü 100% %s {x} {{y}}</e2eventservicereference>\n\t\t<e2eventservicename></e2eventservicename>\n\t\t<e2eventgenre id=\"[['t', 1]]\">N</e2eventgenre>\n\t</e2event>\n\t<e2event>\n\t\t<e2eventid>False</e2eventid>\n\t\t<e2eventstart>a&lt;b&gt; &amp; \"q\" 'x'</e2eventstart>\n\t\t<e2eventduration></e2eventduration>\n\t\t<e2eventcurrenttime>None</e2eventcurrenttime>\n\t\t<e2eventtitle>False</e2eventtitle>\n\t\t<e2eventdescription>[['t', 1]]</e2eventdescription>\n\t\t<e2eventdescriptionextended>True</e2eventdescriptionextended>\n\t\t<e2eventservicereference>line\nbreak</e2eventservicereference>\n\t\t<e2eventservicename>ü 100% %s {x} {{y}}</e2eventservicename>\n\t\t<e2eventgenre id=\"\">True</e2eventgenre>\n\t</e2event>\n\t<e2event>\n\t\t<e2eventid>1</e2eventid>\n\t\t<e2eventstart>1</e2eventstart>\n\t\t<e2eventduration>[['t', 1]]</e2eventduration>\n\t\t<e2eventcurrenttime>a&lt;b&gt; &amp; \"q\" 'x'</e2eventcurrenttime>\n\t\t<e2eventtitle>a&lt;b&gt; &amp; \"q\" 'x'</e2eventtitle>\n\t\t<e2eventdescription></e2eventdescription>\n\t\t<e2eventdescriptionextended>[['t', 1]]</e2eventdescriptionextended>\n\t\t<e2eventservicereference>line\nbreak</e2eventservicereference>\n\t\t<e2eventservicename>[['t', 1]]</e2eventservicename>\n\t\t<e2eventgenre id=\"0\">-3</e2eventgenre>\n\t</e2event>\n</e2eventlist>\n"
+ },
+ "epgservicenext": {
+  "data": {
+   "events": [
+    {
+     "begin_timestamp": "line\nbreak",
+     "duration_sec": "ü 100% %s {x} {{y}}",
+     "genre": 0,
+     "genreid": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "id": "N",
+     "longdesc": "line\nbreak",
+     "now_timestamp": 0,
+     "shortdesc": false,
+     "sname": "a<b> & \"q\" 'x'",
+     "sref": "ü 100% %s {x} {{y}}",
+     "title": "ü 100% %s {x} {{y}}"
+    },
+    {
+     "begin_timestamp": "a<b> & \"q\" 'x'",
+     "duration_sec": "line\nbreak",
+     "genre": -3,
+     "genreid": "a<b> & \"q\" 'x'",
+     "id": "ü 100% %s {x} {{y}}",
+     "longdesc": 0,
+     "now_timestamp": "N",
+     "shortdesc": 1,
+     "sname": "a<b> & \"q\" 'x'",
+     "sref": true,
+     "title": true
+    },
+    {
+     "begin_timestamp": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "duration_sec": 1.5,
+     "genre": true,
+     "genreid": null,
+     "id": 1,
+     "longdesc": "ü 100% %s {x} {{y}}",
+     "now_timestamp": false,
+     "shortdesc": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "sname": true,
+     "sref": "ü 100% %s {x} {{y}}",
+     "title": null
+    }
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2eventlist>\n\t<e2event>\n\t\t<e2eventid>N</e2eventid>\n\t\t<e2eventstart>line\nbreak</e2eventstart>\n\t\t<e2eventduration>ü 100% %s {x} {{y}}</e2eventduration>\n\t\t<e2eventcurrenttime>0</e2eventcurrenttime>\n\t\t<e2eventtitle>ü 100% %s {x} {{y}}</e2eventtitle>\n\t\t<e2eventdescription>False</e2eventdescription>\n\t\t<e2eventdescriptionextended>line\nbreak</e2eventdescriptionextended>\n\t\t<e2eventservicereference>ü 100% %s {x} {{y}}</e2eventservicereference>\n\t\t<e2eventservicename>a&lt;b&gt; &amp; \"q\" 'x'</e2eventservicename>\n\t\t<e2eventgenre id=\"[['t', 1]]\">0</e2eventgenre>\n\t</e2event>\n\t<e2event>\n\t\t<e2eventid>ü 100% %s {x} {{y}}</e2eventid>\n\t\t<e2eventstart>a&lt;b&gt; &amp; \"q\" 'x'</e2eventstart>\n\t\t<e2eventduration>line\nbreak</e2eventduration>\n\t\t<e2eventcurrenttime>N</e2eventcurrenttime>\n\t\t<e2eventtitle>True</e2eventtitle>\n\t\t<e2eventdescription>1</e2eventdescription>\n\t\t<e2eventdescriptionextended>0</e2eventdescriptionextended>\n\t\t<e2eventservicereference>True</e2eventservicereference>\n\t\t<e2eventservicename>a&lt;b&gt; &amp; \"q\" 'x'</e2eventservicename>\n\t\t<e2eventgenre id=\"a&lt;b&gt; &amp; \"q\" 'x'\">-3</e2eventgenre>\n\t</e2event>\n\t<e2event>\n\t\t<e2eventid>1</e2eventid>\n\t\t<e2eventstart>[['t', 1]]</e2eventstart>\n\t\t<e2eventduration>1.5</e2eventduration>\n\t\t<e2eventcurrenttime>False</e2eventcurrenttime>\n\t\t<e2eventtitle>None</e2eventtitle>\n\t\t<e2eventdescription>[['t', 1]]</e2eventdescription>\n\t\t<e2eventdescriptionextended>ü 100% %s {x} {{y}}</e2eventdescriptionextended>\n\t\t<e2eventservicereference>ü 100% %s {x} {{y}}</e2eventservicereference>\n\t\t<e2eventservicename>True</e2eventservicename>\n\t\t<e2eventgenre id=\"\">True</e2eventgenre>\n\t</e2event>\n</e2eventlist>\n"
+ },
+ "epgservicenow": {
+  "data": {
+   "events": [
+    {
+     "begin_timestamp": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "duration_sec": 1,
+     "genre": "line\nbreak",
+     "genreid": "a<b> & \"q\" 'x'",
+     "id": "ü 100% %s {x} {{y}}",
+     "longdesc": "N",
+     "now_timestamp": "",
+     "shortdesc": "",
+     "sname": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "sref": true,
+     "title": null
+    },
+    {
+     "begin_timestamp": 0,
+     "duration_sec": "ü 100% %s {x} {{y}}",
+     "genre": 1.5,
+     "genreid": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "id": "a<b> & \"q\" 'x'",
+     "longdesc": "line\nbreak",
+     "now_timestamp": 1.5,
+     "shortdesc": "ü 100% %s {x} {{y}}",
+     "sname": "a<b> & \"q\" 'x'",
+     "sref": "a<b> & \"q\" 'x'",
+     "title": 0
+    },
+    {
+     "duration_sec": "ü 100% %s {x} {{y}}",
+     "genre": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "id": "a<b> & \"q\" 'x'",
+     "longdesc": false,
+     "now_timestamp": "ü 100% %s {x} {{y}}",
+     "shortdesc": 1.5,
+     "sname": "line\nbreak"
+    }
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2eventlist>\n\t<e2event>\n\t\t<e2eventid>ü 100% %s {x} {{y}}</e2eventid>\n\t\t<e2eventstart>[['t', 1]]</e2eventstart>\n\t\t<e2eventduration>1</e2eventduration>\n\t\t<e2eventcurrenttime></e2eventcurrenttime>\n\t\t<e2eventtitle>None</e2eventtitle>\n\t\t<e2eventdescription></e2eventdescription>\n\t\t<e2eventdescriptionextended>N</e2eventdescriptionextended>\n\t\t<e2eventservicereference>True</e2eventservicereference>\n\t\t<e2eventservicename>[['t', 1]]</e2eventservicename>\n\t\t<e2eventgenre id=\"a&lt;b&gt; &amp; \"q\" 'x'\">line\nbreak</e2eventgenre>\n\t</e2event>\n\t<e2event>\n\t\t<e2eventid>a&lt;b&gt; &amp; \"q\" 'x'</e2eventid>\n\t\t<e2eventstart>0</e2eventstart>\n\t\t<e2eventduration>ü 100% %s {x} {{y}}</e2eventduration>\n\t\t<e2eventcurrenttime>1.5</e2eventcurrenttime>\n\t\t<e2eventtitle>0</e2eventtitle>\n\t\t<e2eventdescription>ü 100% %s {x} {{y}}</e2eventdescription>\n\t\t<e2eventdescriptionextended>line\nbreak</e2eventdescriptionextended>\n\t\t<e2eventservicereference>a&lt;b&gt; &amp; \"q\" 'x'</e2eventservicereference>\n\t\t<e2eventservicename>a&lt;b&gt; &amp; \"q\" 'x'</e2eventservicename>\n\t\t<e2eventgenre id=\"[['t', 1]]\">1.5</e2eventgenre>\n\t</e2event>\n\t<e2event>\n\t\t<e2eventid>a&lt;b&gt; &amp; \"q\" 'x'</e2eventid>\n\t\t<e2eventstart></e2eventstart>\n\t\t<e2eventduration>ü 100% %s {x} {{y}}</e2eventduration>\n\t\t<e2eventcurrenttime>ü 100% %s {x} {{y}}</e2eventcurrenttime>\n\t\t<e2eventtitle></e2eventtitle>\n\t\t<e2eventdescription>1.5</e2eventdescription>\n\t\t<e2eventdescriptionextended>False</e2eventdescriptionextended>\n\t\t<e2eventservicereference></e2eventservicereference>\n\t\t<e2eventservicename>line\nbreak</e2eventservicename>\n\t\t<e2eventgenre id=\"\">[['t', 1]]</e2eventgenre>\n\t</e2event>\n</e2eventlist>\n"
+ },
+ "epgsimilar": {
+  "data": {
+   "events": [
+    {
+     "begin_timestamp": null,
+     "duration_sec": true,
+     "genre": "",
+     "genreid": "ü 100% %s {x} {{y}}",
+     "id": "",
+     "longdesc": "a<b> & \"q\" 'x'",
+     "now_timestamp": 0,
+     "shortdesc": false,
+     "sname": "N",
+     "sref": "a<b> & \"q\" 'x'",
+     "title": "N"
+    },
+    {
+     "begin_timestamp": "ü 100% %s {x} {{y}}",
+     "duration_sec": 1.5,
+     "genre": "a<b> & \"q\" 'x'",
+     "genreid": -3,
+     "id": "ü 100% %s {x} {{y}}",
+     "longdesc": "a<b> & \"q\" 'x'",
+     "now_timestamp": "ü 100% %s {x} {{y}}",
+     "shortdesc": 0,
+     "sname": "ü 100% %s {x} {{y}}",
+     "sref": "line\nbreak",
+     "title": "N"
+    },
+    {
+     "begin_timestamp": null,
+     "duration_sec": "N",
+     "genre": "ü 100% %s {x} {{y}}",
+     "genreid": false,
+     "id": true,
+     "longdesc": -3,
+     "now_timestamp": false,
+     "shortdesc": "ü 100% %s {x} {{y}}",
+     "sname": "a<b> & \"q\" 'x'",
+     "sref": "a<b> & \"q\" 'x'",
+     "title": 0
+    }
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2eventlist>\n\t<e2event>\n\t\t<e2eventid></e2eventid>\n\t\t<e2eventstart>None</e2eventstart>\n\t\t<e2eventduration>True</e2eventduration>\n\t\t<e2eventcurrenttime>0</e2eventcurrenttime>\n\t\t<e2eventtitle>N</e2eventtitle>\n\t\t<e2eventdescription>False</e2eventdescription>\n\t\t<e2eventdescriptionextended>a&lt;b&gt; &amp; \"q\" 'x'</e2eventdescriptionextended>\n\t\t<e2eventservicereference>a&lt;b&gt; &amp; \"q\" 'x'</e2eventservicereference>\n\t\t<e2eventservicename>N</e2eventservicename>\n\t\t<e2eventgenre id=\"ü 100% %s {x} {{y}}\"></e2eventgenre>\n\t</e2event>\n\t<e2event>\n\t\t<e2eventid>ü 100% %s {x} {{y}}</e2eventid>\n\t\t<e2eventstart>ü 100% %s {x} {{y}}</e2eventstart>\n\t\t<e2eventduration>1.5</e2eventduration>\n\t\t<e2eventcurrenttime>ü 100% %s {x} {{y}}</e2eventcurrenttime>\n\t\t<e2eventtitle>N</e2eventtitle>\n\t\t<e2eventdescription>0</e2eventdescription>\n\t\t<e2eventdescriptionextended>a&lt;b&gt; &amp; \"q\" 'x'</e2eventdescriptionextended>\n\t\t<e2eventservicereference>line\nbreak</e2eventservicereference>\n\t\t<e2eventservicename>ü 100% %s {x} {{y}}</e2eventservicename>\n\t\t<e2eventgenre id=\"-3\">a&lt;b&gt; &amp; \"q\" 'x'</e2eventgenre>\n\t</e2event>\n\t<e2event>\n\t\t<e2eventid>True</e2eventid>\n\t\t<e2eventstart>None</e2eventstart>\n\t\t<e2eventduration>N</e2eventduration>\n\t\t<e2eventcurrenttime>False</e2eventcurrenttime>\n\t\t<e2eventtitle>0</e2eventtitle>\n\t\t<e2eventdescription>ü 100% %s {x} {{y}}</e2eventdescription>\n\t\t<e2eventdescriptionextended>-3</e2eventdescriptionextended>\n\t\t<e2eventservicereference>a&lt;b&gt; &amp; \"q\" 'x'</e2eventservicereference>\n\t\t<e2eventservicename>a&lt;b&gt; &amp; \"q\" 'x'</e2eventservicename>\n\t\t<e2eventgenre id=\"False\">ü 100% %s {x} {{y}}</e2eventgenre>\n\t</e2event>\n</e2eventlist>\n"
+ },
+ "epgxmltv": {
+  "data": {
+   "events": [
+    {
+     "begin_timestamp": 309093103,
+     "duration_sec": 3983,
+     "genre": "line\nbreak",
+     "genreid": 16,
+     "longdesc": 1.5,
+     "shortdesc": 1,
+     "sref": "N",
+     "title": 1.5
+    },
+    {
+     "begin_timestamp": 1658724360,
+     "duration_sec": 7021,
+     "genre": 0,
+     "genreid": 16,
+     "longdesc": true,
+     "shortdesc": "a<b> & \"q\" 'x'",
+     "sref": 1,
+     "title": 1
+    },
+    {
+     "begin_timestamp": 1435658238,
+     "duration_sec": 1872,
+     "genre": true,
+     "genreid": null,
+     "longdesc": null,
+     "shortdesc": "line\nbreak",
+     "sref": "line\nbreak",
+     "title": -3
+    }
+   ],
+   "lang": "a<b> & \"q\" 'x'",
+   "services": [
+    {
+     "servicename": true,
+     "servicereference": "a<b> & \"q\" 'x'"
+    },
+    {
+     "servicename": 1,
+     "servicereference": ""
+    },
+    {
+     "servicename": 0,
+     "servicereference": false
+    }
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<tv source-info-url=\"https://github.com/oe-alliance/OpenWebif\" source-info-name=\"OpenWebif\">\n\t<channel id=\"a&lt;b&gt; &amp; \"q\" 'x'\">\n\t\t<display-name>True</display-name>\n\t</channel>\n\t<channel id=\"\">\n\t\t<display-name>1</display-name>\n\t</channel>\n\t<channel id=\"False\">\n\t\t<display-name>0</display-name>\n\t</channel>\n\t<programme start=\"19791018121143 +0100\" stop=\"19791018131806 +0100\" channel=\"N\">\n\t\t<title lang=\"a&lt;b&gt; &amp; \"q\" 'x'\">1.5</title>\n\t\t<sub-title lang=\"a&lt;b&gt; &amp; \"q\" 'x'\">1</sub-title>\n\t\t<desc lang=\"a&lt;b&gt; &amp; \"q\" 'x'\">1.5</desc>\n\t\t<category lang=\"a&lt;b&gt; &amp; \"q\" 'x'\" id=\"16\">line\nbreak</category>\n\t</programme>\n\t<programme start=\"20220725064600 +0200\" stop=\"20220725084301 +0200\" channel=\"1\">\n\t\t<title lang=\"a&lt;b&gt; &amp; \"q\" 'x'\">1</title>\n\t\t<sub-title lang=\"a&lt;b&gt; &amp; \"q\" 'x'\">a&lt;b&gt; &amp; \"q\" 'x'</sub-title>\n\t\t<desc lang=\"a&lt;b&gt; &amp; \"q\" 'x'\">True</desc>\n\t\t<category lang=\"a&lt;b&gt; &amp; \"q\" 'x'\" id=\"16\">0</category>\n\t</programme>\n\t<programme start=\"20150630115718 +0200\" stop=\"20150630122830 +0200\" channel=\"line\nbreak\">\n\t\t<title lang=\"a&lt;b&gt; &amp; \"q\" 'x'\">-3</title>\n\t\t<sub-title lang=\"a&lt;b&gt; &amp; \"q\" 'x'\">line\nbreak</sub-title>\n\t\t<desc lang=\"a&lt;b&gt; &amp; \"q\" 'x'\">None</desc>\n\t\t<category lang=\"a&lt;b&gt; &amp; \"q\" 'x'\" id=\"\">True</category>\n\t</programme>\n</tv>\n"
+ },
+ "external": {
+  "data": {
+   "plugins": [
+    [
+     0,
+     "N",
+     "ü 100% %s {x} {{y}}",
+     [
+      [
+       "t",
+       1
+      ]
+     ]
+    ],
+    [
+     true,
+     false,
+     "",
+     null
+    ],
+    [
+     "ü 100% %s {x} {{y}}",
+     1,
+     "a<b> & \"q\" 'x'",
+     "a<b> & \"q\" 'x'"
+    ]
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2webifexternals>\n\t<e2webifexternal>\n\t\t<e2path>0</e2path>\n\t\t<e2name>ü 100% %s {x} {{y}}</e2name>\n\t\t<e2externalversion>[['t', 1]]</e2externalversion>\n\t</e2webifexternal>\n\t<e2webifexternal>\n\t\t<e2path>True</e2path>\n\t\t<e2name></e2name>\n\t\t<e2externalversion></e2externalversion>\n\t</e2webifexternal>\n\t<e2webifexternal>\n\t\t<e2path>ü 100% %s {x} {{y}}</e2path>\n\t\t<e2name>a&lt;b&gt; &amp; \"q\" 'x'</e2name>\n\t\t<e2externalversion>a&lt;b&gt; &amp; \"q\" 'x'</e2externalversion>\n\t</e2webifexternal>\n</e2webifexternals>\n"
+ },
+ "getallservices": {
+  "data": {
+   "services": [
+    {
+     "servicename": 1,
+     "servicereference": true,
+     "subservices": [
+      {
+       "servicename": null,
+       "servicereference": ""
+      },
+      {
+       "servicename": 1,
+       "servicereference": null
+      },
+      {
+       "servicename": null,
+       "servicereference": 0
+      }
+     ]
+    },
+    {
+     "servicename": 1.5,
+     "servicereference": -3,
+     "subservices": [
+      {
+       "servicename": "ü 100% %s {x} {{y}}",
+       "servicereference": "N"
+      },
+      {
+       "servicename": null,
+       "servicereference": 0
+      },
+      {
+       "servicename": "line\nbreak",
+       "servicereference": -3
+      }
+     ]
+    },
+    {
+     "servicename": "a<b> & \"q\" 'x'",
+     "servicereference": "",
+     "subservices": [
+      {
+       "servicename": "a<b> & \"q\" 'x'",
+       "servicereference": true
+      },
+      {
+       "servicename": "a<b> & \"q\" 'x'",
+       "servicereference": 1.5
+      },
+      {
+       "servicename": 0,
+       "servicereference": [
+        [
+         "t",
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2servicelistrecursive>\n\t\t<e2bouquet>\n\t\t\t<e2servicereference>True</e2servicereference>\n\t\t\t<e2servicename>1</e2servicename>\n\t\t\t<e2servicelist>\n\t\t\t<e2service>\n\t\t\t\t<e2servicereference></e2servicereference>\n\t\t\t\t<e2servicename></e2servicename>\n\t\t\t</e2service>\n\t\t\t<e2service>\n\t\t\t\t<e2servicereference></e2servicereference>\n\t\t\t\t<e2servicename>1</e2servicename>\n\t\t\t</e2service>\n\t\t\t<e2service>\n\t\t\t\t<e2servicereference>0</e2servicereference>\n\t\t\t\t<e2servicename></e2servicename>\n\t\t\t</e2service>\n\t\t\t</e2servicelist>\n\t\t</e2bouquet>\n\t\t<e2bouquet>\n\t\t\t<e2servicereference>-3</e2servicereference>\n\t\t\t<e2servicename>1.5</e2servicename>\n\t\t\t<e2servicelist>\n\t\t\t<e2service>\n\t\t\t\t<e2servicereference>N</e2servicereference>\n\t\t\t\t<e2servicename>ü 100% %s {x} {{y}}</e2servicename>\n\t\t\t</e2service>\n\t\t\t<e2service>\n\t\t\t\t<e2servicereference>0</e2servicereference>\n\t\t\t\t<e2servicename></e2servicename>\n\t\t\t</e2service>\n\t\t\t<e2service>\n\t\t\t\t<e2servicereference>-3</e2servicereference>\n\t\t\t\t<e2servicename>line\nbreak</e2servicename>\n\t\t\t</e2service>\n\t\t\t</e2servicelist>\n\t\t</e2bouquet>\n\t\t<e2bouquet>\n\t\t\t<e2servicereference></e2servicereference>\n\t\t\t<e2servicename>a&lt;b&gt; &amp; \"q\" 'x'</e2servicename>\n\t\t\t<e2servicelist>\n\t\t\t<e2service>\n\t\t\t\t<e2servicereference>True</e2servicereference>\n\t\t\t\t<e2servicename>a&lt;b&gt; &amp; \"q\" 'x'</e2servicename>\n\t\t\t</e2service>\n\t\t\t<e2service>\n\t\t\t\t<e2servicereference>1.5</e2servicereference>\n\t\t\t\t<e2servicename>a&lt;b&gt; &amp; \"q\" 'x'</e2servicename>\n\t\t\t</e2service>\n\t\t\t<e2service>\n\t\t\t\t<e2servicereference>[['t', 1]]</e2servicereference>\n\t\t\t\t<e2servicename>0</e2servicename>\n\t\t\t</e2service>\n\t\t\t</e2servicelist>\n\t\t</e2bouquet>\n</e2servicelistrecursive>\n"
+ },
+ "getaudiotracks": {
+  "data": {
+   "tracklist": [
+    {
+     "active": "a<b> & \"q\" 'x'",
+     "description": 1.5,
+     "index": true,
+     "pid": 0
+    },
+    {
+     "active": "a<b> & \"q\" 'x'",
+     "description": "a<b> & \"q\" 'x'",
+     "index": "ü 100% %s {x} {{y}}",
+     "pid": "line\nbreak"
+    },
+    {
+     "active": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "description": "N",
+     "index": "line\nbreak",
+     "pid": -3
+    }
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2audiotracklist>\n\t\t<e2audiotrack>\n\t\t\t<e2audiotrackdescription>1.5</e2audiotrackdescription>\n\t\t\t<e2audiotrackid>True</e2audiotrackid>\n\t\t\t<e2audiotrackpid>0</e2audiotrackpid>\n\t\t\t<e2audiotrackactive>a&lt;b&gt; &amp; \"q\" 'x'</e2audiotrackactive>\n\t\t</e2audiotrack>\n\t\t<e2audiotrack>\n\t\t\t<e2audiotrackdescription>a&lt;b&gt; &amp; \"q\" 'x'</e2audiotrackdescription>\n\t\t\t<e2audiotrackid>ü 100% %s {x} {{y}}</e2audiotrackid>\n\t\t\t<e2audiotrackpid>line\nbreak</e2audiotrackpid>\n\t\t\t<e2audiotrackactive>a&lt;b&gt; &amp; \"q\" 'x'</e2audiotrackactive>\n\t\t</e2audiotrack>\n\t\t<e2audiotrack>\n\t\t\t<e2audiotrackdescription>N</e2audiotrackdescription>\n\t\t\t<e2audiotrackid>line\nbreak</e2audiotrackid>\n\t\t\t<e2audiotrackpid>-3</e2audiotrackpid>\n\t\t\t<e2audiotrackactive>[['t', 1]]</e2audiotrackactive>\n\t\t</e2audiotrack>\n</e2audiotracklist>\n"
+ },
+ "getcurrent": {
+  "data": {
+   "info": {
+    "apid": "ü 100% %s {x} {{y}}",
+    "height": "a<b> & \"q\" 'x'",
+    "iswidescreen": null,
+    "name": "ü 100% %s {x} {{y}}",
+    "onid": 0,
+    "pcrpid": false,
+    "pmtpid": "ü 100% %s {x} {{y}}",
+    "provider": [
+     [
+      "t",
+      1
+     ]
+    ],
+    "ref": "line\nbreak",
+    "sid": -3,
+    "tsid": "a<b> & \"q\" 'x'",
+    "txtpid": "a<b> & \"q\" 'x'",
+    "vpid": "",
+    "width": "a<b> & \"q\" 'x'"
+   },
+   "next": {
+    "begin_timestamp": false,
+    "duration_sec": "ü 100% %s {x} {{y}}",
+    "genre": "a<b> & \"q\" 'x'",
+    "genreid": 1.5,
+    "id": "line\nbreak",
+    "longdesc": "ü 100% %s {x} {{y}}",
+    "now_timestamp": "",
+    "provider": 1.5,
+    "remaining": "a<b> & \"q\" 'x'",
+    "shortdesc": [
+     [
+      "t",
+      1
+     ]
+    ],
+    "sname": [
+     [
+      "t",
+      1
+     ]
+    ],
+    "sref": 0,
+    "title": null
+   },
+   "now": {
+    "begin_timestamp": [
+     [
+      "t",
+      1
+     ]
+    ],
+    "duration_sec": "a<b> & \"q\" 'x'",
+    "genre": "",
+    "genreid": true,
+    "id": -3,
+    "longdesc": "",
+    "now_timestamp": true,
+    "provider": 1.5,
+    "remaining": "N",
+    "shortdesc": -3,
+    "sname": false,
+    "sref": true,
+    "title": "line\nbreak"
+   }
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2currentserviceinformation>\n\t<e2service>\n\t\t<e2servicereference>line\nbreak</e2servicereference>\n\t\t<e2servicename>ü 100% %s {x} {{y}}</e2servicename>\n\t\t<e2providername>[['t', 1]]</e2providername>\n\t\t<e2videowidth>a&lt;b&gt; &amp; \"q\" 'x'</e2videowidth>\n\t\t<e2videoheight>a&lt;b&gt; &amp; \"q\" 'x'</e2videoheight>\n\t\t<e2servicevideosize>a&lt;b&gt; &amp; \"q\" 'x'xa&lt;b&gt; &amp; \"q\" 'x'</e2servicevideosize>\n\t\t<e2iswidescreen>\n0\t\t</e2iswidescreen>\n\t\t<e2apid>ü 100% %s {x} {{y}}</e2apid>\n\t\t<e2vpid></e2vpid>\n\t\t<e2pcrpid>False</e2pcrpid>\n\t\t<e2pmtpid>ü 100% %s {x} {{y}}</e2pmtpid>\n\t\t<e2txtpid>a&lt;b&gt; &amp; \"q\" 'x'</e2txtpid>\n\t\t<e2tsid>a&lt;b&gt; &amp; \"q\" 'x'</e2tsid>\n\t\t<e2onid>0</e2onid>\n\t\t<e2sid>-3</e2sid>\n\t</e2service>\n\t<e2eventlist>\n\t\t<e2event>\n\t\t\t<e2eventservicereference>True</e2eventservicereference>\n\t\t\t<e2eventservicename>False</e2eventservicename>\n\t\t\t<e2eventprovidername>1.5</e2eventprovidername>\n\t\t\t<e2eventid>-3</e2eventid>\n\t\t\t<e2eventname>line\nbreak</e2eventname>\n\t\t\t<e2eventtitle>line\nbreak</e2eventtitle>\n\t\t\t<e2eventdescription>-3</e2eventdescription>\n\t\t\t<e2eventstart>[['t', 1]]</e2eventstart>\n\t\t\t<e2eventduration>a&lt;b&gt; &amp; \"q\" 'x'</e2eventduration>\n\t\t\t<e2eventremaining>N</e2eventremaining>\n\t\t\t<e2eventcurrenttime>True</e2eventcurrenttime>\n\t\t\t<e2eventdescriptionextended></e2eventdescriptionextended>\n\t\t\t<e2eventgenre id=\"True\"></e2eventgenre>\n\t\t</e2event>\n\t\t<e2event>\n\t\t\t<e2eventservicereference>0</e2eventservicereference>\n\t\t\t<e2eventservicename>[['t', 1]]</e2eventservicename>\n\t\t\t<e2eventprovidername>1.5</e2eventprovidername>\n\t\t\t<e2eventid>line\nbreak</e2eventid>\n\t\t\t<e2eventname></e2eventname>\n\t\t\t<e2eventtitle></e2eventtitle>\n\t\t\t<e2eventdescription>[['t', 1]]</e2eventdescription>\n\t\t\t<e2eventstart>False</e2eventstart>\n\t\t\t<e2eventduration>ü 100% %s {x} {{y}}</e2eventduration>\n\t\t\t<e2eventremaining>a&lt;b&gt; &amp; \"q\" 'x'</e2eventremaining>\n\t\t\t<e2eventcurrenttime></e2eventcurrenttime>\n\t\t\t<e2eventdescriptionextended>ü 100% %s {x} {{y}}</e2eventdescriptionextended>\n\t\t\t<e2eventgenre id=\"1.5\">a&lt;b&gt; &amp; \"q\" 'x'</e2eventgenre>\n\t\t</e2event>\n\t</e2eventlist>\n</e2currentserviceinformation>\n"
+ },
+ "getcurrlocation": {
+  "data": {
+   "location": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2locations>\n\t<e2location>a&lt;b&gt; &amp; \"q\" 'x'</e2location>\n</e2locations>\n"
+ },
+ "getlocations": {
+  "data": {
+   "location": false,
+   "locations": [
+    "a<b> & \"q\" 'x'",
+    false,
+    "a<b> & \"q\" 'x'"
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2locations>\n\t<e2location>a&lt;b&gt; &amp; \"q\" 'x'</e2location>\n\t<e2location>False</e2location>\n\t<e2location>a&lt;b&gt; &amp; \"q\" 'x'</e2location>\n</e2locations>\n"
+ },
+ "getservices": {
+  "data": {
+   "services": [
+    {
+     "servicename": 1.5,
+     "servicereference": "ü 100% %s {x} {{y}}"
+    },
+    {
+     "servicename": "a<b> & \"q\" 'x'",
+     "servicereference": "a<b> & \"q\" 'x'"
+    },
+    {
+     "servicereference": "line\nbreak"
+    }
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2servicelist>\n\t<e2service>\n\t\t<e2servicereference>ü 100% %s {x} {{y}}</e2servicereference>\n\t\t<e2servicename>1.5</e2servicename>\n\t</e2service>\n\t<e2service>\n\t\t<e2servicereference>a&lt;b&gt; &amp; \"q\" 'x'</e2servicereference>\n\t\t<e2servicename>a&lt;b&gt; &amp; \"q\" 'x'</e2servicename>\n\t</e2service>\n\t<e2service>\n\t\t<e2servicereference>line\nbreak</e2servicereference>\n\t\t<e2servicename></e2servicename>\n\t</e2service>\n</e2servicelist>\n"
+ },
+ "gettags": {
+  "data": {
+   "tag": [
+    [
+     "t",
+     1
+    ]
+   ],
+   "tags": [
+    "ü 100% %s {x} {{y}}",
+    "ü 100% %s {x} {{y}}",
+    "a<b> & \"q\" 'x'"
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2tags>\n\t\t<e2tag>ü 100% %s {x} {{y}}</e2tag>\n\t\t<e2tag>ü 100% %s {x} {{y}}</e2tag>\n\t\t<e2tag>a&lt;b&gt; &amp; \"q\" 'x'</e2tag>\n</e2tags>\n"
+ },
+ "loadepg": {
+  "data": {
+   "message": "a<b> & \"q\" 'x'",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>a&lt;b&gt; &amp; \"q\" 'x'</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "mediaplayeradd": {
+  "data": {
+   "message": "ü 100% %s {x} {{y}}",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>ü 100% %s {x} {{y}}</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "mediaplayercmd": {
+  "data": {
+   "message": "a<b> & \"q\" 'x'",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>a&lt;b&gt; &amp; \"q\" 'x'</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "mediaplayercurrent": {
+  "data": {
+   "album": "a<b> & \"q\" 'x'",
+   "artist": "ü 100% %s {x} {{y}}",
+   "coverArt": "a<b> & \"q\" 'x'",
+   "genre": "line\nbreak",
+   "title": null,
+   "year": "ü 100% %s {x} {{y}}"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2mediaplayercurrent>\n\t<e2currenttrack>\n\t\t<e2artist>ü 100% %s {x} {{y}}</e2artist>\n\t\t<e2title></e2title>\n\t\t<e2album>a&lt;b&gt; &amp; \"q\" 'x'</e2album>\n\t\t<e2year>ü 100% %s {x} {{y}}</e2year>\n\t\t<e2genre>line\nbreak</e2genre>\n\t\t<e2coverfile>a&lt;b&gt; &amp; \"q\" 'x'</e2coverfile>\n\t</e2currenttrack>\n</e2mediaplayercurrent>\n"
+ },
+ "mediaplayerfindfile": {
+  "data": {
+   "files": [
+    {
+     "name": "line\nbreak"
+    },
+    {
+     "name": "a<b> & \"q\" 'x'",
+     "path": "ü 100% %s {x} {{y}}"
+    },
+    {
+     "name": "ü 100% %s {x} {{y}}",
+     "path": 1
+    }
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2findfile>\n\t<e2file>\n\t\t<e2name>line\nbreak</e2name>\n\t\t<e2path></e2path>\n\t</e2file>\n\t<e2file>\n\t\t<e2name>a&lt;b&gt; &amp; \"q\" 'x'</e2name>\n\t\t<e2path>ü 100% %s {x} {{y}}</e2path>\n\t</e2file>\n\t<e2file>\n\t\t<e2name>ü 100% %s {x} {{y}}</e2name>\n\t\t<e2path>1</e2path>\n\t</e2file>\n</e2findfile>\n"
+ },
+ "mediaplayerlist": {
+  "data": {
+   "files": [
+    {
+     "isdirectory": "a<b> & \"q\" 'x'",
+     "servicereference": [
+      [
+       "t",
+       1
+      ]
+     ]
+    },
+    {
+     "isdirectory": false,
+     "root": "a<b> & \"q\" 'x'",
+     "servicereference": -3
+    },
+    {
+     "isdirectory": "line\nbreak",
+     "root": "a<b> & \"q\" 'x'",
+     "servicereference": "N"
+    }
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2filelist>\n\t<e2file>\n\t\t<e2servicereference>[['t', 1]]</e2servicereference>\n\t\t<e2isdirectory>a&lt;b&gt; &amp; \"q\" 'x'</e2isdirectory>\n\t\t<e2root></e2root>\n\t</e2file>\n\t<e2file>\n\t\t<e2servicereference>-3</e2servicereference>\n\t\t<e2isdirectory>False</e2isdirectory>\n\t\t<e2root>a&lt;b&gt; &amp; \"q\" 'x'</e2root>\n\t</e2file>\n\t<e2file>\n\t\t<e2servicereference>N</e2servicereference>\n\t\t<e2isdirectory>line\nbreak</e2isdirectory>\n\t\t<e2root>a&lt;b&gt; &amp; \"q\" 'x'</e2root>\n\t</e2file>\n</e2filelist>\n"
+ },
+ "mediaplayerload": {
+  "data": {
+   "message": "a<b> & \"q\" 'x'",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>a&lt;b&gt; &amp; \"q\" 'x'</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "mediaplayerplay": {
+  "data": {
+   "message": "a<b> & \"q\" 'x'",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>a&lt;b&gt; &amp; \"q\" 'x'</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "mediaplayerremove": {
+  "data": {
+   "message": "a<b> & \"q\" 'x'",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>a&lt;b&gt; &amp; \"q\" 'x'</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "mediaplayerwrite": {
+  "data": {
+   "message": "a<b> & \"q\" 'x'",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>a&lt;b&gt; &amp; \"q\" 'x'</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "message": {
+  "data": {
+   "message": "ü 100% %s {x} {{y}}",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>ü 100% %s {x} {{y}}</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "messageanswer": {
+  "data": {
+   "message": "a<b> & \"q\" 'x'",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>a&lt;b&gt; &amp; \"q\" 'x'</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "moviedelete": {
+  "data": {
+   "message": "a<b> & \"q\" 'x'",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>a&lt;b&gt; &amp; \"q\" 'x'</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "moviedetails": {
+  "data": {
+   "movie": {
+    "description": "a<b> & \"q\" 'x'",
+    "descriptionExtended": "a<b> & \"q\" 'x'",
+    "eventname": "line\nbreak",
+    "filename": "",
+    "filesize": "a<b> & \"q\" 'x'",
+    "fullname": true,
+    "length": "a<b> & \"q\" 'x'",
+    "recordingtime": true,
+    "servicename": false,
+    "tags": "a<b> & \"q\" 'x'"
+   }
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\t<e2movie>\n\t\t<e2servicereference>True</e2servicereference>\n\t\t<e2title>line\nbreak</e2title>\n\t\t<e2description>a&lt;b&gt; &amp; \"q\" 'x'</e2description>\n\t\t<e2descriptionextended>a&lt;b&gt; &amp; \"q\" 'x'</e2descriptionextended>\n\t\t<e2servicename>False</e2servicename>\n\t\t<e2time>True</e2time>\n\t\t<e2length>a&lt;b&gt; &amp; \"q\" 'x'</e2length>\n\t\t<e2tags>a&lt;b&gt; &amp; \"q\" 'x'</e2tags>\n\t\t<e2filename></e2filename>\n\t\t<e2filesize>a&lt;b&gt; &amp; \"q\" 'x'</e2filesize>\n\t</e2movie>\n"
+ },
+ "movielist": {
+  "data": {
+   "bookmark": 1,
+   "bookmarks": [
+    1.5,
+    1.5,
+    "N"
+   ],
+   "movies": [
+    {
+     "description": true,
+     "descriptionExtended": "N",
+     "eventname": null,
+     "filename": 0,
+     "filesize": "ü 100% %s {x} {{y}}",
+     "fullname": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "length": 1.5,
+     "recordingtime": "a<b> & \"q\" 'x'",
+     "servicename": 0,
+     "tags": "ü 100% %s {x} {{y}}"
+    },
+    {
+     "description": "a<b> & \"q\" 'x'",
+     "descriptionExtended": "",
+     "eventname": 0,
+     "filename": "N",
+     "filesize": "",
+     "fullname": 1,
+     "length": "a<b> & \"q\" 'x'",
+     "recordingtime": 1.5,
+     "servicename": "ü 100% %s {x} {{y}}",
+     "tags": 1.5
+    },
+    {
+     "description": "ü 100% %s {x} {{y}}",
+     "descriptionExtended": "N",
+     "eventname": null,
+     "filename": "a<b> & \"q\" 'x'",
+     "filesize": "a<b> & \"q\" 'x'",
+     "fullname": "ü 100% %s {x} {{y}}",
+     "length": "line\nbreak",
+     "recordingtime": true,
+     "servicename": 0,
+     "tags": 1
+    }
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2movielist>\n\t\t<e2movie>\n\t\t\t<e2servicereference>[['t', 1]]</e2servicereference>\n\t\t\t<e2title></e2title>\n\t\t\t<e2description>True</e2description>\n\t\t\t<e2descriptionextended>N</e2descriptionextended>\n\t\t\t<e2servicename>0</e2servicename>\n\t\t\t<e2time>a&lt;b&gt; &amp; \"q\" 'x'</e2time>\n\t\t\t<e2length>1.5</e2length>\n\t\t\t<e2tags>ü 100% %s {x} {{y}}</e2tags>\n\t\t\t<e2filename>0</e2filename>\n\t\t\t<e2filesize>ü 100% %s {x} {{y}}</e2filesize>\n\t\t</e2movie>\n\t\t<e2movie>\n\t\t\t<e2servicereference>1</e2servicereference>\n\t\t\t<e2title>0</e2title>\n\t\t\t<e2description>a&lt;b&gt; &amp; \"q\" 'x'</e2description>\n\t\t\t<e2descriptionextended></e2descriptionextended>\n\t\t\t<e2servicename>ü 100% %s {x} {{y}}</e2servicename>\n\t\t\t<e2time>1.5</e2time>\n\t\t\t<e2length>a&lt;b&gt; &amp; \"q\" 'x'</e2length>\n\t\t\t<e2tags>1.5</e2tags>\n\t\t\t<e2filename>N</e2filename>\n\t\t\t<e2filesize></e2filesize>\n\t\t</e2movie>\n\t\t<e2movie>\n\t\t\t<e2servicereference>ü 100% %s {x} {{y}}</e2servicereference>\n\t\t\t<e2title></e2title>\n\t\t\t<e2description>ü 100% %s {x} {{y}}</e2description>\n\t\t\t<e2descriptionextended>N</e2descriptionextended>\n\t\t\t<e2servicename>0</e2servicename>\n\t\t\t<e2time>True</e2time>\n\t\t\t<e2length>line\nbreak</e2length>\n\t\t\t<e2tags>1</e2tags>\n\t\t\t<e2filename>a&lt;b&gt; &amp; \"q\" 'x'</e2filename>\n\t\t\t<e2filesize>a&lt;b&gt; &amp; \"q\" 'x'</e2filesize>\n\t\t</e2movie>\n\t<e2locations>\n\t<e2location>1.5</e2location>\n\t<e2location>1.5</e2location>\n\t<e2location>N</e2location>\n\t</e2locations>\n</e2movielist>\n"
+ },
+ "moviemove": {
+  "data": {
+   "message": "ü 100% %s {x} {{y}}",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>ü 100% %s {x} {{y}}</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "movierename": {
+  "data": {
+   "message": "a<b> & \"q\" 'x'",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>a&lt;b&gt; &amp; \"q\" 'x'</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "movietags": {
+  "data": {
+   "tag": [
+    [
+     "t",
+     1
+    ]
+   ],
+   "tags": [
+    "ü 100% %s {x} {{y}}",
+    [
+     [
+      "t",
+      1
+     ]
+    ],
+    "a<b> & \"q\" 'x'"
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2tags>\n\t\t<e2tag>ü 100% %s {x} {{y}}</e2tag>\n\t\t<e2tag>[['t', 1]]</e2tag>\n\t\t<e2tag>a&lt;b&gt; &amp; \"q\" 'x'</e2tag>\n</e2tags>\n"
+ },
+ "parentcontrollist": {
+  "data": {
+   "services": [
+    {
+     "servicename": "ü 100% %s {x} {{y}}",
+     "servicereference": [
+      [
+       "t",
+       1
+      ]
+     ]
+    },
+    {
+     "servicename": "a<b> & \"q\" 'x'",
+     "servicereference": "ü 100% %s {x} {{y}}"
+    },
+    {
+     "servicename": -3,
+     "servicereference": 1
+    }
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2servicelist>\n\t<e2service>\n\t\t<e2servicereference>[['t', 1]]</e2servicereference>\n\t\t<e2servicename>ü 100% %s {x} {{y}}</e2servicename>\n\t</e2service>\n\t<e2service>\n\t\t<e2servicereference>ü 100% %s {x} {{y}}</e2servicereference>\n\t\t<e2servicename>a&lt;b&gt; &amp; \"q\" 'x'</e2servicename>\n\t</e2service>\n\t<e2service>\n\t\t<e2servicereference>1</e2servicereference>\n\t\t<e2servicename>-3</e2servicename>\n\t</e2service>\n</e2servicelist>\n"
+ },
+ "pluginlistread": {
+  "data": {
+   "message": "a<b> & \"q\" 'x'",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>a&lt;b&gt; &amp; \"q\" 'x'</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "powerstate": {
+  "data": {
+   "instandby": 0
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2powerstate>\n\t<e2instandby>\nfalse\t</e2instandby>\n</e2powerstate>\n"
+ },
+ "recordnow": {
+  "data": {
+   "message": "a<b> & \"q\" 'x'",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>a&lt;b&gt; &amp; \"q\" 'x'</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "remotecontrol": {
+  "data": {
+   "message": "a<b> & \"q\" 'x'",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2remotecontrol>\n\t<e2result>a&lt;b&gt; &amp; \"q\" 'x'</e2result>\n\t<e2resulttext>a&lt;b&gt; &amp; \"q\" 'x'</e2resulttext>\n</e2remotecontrol>\n"
+ },
+ "removelocation": {
+  "data": {
+   "message": "a<b> & \"q\" 'x'",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>a&lt;b&gt; &amp; \"q\" 'x'</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "saveepg": {
+  "data": {
+   "message": "a<b> & \"q\" 'x'",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>a&lt;b&gt; &amp; \"q\" 'x'</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "selectaudiotrack": {
+  "data": {
+   "result": true
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2result>\n\tSuccess\n</e2result>\n"
+ },
+ "servicelistplayable": {
+  "data": {
+   "services": [
+    {
+     "servicereference": "a<b> & \"q\" 'x'"
+    },
+    {
+     "isplayable": "ü 100% %s {x} {{y}}",
+     "servicereference": "a<b> & \"q\" 'x'"
+    },
+    {
+     "isplayable": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "servicereference": 1.5
+    }
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2servicelistplayable>\n\t<e2serviceplayable>\n\t\t<e2servicereference>a&lt;b&gt; &amp; \"q\" 'x'</e2servicereference>\n\t\t<e2isplayable></e2isplayable>\n\t</e2serviceplayable>\n\t<e2serviceplayable>\n\t\t<e2servicereference>a&lt;b&gt; &amp; \"q\" 'x'</e2servicereference>\n\t\t<e2isplayable>ü 100% %s {x} {{y}}</e2isplayable>\n\t</e2serviceplayable>\n\t<e2serviceplayable>\n\t\t<e2servicereference>1.5</e2servicereference>\n\t\t<e2isplayable>[['t', 1]]</e2isplayable>\n\t</e2serviceplayable>\n</e2servicelistplayable>\n"
+ },
+ "servicelistreload": {
+  "data": {
+   "message": "a<b> & \"q\" 'x'",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>a&lt;b&gt; &amp; \"q\" 'x'</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "serviceplayable": {
+  "data": {
+   "service": {
+    "isplayable": "a<b> & \"q\" 'x'",
+    "servicereference": "a<b> & \"q\" 'x'"
+   }
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2serviceplayable>\n\t<e2servicereference>a&lt;b&gt; &amp; \"q\" 'x'</e2servicereference>\n\t<e2isplayable>a&lt;b&gt; &amp; \"q\" 'x'</e2isplayable>\n</e2serviceplayable>\n"
+ },
+ "settings": {
+  "data": {
+   "settings": [
+    [
+     "a<b> & \"q\" 'x'",
+     "a<b> & \"q\" 'x'",
+     null,
+     null
+    ],
+    [
+     false,
+     "a<b> & \"q\" 'x'",
+     0,
+     "N"
+    ],
+    [
+     "ü 100% %s {x} {{y}}",
+     -3,
+     0,
+     1
+    ]
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2settings>\n\t<e2setting>\n\t\t<e2settingname>a&lt;b&gt; &amp; \"q\" 'x'</e2settingname>\n\t\t<e2settingvalue>a&lt;b&gt; &amp; \"q\" 'x'</e2settingvalue>\n\t</e2setting>\n\t<e2setting>\n\t\t<e2settingname>False</e2settingname>\n\t\t<e2settingvalue>a&lt;b&gt; &amp; \"q\" 'x'</e2settingvalue>\n\t</e2setting>\n\t<e2setting>\n\t\t<e2settingname>ü 100% %s {x} {{y}}</e2settingname>\n\t\t<e2settingvalue>-3</e2settingvalue>\n\t</e2setting>\n</e2settings>\n"
+ },
+ "sleeptimer": {
+  "data": {
+   "action": "ü 100% %s {x} {{y}}",
+   "enabled": "ü 100% %s {x} {{y}}",
+   "message": "a<b> & \"q\" 'x'",
+   "minutes": "ü 100% %s {x} {{y}}"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2sleeptimer>\n\t<e2enabled>ü 100% %s {x} {{y}}</e2enabled>\n\t<e2minutes>ü 100% %s {x} {{y}}</e2minutes>\n\t<e2action>ü 100% %s {x} {{y}}</e2action>\n\t<e2text>a&lt;b&gt; &amp; \"q\" 'x'</e2text>\n</e2sleeptimer>\n"
+ },
+ "streamsubservices": {
+  "data": {
+   "services": [
+    {
+     "servicename": "N",
+     "servicereference": "N"
+    },
+    {
+     "servicename": "a<b> & \"q\" 'x'",
+     "servicereference": "a<b> & \"q\" 'x'"
+    },
+    {
+     "servicename": "ü 100% %s {x} {{y}}",
+     "servicereference": -3
+    }
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2servicelist>\n\t<e2service>\n\t\t<e2servicereference>N</e2servicereference>\n\t\t<e2servicename>N</e2servicename>\n\t</e2service>\n\t<e2service>\n\t\t<e2servicereference>a&lt;b&gt; &amp; \"q\" 'x'</e2servicereference>\n\t\t<e2servicename>a&lt;b&gt; &amp; \"q\" 'x'</e2servicename>\n\t</e2service>\n\t<e2service>\n\t\t<e2servicereference>-3</e2servicereference>\n\t\t<e2servicename>ü 100% %s {x} {{y}}</e2servicename>\n\t</e2service>\n</e2servicelist>\n"
+ },
+ "subservices": {
+  "data": {
+   "services": [
+    {
+     "servicename": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "servicereference": -3
+    },
+    {
+     "servicename": "line\nbreak",
+     "servicereference": "a<b> & \"q\" 'x'"
+    },
+    {
+     "servicename": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "servicereference": "a<b> & \"q\" 'x'"
+    }
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2servicelist>\n\t<e2service>\n\t\t<e2servicereference>-3</e2servicereference>\n\t\t<e2servicename>[['t', 1]]</e2servicename>\n\t</e2service>\n\t<e2service>\n\t\t<e2servicereference>a&lt;b&gt; &amp; \"q\" 'x'</e2servicereference>\n\t\t<e2servicename>line\nbreak</e2servicename>\n\t</e2service>\n\t<e2service>\n\t\t<e2servicereference>a&lt;b&gt; &amp; \"q\" 'x'</e2servicereference>\n\t\t<e2servicename>[['t', 1]]</e2servicename>\n\t</e2service>\n</e2servicelist>\n"
+ },
+ "timeradd": {
+  "data": {
+   "message": "ü 100% %s {x} {{y}}",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>ü 100% %s {x} {{y}}</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "timeraddbyeventid": {
+  "data": {
+   "message": "a<b> & \"q\" 'x'",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>a&lt;b&gt; &amp; \"q\" 'x'</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "timerchange": {
+  "data": {
+   "message": "ü 100% %s {x} {{y}}",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>ü 100% %s {x} {{y}}</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "timercleanup": {
+  "data": {
+   "message": "a<b> & \"q\" 'x'",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>a&lt;b&gt; &amp; \"q\" 'x'</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "timerdelete": {
+  "data": {
+   "message": "a<b> & \"q\" 'x'",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>a&lt;b&gt; &amp; \"q\" 'x'</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "timerlist": {
+  "data": {
+   "timers": [
+    {
+     "afterevent": "line\nbreak",
+     "always_zap": "",
+     "backoff": 1,
+     "begin": "ü 100% %s {x} {{y}}",
+     "cancelled": "ü 100% %s {x} {{y}}",
+     "description": null,
+     "descriptionextended": "ü 100% %s {x} {{y}}",
+     "dirname": 1.5,
+     "disabled": "",
+     "dontsave": "ü 100% %s {x} {{y}}",
+     "duration": 0,
+     "eit": "N",
+     "end": 1,
+     "filename": null,
+     "firsttryprepare": -3,
+     "justplay": -3,
+     "logentries": "a<b> & \"q\" 'x'",
+     "name": 1.5,
+     "nextactivation": 1,
+     "pipzap": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "repeated": false,
+     "servicename": false,
+     "serviceref": "a<b> & \"q\" 'x'",
+     "startprepare": 1,
+     "state": "a<b> & \"q\" 'x'",
+     "tags": "",
+     "toggledisabled": -3,
+     "toggledisabledimg": "a<b> & \"q\" 'x'"
+    },
+    {
+     "afterevent": 0,
+     "always_zap": true,
+     "backoff": "ü 100% %s {x} {{y}}",
+     "begin": 1.5,
+     "cancelled": "line\nbreak",
+     "descriptionextended": 1,
+     "dirname": "a<b> & \"q\" 'x'",
+     "disabled": null,
+     "dontsave": "",
+     "duration": "",
+     "eit": "ü 100% %s {x} {{y}}",
+     "end": "line\nbreak",
+     "filename": null,
+     "firsttryprepare": -3,
+     "pipzap": "ü 100% %s {x} {{y}}",
+     "repeated": true,
+     "servicename": "a<b> & \"q\" 'x'",
+     "serviceref": "",
+     "startprepare": null,
+     "state": "a<b> & \"q\" 'x'",
+     "tags": false,
+     "toggledisabled": "N",
+     "toggledisabledimg": "line\nbreak"
+    },
+    {
+     "afterevent": "line\nbreak",
+     "always_zap": -3,
+     "backoff": "ü 100% %s {x} {{y}}",
+     "begin": "ü 100% %s {x} {{y}}",
+     "cancelled": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "description": "a<b> & \"q\" 'x'",
+     "descriptionextended": 0,
+     "dirname": "N",
+     "disabled": "a<b> & \"q\" 'x'",
+     "dontsave": 1,
+     "duration": 1,
+     "eit": false,
+     "end": "ü 100% %s {x} {{y}}",
+     "filename": "a<b> & \"q\" 'x'",
+     "firsttryprepare": true,
+     "justplay": 0,
+     "logentries": "a<b> & \"q\" 'x'",
+     "name": false,
+     "nextactivation": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "pipzap": 1.5,
+     "repeated": true,
+     "servicename": 0,
+     "serviceref": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "startprepare": "ü 100% %s {x} {{y}}",
+     "state": -3,
+     "tags": "",
+     "toggledisabled": [
+      [
+       "t",
+       1
+      ]
+     ],
+     "toggledisabledimg": null
+    }
+   ]
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2timerlist>\n\t<e2timer>\n\t\t<e2servicereference>a&lt;b&gt; &amp; \"q\" 'x'</e2servicereference>\n\t\t<e2servicename>False</e2servicename>\n\t\t<e2eit>N</e2eit>\n\t\t<e2name>1.5</e2name>\n\t\t<e2description></e2description>\n\t\t<e2descriptionextended>ü 100% %s {x} {{y}}</e2descriptionextended>\n\t\t<e2disabled></e2disabled>\n\t\t<e2timebegin>ü 100% %s {x} {{y}}</e2timebegin>\n\t\t<e2timeend>1</e2timeend>\n\t\t<e2duration>0</e2duration>\n\t\t<e2startprepare>1</e2startprepare>\n\t\t<e2justplay>-3</e2justplay>\n\t\t<e2afterevent>line\nbreak</e2afterevent>\n\t\t<e2location>1.5</e2location>\n\t\t<e2tags></e2tags>\n\t\t<e2logentries>a&lt;b&gt; &amp; \"q\" 'x'</e2logentries>\n\t\t<e2filename></e2filename>\n\t\t<e2backoff>1</e2backoff>\n\t\t<e2nextactivation>1</e2nextactivation>\n\t\t<e2firsttryprepare>-3</e2firsttryprepare>\n\t\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t\t<e2repeated>False</e2repeated>\n\t\t<e2dontsave>ü 100% %s {x} {{y}}</e2dontsave>\n\t\t<e2cancled>ü 100% %s {x} {{y}}</e2cancled>\n\t\t<e2toggledisabled>-3</e2toggledisabled>\n\t\t<e2toggledisabledimg>a&lt;b&gt; &amp; \"q\" 'x'</e2toggledisabledimg>\n\t\t<e2alwayszap></e2alwayszap>\n\t\t<e2pipzap>[['t', 1]]</e2pipzap>\n\t</e2timer>\n\t<e2timer>\n\t\t<e2servicereference></e2servicereference>\n\t\t<e2servicename>a&lt;b&gt; &amp; \"q\" 'x'</e2servicename>\n\t\t<e2eit>ü 100% %s {x} {{y}}</e2eit>\n\t\t<e2name></e2name>\n\t\t<e2description></e2description>\n\t\t<e2descriptionextended>1</e2descriptionextended>\n\t\t<e2disabled></e2disabled>\n\t\t<e2timebegin>1.5</e2timebegin>\n\t\t<e2timeend>line\nbreak</e2timeend>\n\t\t<e2duration></e2duration>\n\t\t<e2startprepare></e2startprepare>\n\t\t<e2justplay></e2justplay>\n\t\t<e2afterevent>0</e2afterevent>\n\t\t<e2location>a&lt;b&gt; &amp; \"q\" 'x'</e2location>\n\t\t<e2tags>False</e2tags>\n\t\t<e2logentries></e2logentries>\n\t\t<e2filename></e2filename>\n\t\t<e2backoff>ü 100% %s {x} {{y}}</e2backoff>\n\t\t<e2nextactivation></e2nextactivation>\n\t\t<e2firsttryprepare>-3</e2firsttryprepare>\n\t\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t\t<e2repeated>True</e2repeated>\n\t\t<e2dontsave></e2dontsave>\n\t\t<e2cancled>line\nbreak</e2cancled>\n\t\t<e2toggledisabled>N</e2toggledisabled>\n\t\t<e2toggledisabledimg>line\nbreak</e2toggledisabledimg>\n\t\t<e2alwayszap>True</e2alwayszap>\n\t\t<e2pipzap>ü 100% %s {x} {{y}}</e2pipzap>\n\t</e2timer>\n\t<e2timer>\n\t\t<e2servicereference>[['t', 1]]</e2servicereference>\n\t\t<e2servicename>0</e2servicename>\n\t\t<e2eit>False</e2eit>\n\t\t<e2name>False</e2name>\n\t\t<e2description>a&lt;b&gt; &amp; \"q\" 'x'</e2description>\n\t\t<e2descriptionextended>0</e2descriptionextended>\n\t\t<e2disabled>a&lt;b&gt; &amp; \"q\" 'x'</e2disabled>\n\t\t<e2timebegin>ü 100% %s {x} {{y}}</e2timebegin>\n\t\t<e2timeend>ü 100% %s {x} {{y}}</e2timeend>\n\t\t<e2duration>1</e2duration>\n\t\t<e2startprepare>ü 100% %s {x} {{y}}</e2startprepare>\n\t\t<e2justplay>0</e2justplay>\n\t\t<e2afterevent>line\nbreak</e2afterevent>\n\t\t<e2location>N</e2location>\n\t\t<e2tags></e2tags>\n\t\t<e2logentries>a&lt;b&gt; &amp; \"q\" 'x'</e2logentries>\n\t\t<e2filename>a&lt;b&gt; &amp; \"q\" 'x'</e2filename>\n\t\t<e2backoff>ü 100% %s {x} {{y}}</e2backoff>\n\t\t<e2nextactivation>[['t', 1]]</e2nextactivation>\n\t\t<e2firsttryprepare>True</e2firsttryprepare>\n\t\t<e2state>-3</e2state>\n\t\t<e2repeated>True</e2repeated>\n\t\t<e2dontsave>1</e2dontsave>\n\t\t<e2cancled>[['t', 1]]</e2cancled>\n\t\t<e2toggledisabled>[['t', 1]]</e2toggledisabled>\n\t\t<e2toggledisabledimg></e2toggledisabledimg>\n\t\t<e2alwayszap>-3</e2alwayszap>\n\t\t<e2pipzap>1.5</e2pipzap>\n\t</e2timer>\n</e2timerlist>\n"
+ },
+ "timerlistwrite": {
+  "data": {
+   "message": "a<b> & \"q\" 'x'",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>a&lt;b&gt; &amp; \"q\" 'x'</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "timertogglestatus": {
+  "data": {
+   "message": "a<b> & \"q\" 'x'",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>a&lt;b&gt; &amp; \"q\" 'x'</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "tunersignal": {
+  "data": {
+   "agc": "ü 100% %s {x} {{y}}",
+   "ber": "a<b> & \"q\" 'x'",
+   "snr": "a<b> & \"q\" 'x'",
+   "snr_db": null
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2frontendstatus>\n\t<e2snrdb> dB</e2snrdb>\n\t<e2snr>a&lt;b&gt; &amp; \"q\" 'x' %</e2snr>\n\t<e2ber>a&lt;b&gt; &amp; \"q\" 'x'</e2ber>\n\t<e2acg>ü 100% %s {x} {{y}} %</e2acg>\n</e2frontendstatus>\n"
+ },
+ "tvbrowser": {
+  "data": {
+   "message": "a<b> & \"q\" 'x'",
+   "result": "a<b> & \"q\" 'x'"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>a&lt;b&gt; &amp; \"q\" 'x'</e2state>\n\t<e2statetext>a&lt;b&gt; &amp; \"q\" 'x'</e2statetext>\n</e2simplexmlresult>\n"
+ },
+ "vol": {
+  "data": {
+   "current": "a<b> & \"q\" 'x'",
+   "ismute": [
+    [
+     "t",
+     1
+    ]
+   ],
+   "message": "a<b> & \"q\" 'x'",
+   "result": false
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<e2volume>\n\t<e2result>False</e2result>\n\t<e2resulttext>a&lt;b&gt; &amp; \"q\" 'x'</e2resulttext>\n\t<e2current>a&lt;b&gt; &amp; \"q\" 'x'</e2current>\n\t<e2ismuted>[['t', 1]]</e2ismuted>\n</e2volume>\n"
+ },
+ "zap": {
+  "data": {
+   "message": "a<b> & \"q\" 'x'",
+   "result": "ü 100% %s {x} {{y}}"
+  },
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<e2simplexmlresult>\n\t<e2state>ü 100% %s {x} {{y}}</e2state>\n\t<e2statetext>a&lt;b&gt; &amp; \"q\" 'x'</e2statetext>\n</e2simplexmlresult>\n"
+ }
+}

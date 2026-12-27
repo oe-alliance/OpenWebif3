@@ -1,0 +1,58 @@
+{
+  "shown": [
+    "er_enabled: false",
+    "er_enablemessage: true",
+    "er_adapter: main | shows: Visibly",
+    "er_begin: 22:30",
+    "er_end: 07:30",
+    "er_delay_standby: 10",
+    "er_interval: 120",
+    "er_afterevent: false",
+    "er_force: false",
+    "er_wakeup: false",
+    "bouquets: 1%3A7%3A1%3A0%3A0%3A0%3A0%3A0%3A0%3A0%3AFROM%20BOUQUET%20%22userbouquet.demo.tv%22%20ORDER%20BY%20bouquet | shows: Demo TV",
+    "channels: 1:0:19:101:DE01:DE00:C00000:0:0:0:, 1:0:19:103:DE01:DE00:C00000:0:0:0: | shows: Movie Max HD, News 24 HD",
+    "er_inherit_autotimer: false",
+    "er_parse_autotimer: false"
+  ],
+  "box": {
+    "settings": [
+      "config.plugins.epgrefresh.enabled",
+      "False",
+      "config.plugins.epgrefresh.enablemessage",
+      "True",
+      "config.plugins.epgrefresh.begin",
+      "1797370200",
+      "config.plugins.epgrefresh.end",
+      "1797316200",
+      "config.plugins.epgrefresh.interval_seconds",
+      "120",
+      "config.plugins.epgrefresh.delay_standby",
+      "10",
+      "config.plugins.epgrefresh.inherit_autotimer",
+      "False",
+      "config.plugins.epgrefresh.afterevent",
+      "False",
+      "config.plugins.epgrefresh.force",
+      "False",
+      "config.plugins.epgrefresh.wakeup",
+      "False",
+      "config.plugins.epgrefresh.parse_autotimer",
+      "never",
+      "config.plugins.epgrefresh.lastscan",
+      "0",
+      "config.plugins.epgrefresh.adapter",
+      "main",
+      "config.plugins.epgrefresh.skipProtectedServices",
+      "bg_only",
+      "False",
+      "True",
+      "1.4"
+    ],
+    "services": [
+      "Demo TV",
+      "Movie Max HD",
+      "News 24 HD"
+    ]
+  }
+}

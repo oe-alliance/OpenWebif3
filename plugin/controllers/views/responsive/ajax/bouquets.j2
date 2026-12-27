@@ -1,0 +1,83 @@
+{% set loopVars = namespace() %}
+{% set quote = pyimport("urllib.parse", "quote") %}
+{% set tstrings = pyimport("Plugins.Extensions.OpenWebif.controllers.i18n", "tstrings") %}
+
+{% set tabIcon = 'tv' %}
+{% if stype == 'radio' %}
+	{% set tabIcon = 'radio' %}
+{% endif %}
+
+<!-- TODO: move styles to css file -->
+<style>
+	.sticky-top {
+    position: sticky;
+    top: 70px;
+		z-index: 1;
+    background: #fff;
+    box-shadow: 0px 0px 10px 10px #fff;
+	}
+
+	.theme--city-lights .sticky-top {
+    background: #282c37;
+    box-shadow: 0px 0px 10px 10px #282c37;
+	}
+	#bqlist { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto; width: 100%; }
+	#bqlist > li { flex-shrink: 0; }
+	#bqwrap { position: relative; padding-right: 36px; }
+	#bqwrap::after { content: '\276F'; position: absolute; right: 0; top: 0; bottom: 0; width: 36px; display: flex; align-items: center; justify-content: center; background: linear-gradient(to right, transparent, #fff 50%); pointer-events: none; font-weight: bold; font-size: 14px; }
+	#bqwrap.at-end::after { display: none; }
+	.theme--city-lights #bqwrap::after { background: linear-gradient(to right, transparent, #282c37 50%); }
+</style>
+
+<div class="form-group d-md-none">
+	<select class="form-control show-tick" id="bqselector">
+	{% for bouquet in bouquets %}
+		{% set loopVars.bn = bouquet[1].replace('<','&lt;').replace('>','&gt;') %}
+		<option value='ajax/channels?id={{ quote(bouquet[0]) }}&stype={{ stype }}'>{{ loopVars.bn }}</option>
+	{% endfor %}
+	</select>
+</div>
+<div class="d-none d-md-block sticky-top">
+	<div id="bqwrap">
+	<ul id="bqlist" class="nav nav-tabs tab--skinned">
+	{% set loopVars.f = "id='firstBq'" %}
+	{% for bouquet in bouquets %}
+		{% set loopVars.bn = bouquet[1].replace('<','&lt;').replace('>','&gt;') %}
+		<li>
+			<a href='#tab' onclick="load_subcontent('ajax/channels?id={{ quote(bouquet[0]) }}&stype={{ stype }}'); return false;" data-bs-toggle="tab" {{ loopVars.f }}>
+				<i class="material-icons material-icons-bouquets">{{ tabIcon }}</i>{{ loopVars.bn }}
+			</a>
+		</li>
+		{% set loopVars.f = "class='align-middle'" %}
+	{% endfor %}
+	</ul>
+	</div>
+</div>
+<div class="tab-content">
+	<div class="tab-pane active" id="tab">
+		<div id='sub_content_container'></div>
+	</div>
+</div>
+
+<script>
+	var firstBq = document.getElementById("firstBq");
+	firstBq.click();
+	(function() {
+		var list = document.getElementById('bqlist');
+		var wrap = document.getElementById('bqwrap');
+		if (!list || !wrap) return;
+		function update() {
+			wrap.classList.toggle('at-end', list.scrollLeft + list.clientWidth >= list.scrollWidth - 2);
+		}
+		list.addEventListener('scroll', update);
+		update();
+	})();
+	AdminBSB.select.activate();
+	document.getElementById('bqselector').addEventListener('change', function() {
+		load_subcontent(this.value);
+	});
+	function pl(bq,bn) {
+		var plf = GetLSValue('pl','m3u');
+		window.open('web/services.' + plf + '?bRef=' + bq + '&bName=' + bn, '_blank');
+	}
+</script>

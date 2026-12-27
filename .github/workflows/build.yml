@@ -1,0 +1,67 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+
+  workflow_dispatch:
+
+permissions:
+  contents: write  # CI/build.sh commits the formatted and built files.
+
+concurrency:
+  group: build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: 'main'
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Format the sources and build JS and CSS
+        run: |
+          sudo apt-get -q update
+          sudo apt-get install -y dos2unix
+          pip install --upgrade pip autopep8
+          ./CI/build.sh
+
+  documentation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      - name: Build the documentation
+        run: |
+          python doc/build_api.py
+          touch doc/build/html/.nojekyll
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: api-documentation
+          path: doc/build/html
+
+      # GitHub Pages is not available while the repository is private.
+      - uses: peaceiris/actions-gh-pages@v4
+        if: ${{ !github.event.repository.private }}
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./doc/build/html
+          force_orphan: true

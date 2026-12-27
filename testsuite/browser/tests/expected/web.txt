@@ -1,0 +1,86 @@
+web about: text/xml: e2abouts e2about e2oeversion e2enigmaversion e2distroversion e2imageversion e2driverdate e2webifversion e2fpversion e2model e2servicename e2servicenamespace e2serviceaspect e2serviceprovider e2videowidth e2videoheight e2servicevideosize e2apid e2vpid e2pcrpid e2pmtpid e2txtpid e2tsid e2onid e2sid
+web allservices: text/xml: e2servicelist e2service e2servicereference e2servicename
+web bouqueteditor/web/getprotectionsettings: text/xml: e2protection e2serviceprotection e2serviceprotectionconfigured e2serviceprotectiontype e2serviceprotectionsetuppinactive e2serviceprotectionsetuppin
+web bouqueteditor/web/getservices: text/xml: e2servicelist e2service e2servicereference e2servicename e2serviceisgroup e2serviceismarker e2serviceisprotected
+web bouqueteditor/web/getservices?...: text/xml: e2servicelist e2service e2servicereference e2servicename e2serviceisgroup e2serviceismarker e2serviceisprotected
+web bouquets: text/xml: e2servicelist e2service e2servicereference e2servicename
+web bouquets?stype=radio: text/xml: e2servicelist e2service e2servicereference e2servicename
+web css: text/css: 
+web currenttime: text/xml: e2currenttime
+web deviceinfo: text/xml: e2deviceinfo e2oeversion e2enigmaversion e2distroversion e2imageversion e2driverdate e2webifversion e2fpversion e2devicename e2frontends e2network e2hdds
+web epgbouquet?...: text/xml: e2eventlist e2event e2eventid e2eventstart e2eventduration e2eventcurrenttime e2eventtitle e2eventdescription e2eventdescriptionextended e2eventservicereference e2eventservicename e2eventgenre
+web epgmulti?...: text/xml: e2eventlist e2event e2eventid e2eventstart e2eventduration e2eventcurrenttime e2eventtitle e2eventdescription e2eventdescriptionextended e2eventservicereference e2eventservicename e2eventgenre
+web epgnext?...: text/xml: e2eventlist e2event e2eventid e2eventstart e2eventduration e2eventcurrenttime e2eventtitle e2eventdescription e2eventdescriptionextended e2eventservicereference e2eventservicename e2eventgenre
+web epgnow?...: text/xml: e2eventlist e2event e2eventid e2eventstart e2eventduration e2eventcurrenttime e2eventtitle e2eventdescription e2eventdescriptionextended e2eventservicereference e2eventservicename e2eventgenre
+web epgnownext?...: text/xml: e2eventlist e2event e2eventid e2eventstart e2eventduration e2eventcurrenttime e2eventtitle e2eventdescription e2eventdescriptionextended e2eventservicereference e2eventservicename e2eventgenre
+web epgsearch?search=City Detectives: text/xml: e2eventlist e2event e2eventid e2eventstart e2eventduration e2eventcurrenttime e2eventtitle e2eventdescription e2eventdescriptionextended e2eventservicereference e2eventservicename e2eventgenre
+web epgsearch?search=no such event: text/xml: e2eventlist
+web epgsearchrss?search=City Detectives: text/xml: rss channel title link description generator item br author
+web epgservice?...: text/xml: e2eventlist e2event e2eventid e2eventstart e2eventduration e2eventcurrenttime e2eventtitle e2eventdescription e2eventdescriptionextended e2eventservicereference e2eventservicename e2eventgenre
+web epgservicenext?...: text/xml: e2eventlist e2event e2eventid e2eventstart e2eventduration e2eventcurrenttime e2eventtitle e2eventdescription e2eventdescriptionextended e2eventservicereference e2eventservicename e2eventgenre
+web epgservicenow?...: text/xml: e2eventlist e2event e2eventid e2eventstart e2eventduration e2eventcurrenttime e2eventtitle e2eventdescription e2eventdescriptionextended e2eventservicereference e2eventservicename e2eventgenre
+web epgxmltv?...: text/xml: tv channel display-name programme title sub-title desc category
+web external: text/xml: e2webifexternals
+web getallservices: text/xml: e2servicelistrecursive e2bouquet e2servicereference e2servicename e2servicelist e2service
+web getallservices?type=radio: text/xml: e2servicelistrecursive e2bouquet e2servicereference e2servicename e2servicelist e2service
+web getaudiotracks: text/xml: e2audiotracklist
+web getcurrent: text/xml: e2currentserviceinformation e2service e2servicereference e2servicename e2providername e2videowidth e2videoheight e2servicevideosize e2iswidescreen e2apid e2vpid e2pcrpid e2pmtpid e2txtpid e2tsid e2onid e2sid e2eventlist e2event e2eventservicereference e2eventservicename e2eventprovidername e2eventid e2eventname e2eventtitle e2eventdescription e2eventstart e2eventduration e2eventremaining e2eventcurrenttime e2eventdescriptionextended e2eventgenre
+web getcurrlocation: text/xml: e2locations e2location
+web getlocations: text/xml: e2locations e2location
+web getpid: text/html: 
+web getservices: text/xml: e2servicelist e2service e2servicereference e2servicename
+web getservices?...: text/xml: e2servicelist e2service e2servicereference e2servicename
+web gettags: text/xml: e2tags
+web mediaplayerfindfile?path=/media/hdd/movie/: text/xml: e2findfile e2file e2name e2path
+web mediaplayerlist?path=/media/hdd/: text/xml: e2filelist e2file e2servicereference e2isdirectory e2root
+web messageanswer: text/xml: e2simplexmlresult e2state e2statetext
+web movielist: text/xml: e2movielist e2movie e2servicereference e2title e2description e2descriptionextended e2servicename e2time e2length e2tags e2filename e2filesize e2locations
+web movielisthtml: text/html: html head title link body table tr td b br
+web movielistm3u: application/octet-stream: 
+web movielistrss: text/xml: rss channel title link description generator item br enclosure pubDate category author
+web movietags: text/xml: e2tags
+web parentcontrollist: text/xml: e2servicelist
+web powerstate: text/xml: e2powerstate e2instandby
+web servicelistplayable?...: text/xml: e2servicelistplayable e2serviceplayable e2servicereference e2isplayable
+web serviceplayable?...: text/xml: e2serviceplayable e2servicereference e2isplayable
+web servicesm3u?...: application/octet-stream: 
+web servicesxspf?...: application/xspf+xml: playlist trackList title track image location
+web settings: text/xml: e2settings e2setting e2settingname e2settingvalue
+web signal: text/xml: e2frontendstatus e2snrdb e2snr e2ber e2acg
+web sleeptimer: text/xml: e2sleeptimer e2enabled e2minutes e2action e2text
+web streamsubservices: text/xml: e2servicelist e2service e2servicereference e2servicename
+web subservices: text/xml: e2servicelist e2service e2servicereference e2servicename
+web timerlist: text/xml: e2timerlist e2timer e2servicereference e2servicename e2eit e2name e2description e2descriptionextended e2disabled e2timebegin e2timeend e2duration e2startprepare e2justplay e2afterevent e2location e2tags e2logentries e2filename e2backoff e2nextactivation e2firsttryprepare e2state e2repeated e2dontsave e2cancled e2toggledisabled e2toggledisabledimg e2alwayszap e2pipzap
+web tunersignal: text/xml: e2frontendstatus e2snrdb e2snr e2ber e2acg
+web vol: text/xml: e2volume e2result e2resulttext e2current e2ismuted
+web vol?set=wrong: text/xml: e2volume e2result e2resulttext e2current e2ismuted
+web remotecontrol: text/xml: e2remotecontrol e2result e2resulttext
+web addlocation: text/xml: e2simplexmlresult e2state e2statetext
+web mediaplayeradd: text/xml: e2simplexmlresult e2state e2statetext
+web mediaplayercmd: text/xml: e2simplexmlresult e2state e2statetext
+web mediaplayerload: text/xml: e2simplexmlresult e2state e2statetext
+web mediaplayerplay: text/xml: e2simplexmlresult e2state e2statetext
+web mediaplayerremove: text/xml: e2simplexmlresult e2state e2statetext
+web mediaplayerwrite: text/xml: e2simplexmlresult e2state e2statetext
+web message: text/xml: e2simplexmlresult e2state e2statetext
+web moviedelete: text/xml: e2simplexmlresult e2state e2statetext
+web moviemove: text/xml: e2simplexmlresult e2state e2statetext
+web movierename: text/xml: e2simplexmlresult e2state e2statetext
+web removelocation: text/xml: e2simplexmlresult e2state e2statetext
+web servicelistreload: text/xml: e2simplexmlresult e2state e2statetext
+web timeradd: text/xml: e2simplexmlresult e2state e2statetext
+web timeraddbyeventid: text/xml: e2simplexmlresult e2state e2statetext
+web timerchange: text/xml: e2simplexmlresult e2state e2statetext
+web timerdelete: text/xml: e2simplexmlresult e2state e2statetext
+web timertogglestatus: text/xml: e2simplexmlresult e2state e2statetext
+web zap: text/xml: e2simplexmlresult e2state e2statetext
+web mediaplayercurrent: text/xml: e2mediaplayercurrent e2currenttrack e2artist e2title e2album e2year e2genre e2coverfile
+web moviedetails: text/xml: e2movie e2servicereference e2title e2description e2descriptionextended e2servicename e2time e2length e2tags e2filename e2filesize
+web epgbouquet: text/xml: e2eventlist
+web epgmulti: text/xml: e2eventlist
+web epgnow: text/xml: e2eventlist
+web epgservice: text/xml: e2eventlist
+web epgservicenow: text/xml: e2eventlist
+web epgsimilar: text/xml: e2eventlist
+web epgsimilar?...: text/xml: e2eventlist
+web epgxmltv: text/xml: tv

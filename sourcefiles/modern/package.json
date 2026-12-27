@@ -1,0 +1,60 @@
+{
+  "name": "openwebif-modern-assets",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static assets for the modern interface of OpenWebif",
+  "main": "index.js",
+  "keywords": [],
+  "license": "ISC",
+  "homepage": "https://github.com/oe-alliance/OpenWebif3#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oe-alliance/OpenWebif3.git"
+  },
+  "bugs": {
+    "url": "https://github.com/oe-alliance/OpenWebif3/issues"
+  },
+  "scripts": {
+    "build-dev": "webpack --mode development",
+    "build-prod": "webpack --mode production",
+    "copy-vendor-css": "node ./copy-vendor-css.js"
+  },
+  "browserslist": [
+    "last 4 versions, not dead"
+  ],
+  "dependencies": {
+    "@babel/runtime-corejs3": "^7.15.3",
+    "animate.css": "^4.1.1",
+    "autosize": "^6.0.1",
+    "bootstrap": "^5.3.8",
+    "node-waves": "^0.7.6",
+    "regenerator-runtime": "^0.14.1",
+    "screenfull": "^6.0.2",
+    "sortablejs": "^1.15.7",
+    "strftime": "^0.10.3",
+    "sweetalert2": "^11.26.25",
+    "tom-select": "^2.6.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.15.0",
+    "@babel/node": "^7.14.9",
+    "@babel/plugin-transform-runtime": "^7.15.0",
+    "@babel/preset-env": "^7.15.0",
+    "autoprefixer": "^10.4.20",
+    "babel-loader": "^8.3.0",
+    "clean-css-cli": "^5.6.3",
+    "eslint": "^10.0.2",
+    "eslint-config-prettier": "^8.3.0",
+    "eslint-plugin-prettier": "^3.4.0",
+    "glob": "^7.2.3",
+    "html-webpack-plugin": "^5.3.2",
+    "mkdirp": "^1.0.4",
+    "postcss": "^8.4.49",
+    "postcss-cli": "^11.0.0",
+    "prettier": "^2.3.2",
+    "sass": "^1.102.0",
+    "terser-webpack-plugin": "^5.3.10",
+    "webpack": "^5.98.0",
+    "webpack-cli": "^4.8.0"
+  }
+}

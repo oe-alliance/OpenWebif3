@@ -1,0 +1,70 @@
+{% set loopVars = namespace() %}
+{% set tstrings = pyimport("Plugins.Extensions.OpenWebif.controllers.i18n", "tstrings") %}
+{% set dumps = pyimport("json", "dumps") %}
+
+<style>
+#hlsPlayer { display:block; margin:0 auto; background:#000; }
+</style>
+
+<div class="col-12 col-sm-12 col-md-12 col-lg-12">
+	<div class="card">
+		<div class="header">
+			<div class="row clearfix">
+				<div class="col-12 col-sm-6">
+					<h2 id="configtitle">
+						<i class="material-icons material-icons-centered">tv</i>
+						WebTV
+					</h2>
+				</div>
+			</div>
+		</div>
+		<div class="body">
+			<div id="content_main">
+				<div class="row clearfix">
+					<div class="col-12 col-sm-12 col-md-12 col-lg-12" style="text-align:center;">
+						<video id="hlsPlayer" width="640" height="360" controls></video>
+					</div>
+				</div>
+				<div class="clearfix" style="margin-top:10px; text-align:center;">
+					<label for="wzapstream">{{ tstrings['zapbeforestream']|websafe }}</label>
+					<input type="checkbox" name="wzapstream" id="wzapstream">
+					<span id="srcbuttons" style="margin-left:5px;">
+						<input type="radio" name="srcbutton" id="sbtn0" class="radio--skinned" checked="checked">
+						<label for="sbtn0">{{ tstrings['channels']|websafe }}</label>
+						<input type="radio" id="sbtn1" name="srcbutton" class="radio--skinned">
+						<label for="sbtn1">{{ tstrings['movies']|websafe }}</label>
+					</span>
+					<button id="btnstop" style="margin-left:5px;">Stop</button>
+				</div>
+				<div style="display:table;margin-top:10px;margin-bottom:10px;width: 95%;">
+					<div style="display:table;margin:10 auto 10 auto;">
+						<span style="display:inline-block;">
+							<select name="streambouquets" id="streambouquets" tabindex="15"></select>
+							<select name="streamchannels" id="streamchannels" tabindex="16"></select>
+							<select name="streamrecordings" id="streamrecordings" tabindex="10"></select>
+							<select id="moviesort">
+							{% set loopVars.count = 0 %}
+							{% set da = tstrings['date'] %}
+							{% set na = tstrings['name'] %}
+							{% set sortnames = [na,na,da,da] %}
+							{% set sorttypes = ['name','named','date','dated'] %}
+							{% set sortimg = ['fa-sort-alpha-asc','fa-sort-alpha-desc','fa-sort-numeric-asc','fa-sort-numeric-desc'] %}
+							{% for title in sortnames %}
+								<option value="{{ sorttypes[loopVars.count]|websafe }}" data-class="{{ sortimg[loopVars.count]|websafe }}">{{ title|websafe }} {{ '↓' if sorttypes[loopVars.count] in ('named', 'dated') else '↑' }}</option>
+								{% set loopVars.count = loopVars.count + (1) %}
+							{% endfor %}
+							</select>
+						</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script src="/webtv/hls.min.js"></script>
+<script src="/webtv/webtv.js?v=7"></script>
+<script>
+	new PlayerObj().setup('{{ auth|websafe }}', '{{ streaming_port|websafe }}', '{{ live555_hls_base|websafe }}', {{ dumps({'notunerfree': tstrings['no_tuner_free'], 'switchchannelquestion': tstrings['switch_channel_question'], 'yes': tstrings['yes'], 'no': tstrings['no']})|websafe }});
+</script>
+

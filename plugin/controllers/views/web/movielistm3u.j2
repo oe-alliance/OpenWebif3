@@ -1,0 +1,7 @@
+{% set quote = pyimport("urllib.parse", "quote") %}
+#EXTM3U
+#EXTVLCOPT:http-reconnect=true
+{% for movie in movies %}
+#EXTINF:-1,: {{ movie.filename_stripped }}
+{{ host }}/file?file={{ quote(movie.filename) }}
+{% endfor %}

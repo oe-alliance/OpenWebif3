@@ -1,0 +1,50 @@
+{
+  "start": {
+    "provider": [
+      "satellite_alt 19.2° O - Sender",
+      "satellite_alt 19.2° O - Neu"
+    ],
+    "channels": [
+      "Cinema Classic settings_remote SD • 19.2°E",
+      "Doku World HD settings_remote HD • 19.2°E",
+      "Entertainment Channel With A Very Long Name HD settings_remote SD • 19.2°E",
+      "Kids TV settings_remote SD • 19.2°E",
+      "Movie Max HD settings_remote HD • 19.2°E",
+      "Music Live settings_remote SD • 19.2°E",
+      "News 24 HD settings_remote HD • 19.2°E",
+      "Regional TV settings_remote SD • 19.2°E",
+      "Series Plus HD settings_remote HD • 19.2°E",
+      "Sport One HD settings_remote HD • 19.2°E",
+      "Weather Now settings_remote SD • 19.2°E"
+    ],
+    "bql": [
+      "drag_indicator Demo TV playlist_play",
+      "drag_indicator Favourites (TV) playlist_play"
+    ],
+    "bqs": [
+      "drag_indicator 1 - News 24 HD ondemand_video settings_remote",
+      "drag_indicator 2 - Sport One HD ondemand_video settings_remote",
+      "drag_indicator 3 - Movie Max HD ondemand_video settings_remote",
+      "drag_indicator 4 - Series Plus HD ondemand_video settings_remote",
+      "drag_indicator 5 - Doku World HD ondemand_video settings_remote",
+      "drag_indicator 6 - Kids TV ondemand_video settings_remote",
+      "drag_indicator 7 - Music Live ondemand_video settings_remote",
+      "drag_indicator 8 - Regional TV ondemand_video settings_remote",
+      "drag_indicator 9 - Cinema Classic ondemand_video settings_remote",
+      "drag_indicator 10 - Weather Now ondemand_video settings_remote",
+      "drag_indicator 11 - Entertainment Channel With A Very Long Name HD ondemand_video settings_remote"
+    ]
+  },
+  "filled": [
+    {
+      "name": "Sport One HD",
+      "ref": "1:0:19:102:DE01:DE00:C00000:0:0:0:"
+    }
+  ],
+  "renamed": [
+    {
+      "name": "Browser test changed",
+      "ref": "1:7:1:0:0:0:0:0:0:0:FROM BOUQUET \"userbouquet.browser_test.tv\" ORDER BY bouquet"
+    }
+  ]
+}

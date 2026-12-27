@@ -1,0 +1,121 @@
+{% set loopVars = namespace() %}
+{% set tstrings = pyimport("Plugins.Extensions.OpenWebif.controllers.i18n", "tstrings") %}
+{% for channel in channels %}
+
+{% set loopVars.channelName = channel.name.replace("'", "\\'") %}
+
+<div class="cht">
+	<div class="fr">
+		<div class="a">
+		{% if 'protection' in channel %}
+			{% if channel.protection == "0" %}
+				{% if type == "radio" %}
+					<a href="#" onclick="addTimer('', '{{ channel.ref }}', '{{ loopVars.channelName }}', '')" title="{{ tstrings['add_timer'] }}"><i class="fa fa-clock-o"></i></a>
+				{% endif %}
+				{% if channel.link != "" %}
+					<a href="#" onclick="open_epg_dialog('{{ channel.ref }}', '{{ loopVars.channelName }}')" title="{{ tstrings['show_epg_for'] }} {{ channel.name }}"><i class="fa fa-list-alt"></i></a>
+					{% if channel.link != "NoStream" %}
+						<a target="_blank" href='{{ channel.link }}' title="{{ tstrings['stream'] }} {{ channel.name }}"><i class="fa fa-desktop"></i></a>
+					{% endif %}
+				{% else %}
+					<a href="#" onclick="open_epg_dialog('{{ channel.ref }}', '{{ loopVars.channelName }}')" title="{{ tstrings['show_epg_for'] }} {{ channel.name }}"><i class="fa fa-list-alt"></i></a>
+					{% if transcoding and not 'sr' in channel %}
+						<a href="#" onclick="jumper8001('{{ channel.ref }}', '{{ loopVars.channelName }}')" title="{{ tstrings['stream'] }}: {{ channel.name }}"><i class="fa fa-desktop"></i></a>
+						<a href="#" onclick="jumper8002('{{ channel.ref }}', '{{ loopVars.channelName }}')" title="{{ tstrings['stream'] }} ({{ tstrings['transcoded'] }}): {{ channel.name }}"><i class="fa fa-mobile"></i></a>
+					{% else %}
+						<a target="_blank" href="web/stream.m3u?ref={{ channel.ref }}&name={{ channel.name }}&fname={{ channel.name }}" title="{{ tstrings['stream'] }} {{ channel.name }}"><i class="fa fa-desktop"></i></a>
+					{% endif %}
+				{% endif %}
+			{% else %}
+				<a target="_blank" href="#" title="{{ tstrings['locked'] }}"><i class="fa fa-lock"></i></a>
+			{% endif %}
+		{% endif %}
+		</div>
+
+		<div class="b">
+			<span class="channel-name">
+			{% if 'protection' in channel %}
+				{% if channel.protection == "0" %}
+					<a href="#" onclick="zapChannel('{{ channel.ref }}', '{{ loopVars.channelName }}'); return false" title="{{ tstrings['zap_to'] }} {{ channel.name }}">{{ channel.name }}</a>
+				{% else %}
+					<a href="#" onclick="return false" title="{{ tstrings['locked'] }}">{{ channel.name }}</a>
+				{% endif %}
+			{% else %}
+				{{ channel.name }}
+			{% endif %}
+			</span>
+			<div style="float:right">
+			{% if channel.link != "" %}
+				<span class="channel-tag ST-IPTV">IPTV</span>
+			{% elif 'ns' in channel %}
+				{% if channel.ns == "DAB" %}
+					<span class="channel-tag ST-DAB">DAB</span>
+				{% else %}
+					{% set loopVars.ns = "DVB-S" %}
+					{% if 'DVB' in channel.ns %}
+						{% set loopVars.ns = channel.ns %}
+					{% endif %}
+					<span class="channel-tag ST-{{ channel.service_type }}">{{ channel.service_type }}</span><span class="channel-tag NS-{{ loopVars.ns }}">{{ channel.ns }}</span>
+				{% endif %}
+			{% endif %}
+			</div>
+		</div>
+	</div>
+
+	{% set loopVars.picon = True %}
+	{% if showpicons and 'now_title' not in channel %}
+		{% if 'picon' in channel and channel.picon == "/images/default_picon.png" %}
+			{% set loopVars.picon = False %}
+		{% endif %}
+	{% endif %}
+
+	{% if 'protection' in channel and channel.protection == "0" and loopVars.picon %}
+	<div>
+		{% if showpicons %}
+			<div class="channel-picon">
+				<img class="pic" src="{{ channel.picon }}" title="">
+			</div>
+		{% else %}
+			<div style="display:none;"></div>
+		{% endif %}
+		<div class="channel-info">
+		{% if 'now_title' in channel %}
+			<div class="tt">
+				<div class="a">
+					{{ channel.now_begin }} &mdash; {{ channel.now_end }} &nbsp;&nbsp;&nbsp;
+				</div>
+				<div class="b">
+					<a href='#' onclick="toggle_chan_des('{{ channel.now_ev_id }}', '{{ channel.ref }}', '{{ channel.now_idp }}'); return false" title="{{ channel.now_title }}">{{ channel.now_title }}</a>&nbsp;(+{{ channel.now_left }} min)
+				</div>
+			</div>
+			<div class="tt">
+				<div class="c">
+					<div class="tcld ui-state-default" id="{{ channel.now_idp }}">{{ tstrings['no_description_available'] }}</div>
+				</div>
+			</div>
+			<div class="tt">
+				<div class="c">
+					<div class="ui-progressbar ui-corner-all ui-widget ui-widget-content">
+						<div class="ui-progressbar-value ui-corner-left ui-widget-header" style="width: {{ channel.progress }}%;"></div>
+					</div>
+				</div>
+			</div>
+			<div class="tt">
+				<div class="a">
+					{{ channel.next_begin }} &mdash; {{ channel.next_end }} &nbsp;&nbsp;&nbsp;
+				</div>
+				<div class="b">
+					<a href='#' onclick="toggle_chan_des('{{ channel.next_ev_id }}', '{{ channel.ref }}', '{{ channel.next_idp }}'); return false" title="{{ channel.next_title }}">{{ channel.next_title }}</a>&nbsp;({{ channel.next_duration }} min)
+				</div>
+			</div>
+			<div class="tt">
+				<div class="c">
+					<div class="tcld ui-state-default" id="{{ channel.next_idp }}">{{ tstrings['no_description_available'] }}</div>
+				</div>
+			</div>
+		{% endif %}
+		</div>
+	</div>
+	{% endif %}
+</div>
+{% endfor %}

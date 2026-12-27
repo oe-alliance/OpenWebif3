@@ -1,0 +1,149 @@
+{% set tstrings = pyimport("Plugins.Extensions.OpenWebif.controllers.i18n", "tstrings") %}
+
+{% macro select(config) %}
+<div class="row clearfix">
+	<div class="col-5 align-right">
+		<label{{ ' style="font-weight: normal; opacity: 0.85;"' if config.indent else '' }}>{{ ('&rsaquo; ' * config.indent) if config.indent else '' }}{{ config.description }}</label>
+	</div>
+	<div class="col-5">
+		<select class="form-control show-tick" id="{{ config.path }}" data-config-type="select" onchange="updateConfig('{{ config.path }}', this.value, '{{ key }}');">
+			{% for choice in config.data.choices %}
+				{% if str(config.data.current) == str(choice[0]) %}
+					<option value="{{ choice[0] }}" selected="true">{{ choice[1] }}</option>
+				{% else %}
+					<option value="{{ choice[0] }}">{{ choice[1] }}</option>
+				{% endif %}
+			{% endfor %}
+		</select>
+	</div>
+</div>
+{% endmacro %}
+
+{% macro checkbox(config) %}
+<div class="row clearfix">
+	<div class="col-5 align-right">
+		<label{{ ' style="font-weight: normal; opacity: 0.85;"' if config.indent else '' }}>{{ ('&rsaquo; ' * config.indent) if config.indent else '' }}{{ config.description }}</label>
+	</div>
+	<div class="col-5">
+		<div class="switch switch-col-indigo">
+		{% if config.data.current %}
+			<label>
+				<input type="checkbox" name="{{ config.path }}" id="{{ config.path }}" data-config-type="checkbox" checked="checked" onclick="updateConfig('{{ config.path }}', this.checked, '{{ key }}');">
+				<span class='lever switch--skinned'></span>
+			</label>
+		{% else %}
+			<label>
+				<input type="checkbox" name="{{ config.path }}" id="{{ config.path }}" data-config-type="checkbox" onclick="updateConfig('{{ config.path }}', this.checked, '{{ key }}');">
+				<span class='lever switch--skinned'></span>
+			</label>
+		{% endif %}
+		</div>
+		<label for="{{ config.path }}"></label>
+	</div>
+</div>
+{% endmacro %}
+
+{% macro multicheckbox(config) %}
+<div class="row clearfix">
+	<div class="col-5 align-right">
+		<label{{ ' style="font-weight: normal; opacity: 0.85;"' if config.indent else '' }}>{{ ('&rsaquo; ' * config.indent) if config.indent else '' }}{{ config.description }}</label>
+	</div>
+	<div class="col-5">
+	{% for choice in config.data.choices %}
+		{% if choice in config.data.current %}
+			<input type="checkbox" id="{{ config.path }}_{{ choice }}" data-config-type="multicheckbox" data-config-group="{{ config.path }}" class="form-control chk--skinned" checked="checked" onclick="updateConfig('{{ config.path }}', {{ choice }}, '{{ key }}');">
+		{% else %}
+			<input type="checkbox" id="{{ config.path }}_{{ choice }}" data-config-type="multicheckbox" data-config-group="{{ config.path }}" class="form-control chk--skinned" onclick="updateConfig('{{ config.path }}', {{ choice }}, '{{ key }}');">
+		{% endif %}
+			<label for="{{ config.path }}_{{ choice }}">{{ choice }}</label>
+	{% endfor %}
+	</div>
+</div>
+{% endmacro %}
+
+{% macro number(config) %}
+<div class="row clearfix">
+	<div class="col-5 align-right">
+		<label{{ ' style="font-weight: normal; opacity: 0.85;"' if config.indent else '' }}>{{ ('&rsaquo; ' * config.indent) if config.indent else '' }}{{ config.description }}</label>
+	</div>
+	<div class="col-5">
+		<div class="form-line">
+			<input type="number" name="{{ config.path }}" id="{{ config.path }}" data-config-type="number" value="{{ config.data.current }}" placeholder="{{ config.data.current }}" class="form-control" onkeydown="numberTextboxKeydownFilter(event);" onchange="updateConfig('{{ config.path }}', this.value, '{{ key }}');">
+		</div>
+	</div>
+</div>
+{% endmacro %}
+
+{% macro text(config) %}
+<div class="row clearfix">
+	<div class="col-5 align-right">
+		<label{{ ' style="font-weight: normal; opacity: 0.85;"' if config.indent else '' }}>{{ ('&rsaquo; ' * config.indent) if config.indent else '' }}{{ config.description }}</label>
+	</div>
+	<div class="col-5">
+		<div class="form-line">
+			<input type="text" name="{{ config.path }}" id="{{ config.path }}" data-config-type="text" value="{{ config.data.current }}" class="form-control" onchange="updateConfig('{{ config.path }}', this.value, '{{ key }}');">
+		</div>
+	</div>
+</div>
+{% endmacro %}
+
+{% macro heading(config) %}
+<div class="row clearfix">
+	<div class="col-12">
+		<h5 class="m-t-20 p-b-5" style="border-bottom: 1px solid #ddd;">{{ config.description }}</h5>
+	</div>
+</div>
+{% endmacro %}
+
+{% macro password(config) %}
+<div class="row clearfix">
+	<div class="col-5 align-right" style="padding-top:8px">
+		<label{{ ' style="font-weight: normal; opacity: 0.85;"' if config.indent else '' }}>{{ ('&rsaquo; ' * config.indent) if config.indent else '' }}{{ config.description }}</label>
+	</div>
+	<div class="col-5">
+		<div class="form-line">
+			<input type="password" name="{{ config.path }}" id="{{ config.path }}" data-config-type="password" value="" placeholder="{{ '&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;' if config.data.isset else '' }}" class="form-control" autocomplete="new-password" onchange="updateConfig('{{ config.path }}', this.value, '{{ key }}');">
+		</div>
+	</div>
+</div>
+{% endmacro %}
+
+<div id="content_main">
+	<div style="display:none" id="thistitleconfig">
+		<i class='material-icons material-icons-centered'>settings</i>
+		{{ tstrings['settings'] }} - {{ title }}
+	</div>
+	<div class="form-group" id="configuration">
+		{% for config in configs %}
+			{% if config.data.type == "select" %}
+				{{ select(config) }}
+			{% elif config.data.type == "checkbox" %}
+				{{ checkbox(config) }}
+			{% elif config.data.type == "multicheckbox" %}
+				{{ multicheckbox(config) }}
+			{% elif config.data.type == "number" %}
+				{{ number(config) }}
+			{% elif config.data.type == "text" %}
+				{{ text(config) }}
+			{% elif config.data.type == "password" %}
+				{{ password(config) }}
+			{% elif config.data.type == "slider" %}
+				{{ number(config) }}
+			{% elif config.data.type == "heading" %}
+				{{ heading(config) }}
+			{% endif %}
+		{% endfor %}
+	</div>
+	<div style="margin-top: 15px; padding: 10px; text-align: right;">
+		<button id="btn_cancel" class="btn btn-default" style="margin-right: 10px;">{{ tstrings['cancel'] }}</button>
+		<button id="btn_save" class="btn btn-primary">{{ tstrings['save'] }}</button>
+	</div>
+</div>
+
+<script>
+	setHtml('configtitle', document.getElementById('thistitleconfig').innerHTML);
+	AdminBSB.input.activate();
+	AdminBSB.select.activate();
+	document.getElementById('btn_save').addEventListener('click', () => saveAllConfig('{{ key }}'));
+	document.getElementById('btn_cancel').addEventListener('click', () => cancelAllConfig('{{ key }}'));
+</script>

@@ -1,0 +1,49 @@
+{
+  "start": {
+    "provider": [
+      "Demo Media"
+    ],
+    "channels": [
+      "Cinema Classic 19.2 E [SD]",
+      "Doku World HD 19.2 E [HD]",
+      "Entertainment Channel With A Very Long Name HD 19.2 E [SD]",
+      "Kids TV 19.2 E [SD]",
+      "Movie Max HD 19.2 E [HD]",
+      "Music Live 19.2 E [SD]",
+      "News 24 HD 19.2 E [HD]",
+      "Regional TV 19.2 E [SD]",
+      "Series Plus HD 19.2 E [HD]",
+      "Sport One HD 19.2 E [HD]",
+      "Weather Now 19.2 E [SD]"
+    ],
+    "bql": [
+      "Demo TV",
+      "Favourites (TV)"
+    ],
+    "bqs": [
+      "1 - News 24 HD",
+      "2 - Sport One HD",
+      "3 - Movie Max HD",
+      "4 - Series Plus HD",
+      "5 - Doku World HD",
+      "6 - Kids TV",
+      "7 - Music Live",
+      "8 - Regional TV",
+      "9 - Cinema Classic",
+      "10 - Weather Now",
+      "11 - Entertainment Channel With A Very Long Name HD"
+    ]
+  },
+  "filled": [
+    {
+      "name": "Sport One HD",
+      "ref": "1:0:19:102:DE01:DE00:C00000:0:0:0:"
+    }
+  ],
+  "renamed": [
+    {
+      "name": "Browser test changed",
+      "ref": "1:7:1:0:0:0:0:0:0:0:FROM BOUQUET \"userbouquet.browser_test.tv\" ORDER BY bouquet"
+    }
+  ]
+}

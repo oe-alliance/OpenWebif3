@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html>
+<head>
+	<title>
+		Enigma2 Movielist
+	</title>
+	<link/>
+</head>
+<body>
+	<table>
+		{% for movie in movies %}
+		<tr>
+			<td class="pageHeader">
+				{{ movie.eventname|websafe }}
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<b>Description:</b>
+				{{ movie.description|websafe }}
+				<br/>
+				<b>Extended:</b>
+				{{ movie.descriptionExtended|websafe }}
+				<br/>
+				<b>Recording Time:</b>
+				{{ movie.begintime|websafe }}
+				<br/>
+				<b>Tags:</b>
+				{{ movie.tags|websafe }}
+				<br/>
+				<b>Channel:</b>
+				{{ movie.servicename|websafe }}
+			</td>
+		</tr>
+		<tr height="20">
+			<td>
+			</td>
+		</tr>
+		{% endfor %}
+	</table>
+</body>
+</html>
