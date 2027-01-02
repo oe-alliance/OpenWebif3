@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenWebif API</title>
+<style>
+:root {
+	color-scheme: light dark;
+	--back: light-dark(#f6f7f9, #14171b);
+	--card: light-dark(#fff, #1c2026);
+	--text: light-dark(#1f2630, #dde3ea);
+	--muted: light-dark(#5b6673, #98a3b0);
+	--line: light-dark(#dfe3e8, #2d333b);
+	--link: light-dark(#0b62b8, #6cb2f7);
+	--code: light-dark(#eef1f5, #262c34);
+	--key: light-dark(#0b62b8, #7cc0ff);
+	--string: light-dark(#2f7238, #93cf98);
+	--number: light-dark(#a04a00, #f0ab68);
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body { margin: 0; display: grid; grid-template-columns: 17rem minmax(0, 1fr); background: var(--back); color: var(--text); font: 16px/1.55 system-ui, sans-serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .875em; }
+code { background: var(--code); border-radius: 4px; padding: .1em .35em; overflow-wrap: anywhere; }
+nav { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 1.25rem 1rem; border-right: 1px solid var(--line); background: var(--card); }
+nav h2 { font-size: .875rem; margin: 1.25rem 0 .25rem; }
+nav h2 a { color: var(--text); }
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav li a { display: block; padding: .1rem 0 .1rem .75rem; font-size: .875rem; overflow-wrap: anywhere; }
+#search { width: 100%; padding: .5rem .75rem; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
+main { padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; max-width: 62rem; min-width: 0; }
+h1 { margin: 0; font-size: 1.9rem; line-height: 1.25; }
+.version { margin: .25rem 0 1.5rem; color: var(--muted); }
+main h2 { margin: 2.5rem 0 1rem; font-size: 1.4rem; }
+article { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.25rem; margin: 0 0 1rem; }
+article:target { border-color: var(--link); }
+article > :last-child { margin-bottom: 0; }
+h3 { margin: 0 0 .5rem; font-size: 1.1rem; overflow-wrap: anywhere; }
+h3 a { color: inherit; }
+.paths { list-style: none; margin: 0 0 .75rem; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.format { color: var(--muted); font-size: .8rem; margin-right: .4rem; }
+.format:empty { display: none; }
+.table { overflow-x: auto; margin: 0 0 1rem; }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; }
+th, td { text-align: left; vertical-align: top; padding: .4rem .75rem .4rem 0; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; }
+td:first-child { min-width: 9rem; }
+details { margin: 0 0 .5rem; }
+summary { cursor: pointer; color: var(--link); }
+pre { margin: .5rem 0; padding: .85rem 1rem; background: var(--code); border-radius: 6px; overflow: auto; max-height: 30rem; tab-size: 4; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+pre b { color: var(--key); font-weight: normal; }
+pre i { color: var(--string); font-style: normal; }
+pre em { color: var(--number); font-style: normal; }
+[hidden] { display: none !important; }
+@media (max-width: 800px) {
+	body { display: block; }
+	td:first-child { min-width: 6rem; }
+	nav { position: static; height: auto; max-height: 45vh; border-right: 0; border-bottom: 1px solid var(--line); }
+}
+@media print {
+	body { display: block; }
+	nav { display: none; }
+}
+</style>
+</head>
+<body>
+<nav aria-label="Endpoints">
+<input type="search" id="search" placeholder="Search" aria-label="Search">
+<h2><a href="#basics">Basics</a></h2><h2><a href="#general-information">General information</a></h2><ul><li><a href="#about">about</a></li><li><a href="#statusinfo">statusinfo</a></li><li><a href="#deviceinfo">deviceinfo</a></li><li><a href="#currenttime">currenttime</a></li><li><a href="#getipv6">getipv6</a></li><li><a href="#tunersignal">tunersignal</a></li><li><a href="#pipinfo">pipinfo</a></li></ul><h2><a href="#services">Services</a></h2><ul><li><a href="#bouquets">bouquets</a></li><li><a href="#getservices">getservices</a></li><li><a href="#getallservices">getallservices</a></li><li><a href="#allservices">allservices</a></li><li><a href="#allservicescsv">allservicescsv</a></li><li><a href="#allservicescsvalphabetical">allservicescsvalphabetical</a></li><li><a href="#servicesm3u">servicesm3u</a></li><li><a href="#servicesxspf">servicesxspf</a></li><li><a href="#subservices">subservices</a></li><li><a href="#streamsubservices">streamsubservices</a></li><li><a href="#getsatellites">getsatellites</a></li><li><a href="#servicelistplayable">servicelistplayable</a></li><li><a href="#serviceplayable">serviceplayable</a></li><li><a href="#parentcontrollist">parentcontrollist</a></li><li><a href="#getserviceref">getserviceref</a></li><li><a href="#getpicon">getpicon</a></li><li><a href="#channels">channels</a></li><li><a href="#servicelistreload">servicelistreload</a></li></ul><h2><a href="#epg">EPG</a></h2><ul><li><a href="#epgbouquet">epgbouquet</a></li><li><a href="#epgmulti">epgmulti</a></li><li><a href="#epgmultigz">epgmultigz</a></li><li><a href="#epgxmltv">epgxmltv</a></li><li><a href="#epgnow">epgnow</a></li><li><a href="#epgnext">epgnext</a></li><li><a href="#epgnownext">epgnownext</a></li><li><a href="#epgmultichannelnownext">epgmultichannelnownext</a></li><li><a href="#epgsearch">epgsearch</a></li><li><a href="#epgsearchrss">epgsearchrss</a></li><li><a href="#epgservice">epgservice</a></li><li><a href="#epgservicenow">epgservicenow</a></li><li><a href="#epgservicenext">epgservicenext</a></li><li><a href="#epgservicenownext">epgservicenownext</a></li><li><a href="#epgsimilar">epgsimilar</a></li><li><a href="#event">event</a></li><li><a href="#getcurrent">getcurrent</a></li><li><a href="#saveepg">saveepg</a></li><li><a href="#loadepg">loadepg</a></li></ul><h2><a href="#control">Control</a></h2><ul><li><a href="#zap">zap</a></li><li><a href="#remotecontrol">remotecontrol</a></li><li><a href="#powerstate">powerstate</a></li><li><a href="#supports_powerup_without_waking_tv">supports_powerup_without_waking_tv</a></li><li><a href="#set_powerup_without_waking_tv">set_powerup_without_waking_tv</a></li><li><a href="#vol">vol</a></li><li><a href="#getaudiotracks">getaudiotracks</a></li><li><a href="#selectaudiotrack">selectaudiotrack</a></li><li><a href="#getsubtitles">getsubtitles</a></li><li><a href="#getpid">getpid</a></li><li><a href="#message">message</a></li><li><a href="#messageanswer">messageanswer</a></li></ul><h2><a href="#timers">Timers</a></h2><ul><li><a href="#timerlist">timerlist</a></li><li><a href="#timeradd">timeradd</a></li><li><a href="#timeraddbyeventid">timeraddbyeventid</a></li><li><a href="#timerchange">timerchange</a></li><li><a href="#timertogglestatus">timertogglestatus</a></li><li><a href="#timerdelete">timerdelete</a></li><li><a href="#timercleanup">timercleanup</a></li><li><a href="#timerlistwrite">timerlistwrite</a></li><li><a href="#recordnow">recordnow</a></li><li><a href="#vpschannels">vpschannels</a></li><li><a href="#tvbrowser">tvbrowser</a></li><li><a href="#sleeptimer">sleeptimer</a></li><li><a href="#powertimer">powertimer</a></li></ul><h2><a href="#timeshift">Timeshift</a></h2><ul><li><a href="#tsstart">tsstart</a></li><li><a href="#tsstop">tsstop</a></li><li><a href="#tsstate">tsstate</a></li></ul><h2><a href="#movies">Movies</a></h2><ul><li><a href="#movielist">movielist</a></li><li><a href="#fullmovielist">fullmovielist</a></li><li><a href="#movielisthtml">movielisthtml</a></li><li><a href="#movielistm3u">movielistm3u</a></li><li><a href="#movielistrss">movielistrss</a></li><li><a href="#moviedetails">moviedetails</a></li><li><a href="#movieinfo">movieinfo</a></li><li><a href="#movietags">movietags</a></li><li><a href="#gettags">gettags</a></li><li><a href="#moviedelete">moviedelete</a></li><li><a href="#moviemove">moviemove</a></li><li><a href="#moviecopy">moviecopy</a></li><li><a href="#movierename">movierename</a></li><li><a href="#movieresumepoint">movieresumepoint</a></li><li><a href="#getlocations">getlocations</a></li><li><a href="#getcurrlocation">getcurrlocation</a></li><li><a href="#addlocation">addlocation</a></li><li><a href="#removelocation">removelocation</a></li></ul><h2><a href="#streams">Streams</a></h2><ul><li><a href="#streamm3u">streamm3u</a></li><li><a href="#streamnewm3u">streamnewm3u</a></li><li><a href="#streamhlsm3u">streamhlsm3u</a></li><li><a href="#streamcurrentm3u">streamcurrentm3u</a></li><li><a href="#videom3u">videom3u</a></li><li><a href="#tsm3u">tsm3u</a></li></ul><h2><a href="#media-player">Media player</a></h2><ul><li><a href="#mediaplayeradd">mediaplayeradd</a></li><li><a href="#mediaplayerplay">mediaplayerplay</a></li><li><a href="#mediaplayercmd">mediaplayercmd</a></li><li><a href="#mediaplayercurrent">mediaplayercurrent</a></li><li><a href="#mediaplayerlist">mediaplayerlist</a></li><li><a href="#mediaplayerfindfile">mediaplayerfindfile</a></li><li><a href="#mediaplayerremove">mediaplayerremove</a></li><li><a href="#mediaplayerload">mediaplayerload</a></li><li><a href="#mediaplayerwrite">mediaplayerwrite</a></li></ul><h2><a href="#settings">Settings</a></h2><ul><li><a href="#settings">settings</a></li><li><a href="#config">config</a></li><li><a href="#saveconfig">saveconfig</a></li><li><a href="#updateconfig">updateconfig</a></li><li><a href="#saveconfigbatch">saveconfigbatch</a></li><li><a href="#cancelconfigbatch">cancelconfigbatch</a></li></ul><h2><a href="#bouquet-editor">Bouquet editor</a></h2><ul><li><a href="#bouqueteditorgetservices">bouqueteditor/getservices</a></li><li><a href="#bouqueteditoraddbouquet">bouqueteditor/addbouquet</a></li><li><a href="#bouqueteditorremovebouquet">bouqueteditor/removebouquet</a></li><li><a href="#bouqueteditormovebouquet">bouqueteditor/movebouquet</a></li><li><a href="#bouqueteditoraddservicetobouquet">bouqueteditor/addservicetobouquet</a></li><li><a href="#bouqueteditoraddmarkertobouquet">bouqueteditor/addmarkertobouquet</a></li><li><a href="#bouqueteditoraddprovidertobouquetlist">bouqueteditor/addprovidertobouquetlist</a></li><li><a href="#bouqueteditoraddservicetoalternative">bouqueteditor/addservicetoalternative</a></li><li><a href="#bouqueteditormoveservice">bouqueteditor/moveservice</a></li><li><a href="#bouqueteditorremoveservice">bouqueteditor/removeservice</a></li><li><a href="#bouqueteditorrenameservice">bouqueteditor/renameservice</a></li><li><a href="#bouqueteditorremovealternativeservices">bouqueteditor/removealternativeservices</a></li><li><a href="#bouqueteditortogglelock">bouqueteditor/togglelock</a></li><li><a href="#bouqueteditorgetprotectionsettings">bouqueteditor/getprotectionsettings</a></li><li><a href="#bouqueteditorbackup">bouqueteditor/backup</a></li><li><a href="#bouqueteditorrestore">bouqueteditor/restore</a></li></ul><h2><a href="#files-screenshots-and-system">Files, screenshots and system</a></h2><ul><li><a href="#file">/file</a></li><li><a href="#grab">/grab</a></li><li><a href="#picon">/picon/</a></li><li><a href="#multibootget">/multiboot/get</a></li><li><a href="#multibootset">/multiboot/set</a></li><li><a href="#scriptsexecute">/scripts/execute</a></li><li><a href="#external">external</a></li><li><a href="#pluginlistread">pluginlistread</a></li><li><a href="#restarttwisted">restarttwisted</a></li></ul><h2><a href="#web-interface">Web interface</a></h2><ul><li><a href="#setwebconfig">setwebconfig</a></li><li><a href="#setmoviesort">setmoviesort</a></li><li><a href="#setthememode">setthememode</a></li><li><a href="#setskincolor">setskincolor</a></li><li><a href="#collapsemenu">collapsemenu</a></li><li><a href="#expandmenu">expandmenu</a></li><li><a href="#css">css</a></li><li><a href="#strings">strings</a></li></ul>
+</nav>
+<main>
+<h1>OpenWebif API</h1>
+<p class="version">Version 3.0.0 · <a href="https://github.com/oe-alliance/OpenWebif3">Source code</a></p>
+<p>Apps and scripts can control the box with simple HTTP requests, for example <code>http://box/api/statusinfo</code>.</p>
+<section><h2 id="basics">Basics</h2><p>Most endpoints exist twice. <code>/api/&lt;name&gt;</code> returns JSON and <code>/web/&lt;name&gt;</code> returns XML, made for apps of the old web interface. Both do the same, but the answers do not always have the same details.</p><ul><li>Parameters are part of the address, for example <code>/api/zap?sRef=1:0:19:283D:3FB:1:C00000:0:0:0:</code>. Encode special characters.</li><li>A service reference identifies a channel, a bouquet or a movie. <code>getservices</code> returns them.</li><li>Times are Unix timestamps in seconds.</li><li>If a command fails, <code>result</code> is <code>false</code> and <code>message</code> tells the reason. In XML these are <code>e2state</code> and <code>e2statetext</code>.</li><li>If a password is set for the web interface, use HTTP basic authentication.</li></ul><p>AutoTimer and EPGRefresh have their own API in <code>/autotimer</code> and <code>/epgrefresh</code>, it belongs to the plugins.</p></section><section><h2 id="general-information">General information</h2><article id="about" data-search="about  hardware, software, tuners, network, disks and the running service.  "><h3><a href="#about">about</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/about</code></li><li><span class="format">XML</span><code>/web/about</code></li></ul><p>Hardware, software, tuners, network, disks and the running service.</p><details><summary>XML example</summary><pre><code>&lt;?<b>xml</b> version="1.0" encoding="UTF-8"?&gt;
+&lt;<b>e2abouts</b>&gt;
+    &lt;<b>e2about</b>&gt;
+        &lt;<b>e2oeversion</b>&gt;oe-alliance 5.2&lt;/<b>e2oeversion</b>&gt;
+        &lt;<b>e2enigmaversion</b>&gt;2023-01-21&lt;/<b>e2enigmaversion</b>&gt;
+        &lt;<b>e2distroversion</b>&gt;Openatv&lt;/<b>e2distroversion</b>&gt;
+        &lt;<b>e2imageversion</b>&gt;7.2&lt;/<b>e2imageversion</b>&gt;
+        &lt;<b>e2driverdate</b>&gt;3.14.28-20160808.r0&lt;/<b>e2driverdate</b>&gt;
+        &lt;<b>e2webifversion</b>&gt;OWIF 2.0.3&lt;/<b>e2webifversion</b>&gt;
+        &lt;<b>e2fpversion</b>&gt;0&lt;/<b>e2fpversion</b>&gt;
+        &lt;<b>e2model</b>&gt;Solo4K&lt;/<b>e2model</b>&gt;
+        &lt;<b>e2lanmac</b>&gt;00:11:22:33:44:55&lt;/<b>e2lanmac</b>&gt;
+        &lt;<b>e2landhcp</b>&gt;True&lt;/<b>e2landhcp</b>&gt;
+        &lt;<b>e2lanip</b>&gt;192.168.0.8&lt;/<b>e2lanip</b>&gt;
+        &lt;<b>e2lanmask</b>&gt;255.255.255.0&lt;/<b>e2lanmask</b>&gt;
+        &lt;<b>e2langw</b>&gt;192.168.0.1&lt;/<b>e2langw</b>&gt;
+        &lt;<b>e2hddinfo</b>&gt;
+            &lt;<b>model</b>&gt;ATA(ST2000LM003 HN-M)&lt;/<b>model</b>&gt;
+            &lt;<b>capacity</b>&gt;1.82 TB&lt;/<b>capacity</b>&gt;
+            &lt;<b>free</b>&gt;1405.121 GB&lt;/<b>free</b>&gt;
+        &lt;/<b>e2hddinfo</b>&gt;
+        &lt;<b>e2tunerinfo</b>&gt;
+            &lt;<b>e2nim</b>&gt;
+                &lt;<b>name</b>&gt;Tuner A&lt;/<b>name</b>&gt;
+                &lt;<b>type</b>&gt;Vuplus DVB-S NIM(7376 FBC) (DVB-S2)&lt;/<b>type</b>&gt;
+            &lt;/<b>e2nim</b>&gt;
+            &lt;<b>e2nim</b>&gt;
+                &lt;<b>name</b>&gt;Tuner B&lt;/<b>name</b>&gt;
+                &lt;<b>type</b>&gt;Vuplus DVB-S NIM(7376 FBC) (DVB-S2)&lt;/<b>type</b>&gt;
+            &lt;/<b>e2nim</b>&gt;
+            &lt;<b>e2nim</b>&gt;
+                &lt;<b>name</b>&gt;Tuner C&lt;/<b>name</b>&gt;
+                &lt;<b>type</b>&gt;Vuplus DVB-S NIM(7376 FBC) (DVB-S2)&lt;/<b>type</b>&gt;
+            &lt;/<b>e2nim</b>&gt;
+            &lt;<b>e2nim</b>&gt;
+                &lt;<b>name</b>&gt;Tuner D&lt;/<b>name</b>&gt;
+                &lt;<b>type</b>&gt;Vuplus DVB-S NIM(7376 FBC) (DVB-S2)&lt;/<b>type</b>&gt;
+            &lt;/<b>e2nim</b>&gt;
+            &lt;<b>e2nim</b>&gt;
+                &lt;<b>name</b>&gt;Tuner E&lt;/<b>name</b>&gt;
+                &lt;<b>type</b>&gt;Vuplus DVB-S NIM(7376 FBC) (DVB-S2)&lt;/<b>type</b>&gt;
+            &lt;/<b>e2nim</b>&gt;
+            &lt;<b>e2nim</b>&gt;
+                &lt;<b>name</b>&gt;Tuner F&lt;/<b>name</b>&gt;
+                &lt;<b>type</b>&gt;Vuplus DVB-S NIM(7376 FBC) (DVB-S2)&lt;/<b>type</b>&gt;
+            &lt;/<b>e2nim</b>&gt;
+            &lt;<b>e2nim</b>&gt;
+                &lt;<b>name</b>&gt;Tuner G&lt;/<b>name</b>&gt;
+                &lt;<b>type</b>&gt;Vuplus DVB-S NIM(7376 FBC) (DVB-S2)&lt;/<b>type</b>&gt;
+            &lt;/<b>e2nim</b>&gt;
+            &lt;<b>e2nim</b>&gt;
+                &lt;<b>name</b>&gt;Tuner H&lt;/<b>name</b>&gt;
+                &lt;<b>type</b>&gt;Vuplus DVB-S NIM(7376 FBC) (DVB-S2)&lt;/<b>type</b>&gt;
+            &lt;/<b>e2nim</b>&gt;
+            &lt;<b>e2nim</b>&gt;
+                &lt;<b>name</b>&gt;Tuner I&lt;/<b>name</b>&gt;
+                &lt;<b>type</b>&gt;Vuplus DVB-T NIM(TT3L10) (DVB-T2)&lt;/<b>type</b>&gt;
+            &lt;/<b>e2nim</b>&gt;
+            &lt;<b>e2nim</b>&gt;
+                &lt;<b>name</b>&gt;Tuner J&lt;/<b>name</b>&gt;
+                &lt;<b>type</b>&gt;Vuplus DVB-T NIM(TT3L10) (DVB-T2)&lt;/<b>type</b>&gt;
+            &lt;/<b>e2nim</b>&gt;
+        &lt;/<b>e2tunerinfo</b>&gt;
+        &lt;<b>e2servicename</b>&gt;tagesschau24 HD&lt;/<b>e2servicename</b>&gt;
+        &lt;<b>e2servicenamespace</b>&gt;12582912&lt;/<b>e2servicenamespace</b>&gt;
+        &lt;<b>e2serviceaspect</b>&gt;3&lt;/<b>e2serviceaspect</b>&gt;
+        &lt;<b>e2serviceprovider</b>&gt;ARD&lt;/<b>e2serviceprovider</b>&gt;
+        &lt;<b>e2videowidth</b>&gt;1280&lt;/<b>e2videowidth</b>&gt;
+        &lt;<b>e2videoheight</b>&gt;720&lt;/<b>e2videoheight</b>&gt;
+        &lt;<b>e2servicevideosize</b>&gt;1280x720&lt;/<b>e2servicevideosize</b>&gt;
+        &lt;<b>e2apid</b>&gt;5406&lt;/<b>e2apid</b>&gt;
+        &lt;<b>e2vpid</b>&gt;5401&lt;/<b>e2vpid</b>&gt;
+        &lt;<b>e2pcrpid</b>&gt;5401&lt;/<b>e2pcrpid</b>&gt;
+        &lt;<b>e2pmtpid</b>&gt;5400&lt;/<b>e2pmtpid</b>&gt;
+        &lt;<b>e2txtpid</b>&gt;5404&lt;/<b>e2txtpid</b>&gt;
+        &lt;<b>e2tsid</b>&gt;1039&lt;/<b>e2tsid</b>&gt;
+        &lt;<b>e2onid</b>&gt;1&lt;/<b>e2onid</b>&gt;
+        &lt;<b>e2sid</b>&gt;10375&lt;/<b>e2sid</b>&gt;
+    &lt;/<b>e2about</b>&gt;
+&lt;/<b>e2abouts</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"info"</b>: {
+        <b>"fp_version"</b>: <em>0</em>,
+        <b>"tuners"</b>: [
+            {
+                <b>"type"</b>: <i>"Vuplus DVB-S NIM(7376 FBC) (DVB-S2)"</i>,
+                <b>"name"</b>: <i>"Tuner A"</i>
+            },
+            {
+                <b>"type"</b>: <i>"Vuplus DVB-S NIM(7376 FBC) (DVB-S2)"</i>,
+                <b>"name"</b>: <i>"Tuner B"</i>
+            },
+            {
+                <b>"type"</b>: <i>"Vuplus DVB-S NIM(7376 FBC) (DVB-S2)"</i>,
+                <b>"name"</b>: <i>"Tuner C"</i>
+            },
+            {
+                <b>"type"</b>: <i>"Vuplus DVB-S NIM(7376 FBC) (DVB-S2)"</i>,
+                <b>"name"</b>: <i>"Tuner D"</i>
+            },
+            {
+                <b>"type"</b>: <i>"Vuplus DVB-S NIM(7376 FBC) (DVB-S2)"</i>,
+                <b>"name"</b>: <i>"Tuner E"</i>
+            },
+            {
+                <b>"type"</b>: <i>"Vuplus DVB-S NIM(7376 FBC) (DVB-S2)"</i>,
+                <b>"name"</b>: <i>"Tuner F"</i>
+            },
+            {
+                <b>"type"</b>: <i>"Vuplus DVB-S NIM(7376 FBC) (DVB-S2)"</i>,
+                <b>"name"</b>: <i>"Tuner G"</i>
+            },
+            {
+                <b>"type"</b>: <i>"Vuplus DVB-S NIM(7376 FBC) (DVB-S2)"</i>,
+                <b>"name"</b>: <i>"Tuner H"</i>
+            },
+            {
+                <b>"type"</b>: <i>"Vuplus DVB-T NIM(TT3L10) (DVB-T2)"</i>,
+                <b>"name"</b>: <i>"Tuner I"</i>
+            },
+            {
+                <b>"type"</b>: <i>"Vuplus DVB-T NIM(TT3L10) (DVB-T2)"</i>,
+                <b>"name"</b>: <i>"Tuner J"</i>
+            }
+        ],
+        <b>"uptime"</b>: <i>"1:20"</i>,
+        <b>"enigmaver"</b>: <i>"2023-01-21"</i>,
+        <b>"driverdate"</b>: <i>"3.14.28-20160808.r0"</i>,
+        <b>"imagever"</b>: <i>"7.2"</i>,
+        <b>"ifaces"</b>: [
+            {
+                <b>"gw"</b>: <i>"192.168.0.1"</i>,
+                <b>"mac"</b>: <i>"00:11:22:33:44:55"</i>,
+                <b>"name"</b>: <i>"eth0"</i>,
+                <b>"firstpublic"</b>: <em>null</em>,
+                <b>"ip"</b>: <i>"192.168.0.8"</i>,
+                <b>"dhcp"</b>: <em>true</em>,
+                <b>"v4prefix"</b>: <em>24</em>,
+                <b>"ipv6"</b>: <i>"keine\/reines IPv4-Netzwerk"</i>,
+                <b>"mask"</b>: <i>"255.255.255.0"</i>
+            }
+        ],
+        <b>"brand"</b>: <i>"Vu+"</i>,
+        <b>"boxtype"</b>: <i>"solo4k"</i>,
+        <b>"machinebuild"</b>: <i>"solo4k"</i>,
+        <b>"kinopoisk"</b>: <em>false</em>,
+        <b>"imagedistro"</b>: <i>"Openatv"</i>,
+        <b>"oever"</b>: <i>"oe-alliance 5.2"</i>,
+        <b>"hdd"</b>: [
+            {
+                <b>"model"</b>: <i>"ATA(ST2000LM003 HN-M)"</i>,
+                <b>"capacity"</b>: <i>"1.82 TB"</i>,
+                <b>"labelled_capacity"</b>: <i>"2 TB"</i>,
+                <b>"free"</b>: <i>"1405.121 GB"</i>
+            },
+            {
+                <b>"model"</b>: <i>"WD(Elements 10B8)"</i>,
+                <b>"capacity"</b>: <i>"1.82 TB"</i>,
+                <b>"labelled_capacity"</b>: <i>"2 TB"</i>,
+                <b>"free"</b>: <i>"573.270 GB"</i>
+            }
+        ],
+        <b>"mem1"</b>: <i>"2067980 kB"</i>,
+        <b>"mem2"</b>: <i>"776176 kB"</i>,
+        <b>"chipset"</b>: <i>"7376"</i>,
+        <b>"model"</b>: <i>"Solo4K"</i>,
+        <b>"transcoding"</b>: <em>true</em>,
+        <b>"webifver"</b>: <i>"OWIF 2.0.3"</i>,
+        <b>"kernelver"</b>: <i>"3.14.28"</i>
+    },
+    <b>"service"</b>: {
+        <b>"onid"</b>: <em>1</em>,
+        <b>"txtpid"</b>: <em>5404</em>,
+        <b>"pmtpid"</b>: <em>5400</em>,
+        <b>"name"</b>: <i>"tagesschau24 HD"</i>,
+        <b>"tsid"</b>: <em>1039</em>,
+        <b>"pcrpid"</b>: <em>5401</em>,
+        <b>"sid"</b>: <em>10375</em>,
+        <b>"namespace"</b>: <em>12582912</em>,
+        <b>"height"</b>: <em>720</em>,
+        <b>"apid"</b>: <em>5406</em>,
+        <b>"width"</b>: <em>1280</em>,
+        <b>"result"</b>: <em>true</em>,
+        <b>"aspect"</b>: <em>3</em>,
+        <b>"provider"</b>: <i>"ARD"</i>,
+        <b>"ref"</b>: <i>"1:0:19:2887:40F:1:C00000:0:0:0:"</i>,
+        <b>"vpid"</b>: <em>5401</em>,
+        <b>"iswidescreen"</b>: <em>true</em>
+    }
+}</code></pre></details></article><article id="statusinfo" data-search="statusinfo  short status of the box: running service and event, volume, standby and recordings.  "><h3><a href="#statusinfo">statusinfo</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/statusinfo</code></li></ul><p>Short status of the box: running service and event, volume, standby and recordings.</p><details><summary>JSON example</summary><pre><code>{
+    <b>"inStandby"</b>: <i>"false"</i>,
+    <b>"currservice_begin"</b>: <i>"10:00"</i>,
+    <b>"muted"</b>: <em>false</em>,
+    <b>"isRecording"</b>: <i>"false"</i>,
+    <b>"currservice_station"</b>: <i>"tagesschau24 HD"</i>,
+    <b>"currservice_serviceref"</b>: <i>"1:0:19:2887:40F:1:C00000:0:0:0:"</i>,
+    <b>"volume"</b>: <em>90</em>,
+    <b>"currservice_fulldescription"</b>: <i>"Tagesschau-Nachrichten\n10:00 - 10:30\n\nDas Wichtigste aus Politik, Wirtschaft, Kultur, Sport und Wissenschaft. Korrespondenten der ARD sorgen f\u00fcr schnelle und pr\u00e4zise News.\nProduziert in HD"</i>,
+    <b>"currservice_name"</b>: <i>"Tagesschau-Nachrichten"</i>,
+    <b>"currservice_filename"</b>: <i>""</i>,
+    <b>"transcoding"</b>: <em>true</em>,
+    <b>"currservice_end"</b>: <i>"10:30"</i>,
+    <b>"currservice_description"</b>: <i>""</i>
+}</code></pre></details></article><article id="deviceinfo" data-search="deviceinfo  hardware, software, tuners, network and disks, similar to  about .  "><h3><a href="#deviceinfo">deviceinfo</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/deviceinfo</code></li><li><span class="format">XML</span><code>/web/deviceinfo</code></li></ul><p>Hardware, software, tuners, network and disks, similar to <code>about</code>.</p><details><summary>XML example</summary><pre><code>&lt;<b>e2deviceinfo</b>&gt;
+	&lt;<b>e2oeversion</b>&gt;oe-alliance 5.2&lt;/<b>e2oeversion</b>&gt;
+	&lt;<b>e2enigmaversion</b>&gt;2023-01-21&lt;/<b>e2enigmaversion</b>&gt;
+	&lt;<b>e2distroversion</b>&gt;Openatv&lt;/<b>e2distroversion</b>&gt;
+	&lt;<b>e2imageversion</b>&gt;7.2&lt;/<b>e2imageversion</b>&gt;
+	&lt;<b>e2driverdate</b>&gt;3.14.28-20160808.r0&lt;/<b>e2driverdate</b>&gt;
+	&lt;<b>e2webifversion</b>&gt;OWIF 2.0.3&lt;/<b>e2webifversion</b>&gt;
+	&lt;<b>e2fpversion</b>&gt;0&lt;/<b>e2fpversion</b>&gt;
+	&lt;<b>e2devicename</b>&gt;Solo4K&lt;/<b>e2devicename</b>&gt;
+	&lt;<b>e2frontends</b>&gt;
+		&lt;<b>e2frontend</b>&gt;
+			&lt;<b>e2name</b>&gt;Tuner A&lt;/<b>e2name</b>&gt;
+			&lt;<b>e2model</b>&gt;Vuplus DVB-S NIM(7376 FBC) (DVB-S2)&lt;/<b>e2model</b>&gt;
+		&lt;/<b>e2frontend</b>&gt;
+		&lt;<b>e2frontend</b>&gt;
+			&lt;<b>e2name</b>&gt;Tuner B&lt;/<b>e2name</b>&gt;
+			&lt;<b>e2model</b>&gt;Vuplus DVB-S NIM(7376 FBC) (DVB-S2)&lt;/<b>e2model</b>&gt;
+		&lt;/<b>e2frontend</b>&gt;
+		&lt;<b>e2frontend</b>&gt;
+			&lt;<b>e2name</b>&gt;Tuner C&lt;/<b>e2name</b>&gt;
+			&lt;<b>e2model</b>&gt;Vuplus DVB-S NIM(7376 FBC) (DVB-S2)&lt;/<b>e2model</b>&gt;
+		&lt;/<b>e2frontend</b>&gt;
+		&lt;<b>e2frontend</b>&gt;
+			&lt;<b>e2name</b>&gt;Tuner D&lt;/<b>e2name</b>&gt;
+			&lt;<b>e2model</b>&gt;Vuplus DVB-S NIM(7376 FBC) (DVB-S2)&lt;/<b>e2model</b>&gt;
+		&lt;/<b>e2frontend</b>&gt;
+		&lt;<b>e2frontend</b>&gt;
+			&lt;<b>e2name</b>&gt;Tuner E&lt;/<b>e2name</b>&gt;
+			&lt;<b>e2model</b>&gt;Vuplus DVB-S NIM(7376 FBC) (DVB-S2)&lt;/<b>e2model</b>&gt;
+		&lt;/<b>e2frontend</b>&gt;
+		&lt;<b>e2frontend</b>&gt;
+			&lt;<b>e2name</b>&gt;Tuner F&lt;/<b>e2name</b>&gt;
+			&lt;<b>e2model</b>&gt;Vuplus DVB-S NIM(7376 FBC) (DVB-S2)&lt;/<b>e2model</b>&gt;
+		&lt;/<b>e2frontend</b>&gt;
+		&lt;<b>e2frontend</b>&gt;
+			&lt;<b>e2name</b>&gt;Tuner G&lt;/<b>e2name</b>&gt;
+			&lt;<b>e2model</b>&gt;Vuplus DVB-S NIM(7376 FBC) (DVB-S2)&lt;/<b>e2model</b>&gt;
+		&lt;/<b>e2frontend</b>&gt;
+		&lt;<b>e2frontend</b>&gt;
+			&lt;<b>e2name</b>&gt;Tuner H&lt;/<b>e2name</b>&gt;
+			&lt;<b>e2model</b>&gt;Vuplus DVB-S NIM(7376 FBC) (DVB-S2)&lt;/<b>e2model</b>&gt;
+		&lt;/<b>e2frontend</b>&gt;
+		&lt;<b>e2frontend</b>&gt;
+			&lt;<b>e2name</b>&gt;Tuner I&lt;/<b>e2name</b>&gt;
+			&lt;<b>e2model</b>&gt;Vuplus DVB-T NIM(TT3L10) (DVB-T2)&lt;/<b>e2model</b>&gt;
+		&lt;/<b>e2frontend</b>&gt;
+		&lt;<b>e2frontend</b>&gt;
+			&lt;<b>e2name</b>&gt;Tuner J&lt;/<b>e2name</b>&gt;
+			&lt;<b>e2model</b>&gt;Vuplus DVB-T NIM(TT3L10) (DVB-T2)&lt;/<b>e2model</b>&gt;
+		&lt;/<b>e2frontend</b>&gt;
+	&lt;/<b>e2frontends</b>&gt;
+	&lt;<b>e2network</b>&gt;
+		&lt;<b>e2interface</b>&gt;
+			&lt;<b>e2name</b>&gt;eth0&lt;/<b>e2name</b>&gt;
+			&lt;<b>e2mac</b>&gt;00:11:22:33:44:55&lt;/<b>e2mac</b>&gt;
+			&lt;<b>e2dhcp</b>&gt;True&lt;/<b>e2dhcp</b>&gt;
+			&lt;<b>e2ip</b>&gt;192.168.0.8&lt;/<b>e2ip</b>&gt;
+			&lt;<b>e2gateway</b>&gt;192.168.0.1&lt;/<b>e2gateway</b>&gt;
+			&lt;<b>e2netmask</b>&gt;255.255.255.0&lt;/<b>e2netmask</b>&gt;
+		&lt;/<b>e2interface</b>&gt;
+	&lt;/<b>e2network</b>&gt;
+	&lt;<b>e2hdds</b>&gt;
+		&lt;<b>e2hdd</b>&gt;
+			&lt;<b>e2model</b>&gt;ATA(ST2000LM003 HN-M)&lt;/<b>e2model</b>&gt;
+			&lt;<b>e2capacity</b>&gt;1.82 TB&lt;/<b>e2capacity</b>&gt;
+			&lt;<b>e2free</b>&gt;1405.121 GB&lt;/<b>e2free</b>&gt;
+		&lt;/<b>e2hdd</b>&gt;
+		&lt;<b>e2hdd</b>&gt;
+			&lt;<b>e2model</b>&gt;WD(Elements 10B8)&lt;/<b>e2model</b>&gt;
+			&lt;<b>e2capacity</b>&gt;1.82 TB&lt;/<b>e2capacity</b>&gt;
+			&lt;<b>e2free</b>&gt;573.270 GB&lt;/<b>e2free</b>&gt;
+		&lt;/<b>e2hdd</b>&gt;
+	&lt;/<b>e2hdds</b>&gt;
+&lt;/<b>e2deviceinfo</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"fp_version"</b>: <em>0</em>,
+    <b>"tuners"</b>: [
+        {
+            <b>"type"</b>: <i>"Vuplus DVB-S NIM(7376 FBC) (DVB-S2)"</i>,
+            <b>"name"</b>: <i>"Tuner A"</i>
+        },
+        {
+            <b>"type"</b>: <i>"Vuplus DVB-S NIM(7376 FBC) (DVB-S2)"</i>,
+            <b>"name"</b>: <i>"Tuner B"</i>
+        },
+        {
+            <b>"type"</b>: <i>"Vuplus DVB-S NIM(7376 FBC) (DVB-S2)"</i>,
+            <b>"name"</b>: <i>"Tuner C"</i>
+        },
+        {
+            <b>"type"</b>: <i>"Vuplus DVB-S NIM(7376 FBC) (DVB-S2)"</i>,
+            <b>"name"</b>: <i>"Tuner D"</i>
+        },
+        {
+            <b>"type"</b>: <i>"Vuplus DVB-S NIM(7376 FBC) (DVB-S2)"</i>,
+            <b>"name"</b>: <i>"Tuner E"</i>
+        },
+        {
+            <b>"type"</b>: <i>"Vuplus DVB-S NIM(7376 FBC) (DVB-S2)"</i>,
+            <b>"name"</b>: <i>"Tuner F"</i>
+        },
+        {
+            <b>"type"</b>: <i>"Vuplus DVB-S NIM(7376 FBC) (DVB-S2)"</i>,
+            <b>"name"</b>: <i>"Tuner G"</i>
+        },
+        {
+            <b>"type"</b>: <i>"Vuplus DVB-S NIM(7376 FBC) (DVB-S2)"</i>,
+            <b>"name"</b>: <i>"Tuner H"</i>
+        },
+        {
+            <b>"type"</b>: <i>"Vuplus DVB-T NIM(TT3L10) (DVB-T2)"</i>,
+            <b>"name"</b>: <i>"Tuner I"</i>
+        },
+        {
+            <b>"type"</b>: <i>"Vuplus DVB-T NIM(TT3L10) (DVB-T2)"</i>,
+            <b>"name"</b>: <i>"Tuner J"</i>
+        }
+    ],
+    <b>"uptime"</b>: <i>"6:01"</i>,
+    <b>"enigmaver"</b>: <i>"2023-01-21"</i>,
+    <b>"driverdate"</b>: <i>"3.14.28-20160808.r0"</i>,
+    <b>"imagever"</b>: <i>"7.2"</i>,
+    <b>"ifaces"</b>: [
+        {
+            <b>"gw"</b>: <i>"192.168.0.1"</i>,
+            <b>"mac"</b>: <i>"00:11:22:33:44:55"</i>,
+            <b>"name"</b>: <i>"eth0"</i>,
+            <b>"firstpublic"</b>: <em>null</em>,
+            <b>"ip"</b>: <i>"192.168.0.8"</i>,
+            <b>"dhcp"</b>: <em>true</em>,
+            <b>"v4prefix"</b>: <em>24</em>,
+            <b>"ipv6"</b>: <i>"keine\/reines IPv4-Netzwerk"</i>,
+            <b>"mask"</b>: <i>"255.255.255.0"</i>
+        }
+    ],
+    <b>"brand"</b>: <i>"Vu+"</i>,
+    <b>"boxtype"</b>: <i>"solo4k"</i>,
+    <b>"machinebuild"</b>: <i>"solo4k"</i>,
+    <b>"kinopoisk"</b>: <em>false</em>,
+    <b>"imagedistro"</b>: <i>"Openatv"</i>,
+    <b>"oever"</b>: <i>"oe-alliance 5.2"</i>,
+    <b>"hdd"</b>: [
+        {
+            <b>"model"</b>: <i>"ATA(ST2000LM003 HN-M)"</i>,
+            <b>"capacity"</b>: <i>"1.82 TB"</i>,
+            <b>"labelled_capacity"</b>: <i>"2 TB"</i>,
+            <b>"free"</b>: <i>"1405.121 GB"</i>
+        },
+        {
+            <b>"model"</b>: <i>"WD(Elements 10B8)"</i>,
+            <b>"capacity"</b>: <i>"1.82 TB"</i>,
+            <b>"labelled_capacity"</b>: <i>"2 TB"</i>,
+            <b>"free"</b>: <i>"573.270 GB"</i>
+        }
+    ],
+    <b>"mem1"</b>: <i>"2067980 kB"</i>,
+    <b>"mem2"</b>: <i>"773604 kB"</i>,
+    <b>"chipset"</b>: <i>"7376"</i>,
+    <b>"model"</b>: <i>"Solo4K"</i>,
+    <b>"transcoding"</b>: <em>true</em>,
+    <b>"webifver"</b>: <i>"OWIF 2.0.3"</i>,
+    <b>"kernelver"</b>: <i>"3.14.28"</i>
+}</code></pre></details></article><article id="currenttime" data-search="currenttime  current time of the box.  "><h3><a href="#currenttime">currenttime</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/currenttime</code></li><li><span class="format">XML</span><code>/web/currenttime</code></li></ul><p>Current time of the box.</p><details><summary>XML example</summary><pre><code>&lt;<b>e2currenttime</b>&gt;
+    14:36:13
+&lt;/<b>e2currenttime</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"status"</b>: <em>true</em>,
+    <b>"time"</b>: <i>"14:36:13"</i>
+}</code></pre></details></article><article id="getipv6" data-search="getipv6  public ipv6 address of the box.  "><h3><a href="#getipv6">getipv6</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/getipv6</code></li></ul><p>Public IPv6 address of the box.</p><details><summary>JSON example</summary><pre><code>{
+    <b>"firstpublic"</b>: <i>""</i>
+}</code></pre></details></article><article id="tunersignal" data-search="tunersignal  signal of the active tuner.  /web/signal  and  /api/signal  return the same.  "><h3><a href="#tunersignal">tunersignal</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/tunersignal</code></li><li><span class="format">XML</span><code>/web/tunersignal</code></li></ul><p>Signal of the active tuner. <code>/web/signal</code> and <code>/api/signal</code> return the same.</p><details><summary>XML example</summary><pre><code>&lt;<b>e2frontendstatus</b>&gt;
+	&lt;<b>e2snrdb</b>&gt;84 dB&lt;/<b>e2snrdb</b>&gt;
+	&lt;<b>e2snr</b>&gt;84 %&lt;/<b>e2snr</b>&gt;
+	&lt;<b>e2ber</b>&gt;0&lt;/<b>e2ber</b>&gt;
+	&lt;<b>e2acg</b>&gt;66 %&lt;/<b>e2acg</b>&gt;
+&lt;/<b>e2frontendstatus</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"agc"</b>: <em>66</em>,
+    <b>"tunernumber"</b>: <em>0</em>,
+    <b>"snr"</b>: <em>84</em>,
+    <b>"ber"</b>: <em>0</em>,
+    <b>"snr_db"</b>: <em>84</em>,
+    <b>"tunertype"</b>: <i>"DVB-S"</i>
+}</code></pre></details></article><article id="pipinfo" data-search="pipinfo  tells if picture in picture is active.  "><h3><a href="#pipinfo">pipinfo</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/pipinfo</code></li></ul><p>Tells if picture in picture is active.</p></article></section><section><h2 id="services">Services</h2><article id="bouquets" data-search="bouquets  list of user bouquets.  `stype`"><h3><a href="#bouquets">bouquets</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/bouquets</code></li><li><span class="format">XML</span><code>/web/bouquets</code></li></ul><p>List of user bouquets.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>stype</code></td><td></td><td><code>tv</code> (default) or <code>radio</code></td></tr></tbody></table></div><details><summary>XML example</summary><pre><code>&lt;<b>e2servicelist</b>&gt;
+	&lt;<b>e2service</b>&gt;
+		&lt;<b>e2servicereference</b>&gt;1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "userbouquet.favourites.tv" ORDER BY bouquet&lt;/<b>e2servicereference</b>&gt;
+		&lt;<b>e2servicename</b>&gt;Hauptsender&lt;/<b>e2servicename</b>&gt;
+	&lt;/<b>e2service</b>&gt;
+    &lt;!-- ... --&gt;
+&lt;/<b>e2servicelist</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"bouquets"</b>: [
+        [
+            <i>"1:7:1:0:0:0:0:0:0:0:FROM BOUQUET \"userbouquet.favourites.tv\" ORDER BY bouquet"</i>,
+            <i>"Hauptsender"</i>
+        ],
+        /* ... */
+    ]
+}</code></pre></details></article><article id="getservices" data-search="getservices  list of the user bouquets, or the services of one bouquet if  sref  is set.  `sref` `hidden` `picon` `provider` `noiptv` `showall` `showproviders` `showstreamrelay` `removenamefromsref`"><h3><a href="#getservices">getservices</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/getservices</code></li><li><span class="format">XML</span><code>/web/getservices</code></li></ul><p>List of the user bouquets, or the services of one bouquet if <code>sRef</code> is set.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td></td><td>service reference of the bouquet</td></tr><tr><td><code>hidden</code></td><td></td><td><code>1</code> adds hidden services</td></tr><tr><td><code>picon</code></td><td></td><td><code>1</code> adds the address of the picon</td></tr><tr><td><code>provider</code></td><td></td><td><code>1</code> is the old name of <code>showproviders</code></td></tr><tr><td><code>noiptv</code></td><td></td><td><code>1</code> leaves out IPTV services</td></tr><tr><td><code>showall</code></td><td></td><td><code>0</code> only returns normal services, no markers and groups</td></tr><tr><td><code>showproviders</code></td><td></td><td><code>1</code> adds the provider</td></tr><tr><td><code>showstreamrelay</code></td><td></td><td><code>1</code> marks services that use the stream relay</td></tr><tr><td><code>removenamefromsref</code></td><td></td><td><code>1</code> returns service references without a name</td></tr></tbody></table></div><details><summary>XML example</summary><pre><code>&lt;<b>e2servicelist</b>&gt;
+    &lt;<b>e2service</b>&gt;
+        &lt;<b>e2servicereference</b>&gt;1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "userbouquet.favourites.tv" ORDER BY bouquet&lt;/<b>e2servicereference</b>&gt;
+        &lt;<b>e2servicename</b>&gt;Favourites&lt;/<b>e2servicename</b>&gt;
+    &lt;/<b>e2service</b>&gt;
+    &lt;!-- ... --&gt;
+&lt;/<b>e2servicelist</b>&gt;</code></pre></details><details><summary>XML example</summary><pre><code>&lt;<b>e2servicelist</b>&gt;
+	&lt;<b>e2service</b>&gt;
+		&lt;<b>e2servicereference</b>&gt;1:0:19:2B8E:3F2:1:C00000:0:0:0:&lt;/<b>e2servicereference</b>&gt;
+		&lt;<b>e2servicename</b>&gt;3sat HD&lt;/<b>e2servicename</b>&gt;
+	&lt;/<b>e2service</b>&gt;
+	&lt;!-- ... --&gt;
+&lt;/<b>e2servicelist</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"services"</b>: [
+        {
+            <b>"servicereference"</b>: <i>"1:7:1:0:0:0:0:0:0:0:FROM BOUQUET \"userbouquet.favourites.tv\" ORDER BY bouquet"</i>,
+            <b>"servicename"</b>: <i>"Favourites"</i>
+        },
+        /* ... */
+    ]
+}</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"services"</b>: [
+        {
+            <b>"servicereference"</b>: <i>"1:0:19:283D:3FB:1:C00000:0:0:0:"</i>,
+            <b>"servicename"</b>: <i>"Das Erste HD"</i>
+        },
+        /* ... */
+        {
+            <b>"servicereference"</b>: <i>"1:0:19:2B7A:3F3:1:C00000:0:0:0:"</i>,
+            <b>"servicename"</b>: <i>"zdf_neo HD"</i>
+        }
+    ]
+}</code></pre></details></article><article id="getallservices" data-search="getallservices  all services of all user bouquets.  `type` `nolastscanned` `exclude` `renameserviceforxmbc` `noiptv` `showall` `showproviders` `showstreamrelay` `removenamefromsref`"><h3><a href="#getallservices">getallservices</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/getallservices</code></li><li><span class="format">XML</span><code>/web/getallservices</code></li></ul><p>All services of all user bouquets.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>type</code></td><td></td><td>if set, return radio instead of TV</td></tr><tr><td><code>nolastscanned</code></td><td></td><td><code>1</code> leaves out the bouquet of the last scan</td></tr><tr><td><code>exclude</code></td><td></td><td>list of <code>program</code>, <code>vod</code>, <code>iptv</code> and <code>lastscanned</code>, separated by commas</td></tr><tr><td><code>renameserviceforxmbc</code></td><td></td><td>if set, put the number in front of the name</td></tr><tr><td><code>noiptv</code></td><td></td><td><code>1</code> leaves out IPTV services</td></tr><tr><td><code>showall</code></td><td></td><td><code>0</code> only returns normal services, no markers and groups</td></tr><tr><td><code>showproviders</code></td><td></td><td><code>1</code> adds the provider</td></tr><tr><td><code>showstreamrelay</code></td><td></td><td><code>1</code> marks services that use the stream relay</td></tr><tr><td><code>removenamefromsref</code></td><td></td><td><code>1</code> returns service references without a name</td></tr></tbody></table></div><details><summary>XML example</summary><pre><code>&lt;<b>e2servicelistrecursive</b>&gt;
+    &lt;<b>e2bouquet</b>&gt;
+        &lt;<b>e2servicereference</b>&gt;1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "userbouquet.favourites.tv" ORDER BY bouquet&lt;/<b>e2servicereference</b>&gt;
+        &lt;<b>e2servicename</b>&gt;Hauptsender&lt;/<b>e2servicename</b>&gt;
+        &lt;<b>e2servicelist</b>&gt;
+            &lt;<b>e2service</b>&gt;
+                &lt;<b>e2servicereference</b>&gt;1:0:19:283D:3FB:1:C00000:0:0:0:&lt;/<b>e2servicereference</b>&gt;
+                &lt;<b>e2servicename</b>&gt;Das Erste HD&lt;/<b>e2servicename</b>&gt;
+            &lt;/<b>e2service</b>&gt;
+            &lt;!-- ... --&gt;
+        &lt;/<b>e2servicelist</b>&gt;
+    &lt;/<b>e2bouquet</b>&gt;
+    &lt;!-- ... --&gt;
+&lt;/<b>e2servicelistrecursive</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"services"</b>: [
+        {
+            <b>"servicereference"</b>: <i>"1:7:1:0:0:0:0:0:0:0:FROM BOUQUET \"userbouquet.favourites.tv\" ORDER BY bouquet"</i>,
+            <b>"subservices"</b>: [
+                {
+                    <b>"servicereference"</b>: <i>"1:0:19:283D:3FB:1:C00000:0:0:0:"</i>,
+                    <b>"servicename"</b>: <i>"Das Erste HD"</i>
+                },
+                /* ... */
+            ],
+            <b>"servicename"</b>: <i>"Favourites"</i>
+        },
+        /* ... */
+    ],
+    <b>"result"</b>: <em>true</em>
+}</code></pre></details></article><article id="allservices" data-search="allservices  all services of the box, not only those in bouquets.  `mode`"><h3><a href="#allservices">allservices</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/allservices</code></li><li><span class="format">XML</span><code>/web/allservices</code></li></ul><p>All services of the box, not only those in bouquets.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>mode</code></td><td></td><td><code>all</code> (default), <code>tv</code> or <code>radio</code></td></tr></tbody></table></div></article><article id="allservicescsv" data-search="allservicescsv  like  allservices , as csv with service reference and name.  `mode`"><h3><a href="#allservicescsv">allservicescsv</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/allservicescsv</code></li></ul><p>Like <code>allservices</code>, as CSV with service reference and name.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>mode</code></td><td></td><td><code>all</code> (default), <code>tv</code> or <code>radio</code></td></tr></tbody></table></div></article><article id="allservicescsvalphabetical" data-search="allservicescsvalphabetical  like  allservices , as csv sorted by name, with service type, sid, tsid and orbital position.  `mode`"><h3><a href="#allservicescsvalphabetical">allservicescsvalphabetical</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/allservicescsvalphabetical</code></li></ul><p>Like <code>allservices</code>, as CSV sorted by name, with service type, SID, TSID and orbital position.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>mode</code></td><td></td><td><code>all</code> (default), <code>tv</code> or <code>radio</code></td></tr></tbody></table></div></article><article id="servicesm3u" data-search="servicesm3u  services of a bouquet as m3u playlist.  `bref` `bname`"><h3><a href="#servicesm3u">servicesm3u</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/servicesm3u</code></li><li><span class="format">M3U</span><code>/web/services.m3u</code></li></ul><p>Services of a bouquet as M3U playlist.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>bRef</code></td><td>yes</td><td>service reference of the bouquet</td></tr><tr><td><code>bName</code></td><td></td><td>file name of the playlist</td></tr></tbody></table></div></article><article id="servicesxspf" data-search="servicesxspf  services of a bouquet as xspf playlist.  `bref` `bname`"><h3><a href="#servicesxspf">servicesxspf</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/servicesxspf</code></li><li><span class="format">XSPF</span><code>/web/services.xspf</code></li></ul><p>Services of a bouquet as XSPF playlist.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>bRef</code></td><td>yes</td><td>service reference of the bouquet</td></tr><tr><td><code>bName</code></td><td></td><td>file name of the playlist</td></tr></tbody></table></div></article><article id="subservices" data-search="subservices  subservices of the running service.  "><h3><a href="#subservices">subservices</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/subservices</code></li><li><span class="format">XML</span><code>/web/subservices</code></li></ul><p>Subservices of the running service.</p><details><summary>XML example</summary><pre><code>&lt;<b>e2servicelist</b>&gt;
+	&lt;<b>e2service</b>&gt;
+		&lt;<b>e2servicereference</b>&gt;1:0:16:12:4:85:C00000:0:0:0:&lt;/<b>e2servicereference</b>&gt;
+		&lt;<b>e2servicename</b>&gt;Sky Select&lt;/<b>e2servicename</b>&gt;
+	&lt;/<b>e2service</b>&gt;
+	&lt;<b>e2service</b>&gt;
+		&lt;<b>e2servicereference</b>&gt;1:0:1:12:4:85:C00000:0:0:0::Sky Select&lt;/<b>e2servicereference</b>&gt;
+		&lt;<b>e2servicename</b>&gt;Sky Select&lt;/<b>e2servicename</b>&gt;
+	&lt;/<b>e2service</b>&gt;
+	&lt;<b>e2service</b>&gt;
+		&lt;<b>e2servicereference</b>&gt;1:0:1:FB:3:85:C00000:12:4:0::389 - 10%3a15&lt;/<b>e2servicereference</b>&gt;
+		&lt;<b>e2servicename</b>&gt;389 - 10:15&lt;/<b>e2servicename</b>&gt;
+	&lt;/<b>e2service</b>&gt;
+	&lt;<b>e2service</b>&gt;
+		&lt;<b>e2servicereference</b>&gt;1:0:1:14B:2:85:C00000:12:4:0::389 - 11%3a15&lt;/<b>e2servicereference</b>&gt;
+		&lt;<b>e2servicename</b>&gt;389 - 11:15&lt;/<b>e2servicename</b>&gt;
+	&lt;/<b>e2service</b>&gt;
+	&lt;<b>e2service</b>&gt;
+		&lt;<b>e2servicereference</b>&gt;1:0:1:105:3:85:C00000:12:4:0::389 - 12%3a00&lt;/<b>e2servicereference</b>&gt;
+		&lt;<b>e2servicename</b>&gt;389 - 12:00&lt;/<b>e2servicename</b>&gt;
+	&lt;/<b>e2service</b>&gt;
+	&lt;<b>e2service</b>&gt;
+		&lt;<b>e2servicereference</b>&gt;1:0:1:141:2:85:C00000:12:4:0::382 - 11%3a15&lt;/<b>e2servicereference</b>&gt;
+		&lt;<b>e2servicename</b>&gt;382 - 11:15&lt;/<b>e2servicename</b>&gt;
+	&lt;/<b>e2service</b>&gt;
+	&lt;<b>e2service</b>&gt;
+		&lt;<b>e2servicereference</b>&gt;1:0:1:12D:3:85:C00000:12:4:0::385 - 12%3a30&lt;/<b>e2servicereference</b>&gt;
+		&lt;<b>e2servicename</b>&gt;385 - 12:30&lt;/<b>e2servicename</b>&gt;
+	&lt;/<b>e2service</b>&gt;
+	&lt;<b>e2service</b>&gt;
+		&lt;<b>e2servicereference</b>&gt;1:0:1:137:2:85:C00000:12:4:0::379 - 10%3a30&lt;/<b>e2servicereference</b>&gt;
+		&lt;<b>e2servicename</b>&gt;379 - 10:30&lt;/<b>e2servicename</b>&gt;
+	&lt;/<b>e2service</b>&gt;
+&lt;/<b>e2servicelist</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"services"</b>: [
+        {
+            <b>"servicereference"</b>: <i>"1:0:16:12:4:85:C00000:0:0:0:"</i>,
+            <b>"servicename"</b>: <i>"\u0086Sky\u0087 \u0086Sel\u0087ect"</i>
+        },
+        {
+            <b>"servicereference"</b>: <i>"1:0:1:12:4:85:C00000:0:0:0::Sky Select"</i>,
+            <b>"servicename"</b>: <i>"Sky Select"</i>
+        },
+        {
+            <b>"servicereference"</b>: <i>"1:0:1:FB:3:85:C00000:12:4:0::389 - 10%3a15"</i>,
+            <b>"servicename"</b>: <i>"389 - 10:15"</i>
+        },
+        {
+            <b>"servicereference"</b>: <i>"1:0:1:14B:2:85:C00000:12:4:0::389 - 11%3a15"</i>,
+            <b>"servicename"</b>: <i>"389 - 11:15"</i>
+        },
+        {
+            <b>"servicereference"</b>: <i>"1:0:1:105:3:85:C00000:12:4:0::389 - 12%3a00"</i>,
+            <b>"servicename"</b>: <i>"389 - 12:00"</i>
+        },
+        {
+            <b>"servicereference"</b>: <i>"1:0:1:141:2:85:C00000:12:4:0::382 - 11%3a15"</i>,
+            <b>"servicename"</b>: <i>"382 - 11:15"</i>
+        },
+        {
+            <b>"servicereference"</b>: <i>"1:0:1:12D:3:85:C00000:12:4:0::385 - 12%3a30"</i>,
+            <b>"servicename"</b>: <i>"385 - 12:30"</i>
+        },
+        {
+            <b>"servicereference"</b>: <i>"1:0:1:137:2:85:C00000:12:4:0::379 - 10%3a30"</i>,
+            <b>"servicename"</b>: <i>"379 - 10:30"</i>
+        }
+    ]
+}</code></pre></details></article><article id="streamsubservices" data-search="streamsubservices  subservices of a service that is streamed.  `sref`"><h3><a href="#streamsubservices">streamsubservices</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/streamsubservices</code></li><li><span class="format">XML</span><code>/web/streamsubservices</code></li></ul><p>Subservices of a service that is streamed.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td></td><td>service reference</td></tr></tbody></table></div></article><article id="getsatellites" data-search="getsatellites  service references of the known satellites.  `stype`"><h3><a href="#getsatellites">getsatellites</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/getsatellites</code></li></ul><p>Service references of the known satellites.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>stype</code></td><td></td><td><code>tv</code> (default) or <code>radio</code></td></tr></tbody></table></div><details><summary>JSON example</summary><pre><code>{
+    <b>"satellites"</b>: [
+        {
+            <b>"name"</b>: <i>"Terrestrisch - Kan\u00e4le"</i>,
+            <b>"service"</b>: <i>"1:7:0:0:0:0:EEEE0000:0:0:0:(satellitePosition == 61166) &amp;&amp; (type == 1) || (type == 17) || (type == 22) || (type == 25) || (type == 31) || (type == 134) || (type == 195) ORDER BY name:Terrestrisch - Kan\u00e4le"</i>
+        },
+        {
+            <b>"name"</b>: <i>"Terrestrisch - Neu"</i>,
+            <b>"service"</b>: <i>"1:7:0:0:0:0:EEEE0000:0:0:0:(satellitePosition == 61166) &amp;&amp; (flags == 64) &amp;&amp; (type == 1) || (type == 17) || (type == 22) || (type == 25) || (type == 31) || (type == 134) || (type == 195) ORDER BY name:Terrestrisch - Neu"</i>
+        },
+        {
+            <b>"name"</b>: <i>"Astra 1KR\/1L\/1M\/1N (19.2E) - Kan\u00e4le"</i>,
+            <b>"service"</b>: <i>"1:7:0:0:0:0:C00000:0:0:0:(satellitePosition == 192) &amp;&amp; (type == 1) || (type == 17) || (type == 22) || (type == 25) || (type == 31) || (type == 134) || (type == 195) ORDER BY name:Astra 1KR\/1L\/1M\/1N (19.2E) - Kan\u00e4le"</i>
+        },
+        {
+            <b>"name"</b>: <i>"Astra 1KR\/1L\/1M\/1N (19.2E) - Neu"</i>,
+            <b>"service"</b>: <i>"1:7:0:0:0:0:C00000:0:0:0:(satellitePosition == 192) &amp;&amp; (flags == 64) &amp;&amp; (type == 1) || (type == 17) || (type == 22) || (type == 25) || (type == 31) || (type == 134) || (type == 195) ORDER BY name:Astra 1KR\/1L\/1M\/1N (19.2E) - Neu"</i>
+        }
+    ]
+}</code></pre></details></article><article id="servicelistplayable" data-search="servicelistplayable  tells for each service of a bouquet if it can be played now.  `sref` `srefplaying` `includename`"><h3><a href="#servicelistplayable">servicelistplayable</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/servicelistplayable</code></li><li><span class="format">XML</span><code>/web/servicelistplayable</code></li></ul><p>Tells for each service of a bouquet if it can be played now.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td>yes</td><td>service reference of the bouquet</td></tr><tr><td><code>sRefPlaying</code></td><td></td><td>service reference of the running service</td></tr><tr><td><code>includeName</code></td><td></td><td>adds the names of the services</td></tr></tbody></table></div><details><summary>XML example</summary><pre><code>&lt;<b>e2servicelistplayable</b>&gt;
+    &lt;<b>e2serviceplayable</b>&gt;
+        &lt;<b>e2servicereference</b>&gt;1:0:19:283D:3FB:1:C00000:0:0:0:&lt;/<b>e2servicereference</b>&gt;
+        &lt;<b>e2isplayable</b>&gt;True&lt;/<b>e2isplayable</b>&gt;
+    &lt;/<b>e2serviceplayable</b>&gt;
+    ...
+&lt;/<b>e2servicelistplayable</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"services"</b>: [
+        {
+            <b>"servicereference"</b>: <i>"1:0:19:283D:3FB:1:C00000:0:0:0:"</i>,
+            <b>"isplayable"</b>: <em>true</em>
+        },
+        /* ... */
+    ],
+    <b>"result"</b>: <em>true</em>
+}</code></pre></details></article><article id="serviceplayable" data-search="serviceplayable  tells if a service can be played now.  `sref` `srefplaying`"><h3><a href="#serviceplayable">serviceplayable</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/serviceplayable</code></li><li><span class="format">XML</span><code>/web/serviceplayable</code></li></ul><p>Tells if a service can be played now.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td>yes</td><td>service reference</td></tr><tr><td><code>sRefPlaying</code></td><td></td><td>service reference of the running service</td></tr></tbody></table></div><details><summary>XML example</summary><pre><code>&lt;<b>e2serviceplayable</b>&gt;
+	&lt;<b>e2servicereference</b>&gt;1:0:19:283D:3FB:1:C00000:0:0:0:&lt;/<b>e2servicereference</b>&gt;
+	&lt;<b>e2isplayable</b>&gt;True&lt;/<b>e2isplayable</b>&gt;
+&lt;/<b>e2serviceplayable</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"result"</b>: <em>true</em>,
+    <b>"service"</b>: {
+        <b>"servicereference"</b>: <i>"1:0:19:283D:3FB:1:C00000:0:0:0:"</i>,
+        <b>"isplayable"</b>: <em>true</em>
+    }
+}</code></pre></details></article><article id="parentcontrollist" data-search="parentcontrollist  services of the parental control list.  "><h3><a href="#parentcontrollist">parentcontrollist</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/parentcontrollist</code></li><li><span class="format">XML</span><code>/web/parentcontrollist</code></li></ul><p>Services of the parental control list.</p><details><summary>XML example</summary><pre><code>&lt;<b>e2servicelist</b>&gt;
+&lt;/<b>e2servicelist</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"services"</b>: [],
+    <b>"type"</b>: <i>"blacklist"</i>,
+    <b>"result"</b>: <em>true</em>
+}</code></pre></details></article><article id="getserviceref" data-search="getserviceref  find the service reference of a service name.  `name` `searchinbouquetsonly` `bref`"><h3><a href="#getserviceref">getserviceref</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/getserviceref</code></li></ul><p>Find the service reference of a service name.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>name</code></td><td>yes</td><td>name of the service</td></tr><tr><td><code>searchinBouquetsOnly</code></td><td></td><td><code>true</code> only searches in bouquets</td></tr><tr><td><code>bRef</code></td><td></td><td>service reference of the bouquet to search in</td></tr></tbody></table></div></article><article id="getpicon" data-search="getpicon  picon of a service as png image.  `sref` `path` `json`"><h3><a href="#getpicon">getpicon</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/getpicon</code></li></ul><p>Picon of a service as PNG image.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td>yes</td><td>service reference</td></tr><tr><td><code>path</code></td><td></td><td>folder of the picons</td></tr><tr><td><code>json</code></td><td></td><td><code>true</code> returns the path instead of the image</td></tr></tbody></table></div></article><article id="channels" data-search="channels  services of a bouquet with their current and next event. only in  /api/ .  `id` `stype`"><h3><a href="#channels">channels</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/channels</code></li></ul><p>Services of a bouquet with their current and next event. Only in <code>/api/</code>.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td></td><td>service reference of the bouquet, all services without it</td></tr><tr><td><code>stype</code></td><td></td><td><code>tv</code> (default) or <code>radio</code></td></tr></tbody></table></div></article><article id="servicelistreload" data-search="servicelistreload  reload service lists.  `mode`"><h3><a href="#servicelistreload">servicelistreload</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/servicelistreload</code></li><li><span class="format">XML</span><code>/web/servicelistreload</code></li></ul><p>Reload service lists.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>mode</code></td><td>yes</td><td><code>0</code> lamedb and bouquets, <code>1</code> lamedb, <code>2</code> bouquets, <code>3</code> transponders, <code>4</code> parental control lists</td></tr></tbody></table></div><details><summary>XML example</summary><pre><code>&lt;<b>e2simplexmlresult</b>&gt;
+    &lt;<b>e2state</b>&gt;True&lt;/<b>e2state</b>&gt;
+    &lt;<b>e2statetext</b>&gt;reloaded both&lt;/<b>e2statetext</b>&gt;
+&lt;/<b>e2simplexmlresult</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"message"</b>: <i>"reloaded both"</i>,
+    <b>"result"</b>: <em>true</em>
+}</code></pre></details></article></section><section><h2 id="epg">EPG</h2><article id="epgbouquet" data-search="epgbouquet  one event for each service of a bouquet, by default the current one.  `bref` `time` `endtime`"><h3><a href="#epgbouquet">epgbouquet</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/epgbouquet</code></li><li><span class="format">XML</span><code>/web/epgbouquet</code></li></ul><p>One event for each service of a bouquet, by default the current one.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>bRef</code></td><td>yes</td><td>service reference of the bouquet</td></tr><tr><td><code>time</code></td><td></td><td>Unix timestamp, returns the events at this time</td></tr><tr><td><code>endTime</code></td><td></td><td>minutes after <code>time</code>, for example <code>1440</code> for one day</td></tr></tbody></table></div><details><summary>XML example</summary><pre><code>&lt;<b>e2eventlist</b>&gt;
+	&lt;<b>e2event</b>&gt;
+		&lt;<b>e2eventid</b>&gt;54307&lt;/<b>e2eventid</b>&gt;
+		&lt;<b>e2eventstart</b>&gt;1476281700&lt;/<b>e2eventstart</b>&gt;
+		&lt;<b>e2eventduration</b>&gt;2700&lt;/<b>e2eventduration</b>&gt;
+		&lt;<b>e2eventcurrenttime</b>&gt;1476282186&lt;/<b>e2eventcurrenttime</b>&gt;
+		&lt;<b>e2eventtitle</b>&gt;Lecker aufs Land - Eine kulinarische Reise (4/6)&lt;/<b>e2eventtitle</b>&gt;
+		&lt;<b>e2eventdescription</b>&gt;nach Hohenlohe zu Carmen Mack&lt;/<b>e2eventdescription</b>&gt;
+		&lt;<b>e2eventdescriptionextended</b>&gt;Carmen Mack ist auf dem elterlichen Hof groß geworden. Doch die Landwirtschaft im hohenlohischen Weikersholz zu übernehmen, kam ihr zunächst nicht in den Sinn. Sie machte eine Ausbildung zur pharmazeutisch-technischen Assistentin und wollte ihren eigenen Weg gehen. Doch mit ihrem Mann Michael, der als Speditionskaufmann arbeitete,  fasste sie sich ein Herz und führte den Betrieb, den Carmens Großvater gegründet hat, weiter. Diesen Schritt haben beide nicht bereut. Michael schulte zum Landwirtschaftsmeister um und die beiden bekamen vier Kinder.Produziert in HD&lt;/<b>e2eventdescriptionextended</b>&gt;
+		&lt;<b>e2eventservicereference</b>&gt;1:0:19:283D:3FB:1:C00000:0:0:0:&lt;/<b>e2eventservicereference</b>&gt;
+		&lt;<b>e2eventservicename</b>&gt;Das Erste HD&lt;/<b>e2eventservicename</b>&gt;
+	&lt;/<b>e2event</b>&gt;
+	&lt;<b>e2event</b>&gt;
+		&lt;<b>e2eventid</b>&gt;16443&lt;/<b>e2eventid</b>&gt;
+		&lt;<b>e2eventstart</b>&gt;1476281400&lt;/<b>e2eventstart</b>&gt;
+		&lt;<b>e2eventduration</b>&gt;3000&lt;/<b>e2eventduration</b>&gt;
+		&lt;<b>e2eventcurrenttime</b>&gt;1476282186&lt;/<b>e2eventcurrenttime</b>&gt;
+		&lt;<b>e2eventtitle</b>&gt;SOKO Kitzbühel&lt;/<b>e2eventtitle</b>&gt;
+		&lt;<b>e2eventdescription</b>&gt;Die letzte Seilbahn&lt;/<b>e2eventdescription</b>&gt;
+		&lt;<b>e2eventdescriptionextended</b>&gt;Krimiserie, Österreich 2002Während einer Party wird eine Frau ermordet. Andreas ist vor Ort, hat in der Band seines besten Freundes Charly als Gitarrist ausgeholfen. Ausgerechnet Charly gerät unter Tatverdacht.Dazu kommt, dass die Mordwaffe als Andreas' Dienstpistole identifiziert wird. Für den jungen Kitzbüheler Kriminalisten und seine Kollegin Karin eine überaus heikle und sehr emotionsgeladene Situation.Darsteller:Karin Kofler - Kristina SprengerAndreas Blitz - Hans SiglGräfin Schönberg - Andrea L'ArrongeHannes Kofler - Heinz MarecekEva - Eva Maria MaroldKroisleitner - Ferry ÖllingerDr. Silvia Pfaundler - Anja StöhrWolfgang Zykan - Martin GruberUte Beck - Edita MalovicCharly Heinrich - Matthias KahlerJudith Gruber - Katharina QuastIrene Thaler - Pia BareschAnselm Müller - Gunther Gillianund andereRegie: Stefan KlischBuch/Autor: Martin AmbroschKamera: Christoph ChasséeMusik: Gerd SchullerHD-ProduktionAltersfreigabe: 6&lt;/<b>e2eventdescriptionextended</b>&gt;
+		&lt;<b>e2eventservicereference</b>&gt;1:0:19:2B66:3F3:1:C00000:0:0:0:&lt;/<b>e2eventservicereference</b>&gt;
+		&lt;<b>e2eventservicename</b>&gt;ZDF HD&lt;/<b>e2eventservicename</b>&gt;
+	&lt;/<b>e2event</b>&gt;
+	&lt;!-- ... --&gt;
+&lt;/<b>e2eventlist</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"events"</b>: [
+        {
+            <b>"sname"</b>: <i>"Das Erste HD"</i>,
+            <b>"title"</b>: <i>"Lecker aufs Land - Eine kulinarische Reise (4\/6)"</i>,
+            <b>"begin_timestamp"</b>: <em>1476281700</em>,
+            <b>"now_timestamp"</b>: <em>1476282301</em>,
+            <b>"sref"</b>: <i>"1:0:19:283D:3FB:1:C00000:0:0:0:"</i>,
+            <b>"id"</b>: <em>54307</em>,
+            <b>"duration_sec"</b>: <em>2700</em>,
+            <b>"shortdesc"</b>: <i>"nach Hohenlohe zu Carmen Mack"</i>,
+            <b>"longdesc"</b>: <i>"Carmen Mack ist auf dem elterlichen Hof gro\u00df geworden. Doch die Landwirtschaft im hohenlohischen Weikersholz zu \u00fcbernehmen, kam ihr zun\u00e4chst nicht in den Sinn. Sie machte eine Ausbildung zur pharmazeutisch-technischen Assistentin und wollte ihren eigenen Weg gehen. Doch mit ihrem Mann Michael, der als Speditionskaufmann arbeitete,  fasste sie sich ein Herz und f\u00fchrte den Betrieb, den Carmens Gro\u00dfvater gegr\u00fcndet hat, weiter. Diesen Schritt haben beide nicht bereut. Michael schulte zum Landwirtschaftsmeister um und die beiden bekamen vier Kinder.\u008aProduziert in HD"</i>
+        },
+        {
+            <b>"sname"</b>: <i>"ZDF HD"</i>,
+            <b>"title"</b>: <i>"SOKO Kitzb\u00fchel"</i>,
+            <b>"begin_timestamp"</b>: <em>1476281400</em>,
+            <b>"now_timestamp"</b>: <em>1476282301</em>,
+            <b>"sref"</b>: <i>"1:0:19:2B66:3F3:1:C00000:0:0:0:"</i>,
+            <b>"id"</b>: <em>16443</em>,
+            <b>"duration_sec"</b>: <em>3000</em>,
+            <b>"shortdesc"</b>: <i>"Die letzte Seilbahn"</i>,
+            <b>"longdesc"</b>: <i>"Krimiserie, \u00d6sterreich 2002\u008aW\u00e4hrend einer Party wird eine Frau ermordet. Andreas ist vor Ort, hat in der Band seines besten Freundes Charly als Gitarrist ausgeholfen. Ausgerechnet Charly ger\u00e4t unter Tatverdacht.\u008aDazu kommt, dass die Mordwaffe als Andreas' Dienstpistole identifiziert wird. F\u00fcr den jungen Kitzb\u00fcheler Kriminalisten und seine Kollegin Karin eine \u00fcberaus heikle und sehr emotionsgeladene Situation.\u008aDarsteller:\u008aKarin Kofler - Kristina Sprenger\u008aAndreas Blitz - Hans Sigl\u008aGr\u00e4fin Sch\u00f6nberg - Andrea L'Arronge\u008aHannes Kofler - Heinz Marecek\u008aEva - Eva Maria Marold\u008aKroisleitner - Ferry \u00d6llinger\u008aDr. Silvia Pfaundler - Anja St\u00f6hr\u008aWolfgang Zykan - Martin Gruber\u008aUte Beck - Edita Malovic\u008aCharly Heinrich - Matthias Kahler\u008aJudith Gruber - Katharina Quast\u008aIrene Thaler - Pia Baresch\u008aAnselm M\u00fcller - Gunther Gillian\u008aund andere\u008aRegie: Stefan Klisch\u008aBuch\/Autor: Martin Ambrosch\u008aKamera: Christoph Chass\u00e9e\u008aMusik: Gerd Schuller\u008aHD-Produktion\u008aAltersfreigabe: 6"</i>
+        },
+        /* ... */
+    ],
+    <b>"result"</b>: <em>true</em>
+}</code></pre></details></article><article id="epgmulti" data-search="epgmulti  like  epgbouquet , but with all events in the time range.  `bref` `time` `endtime`"><h3><a href="#epgmulti">epgmulti</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/epgmulti</code></li><li><span class="format">XML</span><code>/web/epgmulti</code></li></ul><p>Like <code>epgbouquet</code>, but with all events in the time range.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>bRef</code></td><td>yes</td><td>service reference of the bouquet</td></tr><tr><td><code>time</code></td><td></td><td>Unix timestamp of the first events</td></tr><tr><td><code>endTime</code></td><td></td><td>minutes after <code>time</code>, for example <code>1440</code> for one day</td></tr></tbody></table></div></article><article id="epgmultigz" data-search="epgmultigz  like  epgmulti , for old clients.  `bref` `time` `endtime`"><h3><a href="#epgmultigz">epgmultigz</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/epgmultigz</code></li></ul><p>Like <code>epgmulti</code>, for old clients.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>bRef</code></td><td>yes</td><td>service reference of the bouquet</td></tr><tr><td><code>time</code></td><td></td><td>see <code>epgmulti</code></td></tr><tr><td><code>endTime</code></td><td></td><td>see <code>epgmulti</code></td></tr></tbody></table></div></article><article id="epgxmltv" data-search="epgxmltv  epg of a bouquet in xmltv format.  `bref` `lang` `time` `endtime`"><h3><a href="#epgxmltv">epgxmltv</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/epgxmltv</code></li><li><span class="format">XML</span><code>/web/epgxmltv</code></li></ul><p>EPG of a bouquet in XMLTV format.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>bRef</code></td><td>yes</td><td>service reference of the bouquet</td></tr><tr><td><code>lang</code></td><td>yes</td><td>language of the EPG, for example <code>en</code></td></tr><tr><td><code>time</code></td><td></td><td>see <code>epgmulti</code></td></tr><tr><td><code>endTime</code></td><td></td><td>see <code>epgmulti</code></td></tr></tbody></table></div></article><article id="epgnow" data-search="epgnow  current events of a bouquet.  `bref` `showisplayable` `showstreamrelay`"><h3><a href="#epgnow">epgnow</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/epgnow</code></li><li><span class="format">XML</span><code>/web/epgnow</code></li></ul><p>Current events of a bouquet.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>bRef</code></td><td>yes</td><td>service reference of the bouquet</td></tr><tr><td><code>showIsPlayable</code></td><td></td><td>if set, tell for each service if it can be played now</td></tr><tr><td><code>showstreamrelay</code></td><td></td><td><code>1</code> marks services that use the stream relay</td></tr></tbody></table></div></article><article id="epgnext" data-search="epgnext  next events of a bouquet.  `bref` `showisplayable` `showstreamrelay`"><h3><a href="#epgnext">epgnext</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/epgnext</code></li><li><span class="format">XML</span><code>/web/epgnext</code></li></ul><p>Next events of a bouquet.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>bRef</code></td><td>yes</td><td>service reference of the bouquet</td></tr><tr><td><code>showIsPlayable</code></td><td></td><td>if set, tell for each service if it can be played now</td></tr><tr><td><code>showstreamrelay</code></td><td></td><td><code>1</code> marks services that use the stream relay</td></tr></tbody></table></div></article><article id="epgnownext" data-search="epgnownext  current and next events of a bouquet. the json answer also has information about the running service.  `bref` `showisplayable` `showstreamrelay`"><h3><a href="#epgnownext">epgnownext</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/epgnownext</code></li><li><span class="format">XML</span><code>/web/epgnownext</code></li></ul><p>Current and next events of a bouquet. The JSON answer also has information about the running service.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>bRef</code></td><td>yes</td><td>service reference of the bouquet</td></tr><tr><td><code>showIsPlayable</code></td><td></td><td>if set, tell for each service if it can be played now</td></tr><tr><td><code>showstreamrelay</code></td><td></td><td><code>1</code> marks services that use the stream relay</td></tr></tbody></table></div><details><summary>JSON example</summary><pre><code>    <b>"info"</b>: {
+        <b>"onid"</b>: <em>133</em>,
+        <b>"txtpid"</b>: <em>32</em>,
+        <b>"pmtpid"</b>: <em>97</em>,
+        <b>"name"</b>: <i>"NatGeo HD"</i>,
+        <b>"tsid"</b>: <em>13</em>,
+        <b>"pcrpid"</b>: <em>511</em>,
+        <b>"sid"</b>: <em>112</em>,
+        <b>"namespace"</b>: <em>12582912</em>,
+        <b>"height"</b>: <em>1080</em>,
+        <b>"apid"</b>: <em>515</em>,
+        <b>"width"</b>: <em>1920</em>,
+        <b>"result"</b>: <em>true</em>,
+        <b>"aspect"</b>: <em>3</em>,
+        <b>"provider"</b>: <i>"SKY"</i>,
+        <b>"ref"</b>: <i>"1:0:19:70:D:85:C00000:0:0:0:"</i>,
+        <b>"vpid"</b>: <em>511</em>,
+        <b>"iswidescreen"</b>: <em>true</em>
+    },
+    <b>"events"</b>: [
+    /* ... like before */
+    ],
+    <b>"return"</b>: <em>true</em>
+}</code></pre></details></article><article id="epgmultichannelnownext" data-search="epgmultichannelnownext  current and next events of several services, as text.  `srefs`"><h3><a href="#epgmultichannelnownext">epgmultichannelnownext</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/epgmultichannelnownext</code></li></ul><p>Current and next events of several services, as text.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRefs</code></td><td>yes</td><td>service references, separated by commas</td></tr></tbody></table></div></article><article id="epgsearch" data-search="epgsearch  search events by title. with  eventid  and  sref  it returns one event.  `search` `endtime` `full` `eventid` `sref` `sref`"><h3><a href="#epgsearch">epgsearch</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/epgsearch</code></li><li><span class="format">XML</span><code>/web/epgsearch</code></li></ul><p>Search events by title. With <code>eventid</code> and <code>sRef</code> it returns one event.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>search</code></td><td></td><td>text to search for, required without <code>eventid</code></td></tr><tr><td><code>endtime</code></td><td></td><td>currently ignored</td></tr><tr><td><code>full</code></td><td></td><td>if set, also search in the descriptions</td></tr><tr><td><code>eventid</code></td><td></td><td>event ID</td></tr><tr><td><code>sRef</code></td><td></td><td>service reference, required with <code>eventid</code></td></tr><tr><td><code>sref</code></td><td></td><td>same as <code>sRef</code></td></tr></tbody></table></div></article><article id="epgsearchrss" data-search="epgsearchrss  search events by title, as rss feed.  `search`"><h3><a href="#epgsearchrss">epgsearchrss</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/epgsearchrss</code></li><li><span class="format">RSS</span><code>/web/epgsearchrss</code></li></ul><p>Search events by title, as RSS feed.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>search</code></td><td>yes</td><td>text to search for</td></tr></tbody></table></div></article><article id="epgservice" data-search="epgservice  events of a service.  `sref` `time` `endtime`"><h3><a href="#epgservice">epgservice</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/epgservice</code></li><li><span class="format">XML</span><code>/web/epgservice</code></li></ul><p>Events of a service.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td>yes</td><td>service reference</td></tr><tr><td><code>time</code></td><td></td><td>Unix timestamp of the first event</td></tr><tr><td><code>endTime</code></td><td></td><td>minutes after <code>time</code></td></tr></tbody></table></div></article><article id="epgservicenow" data-search="epgservicenow  current event of a service.  `sref`"><h3><a href="#epgservicenow">epgservicenow</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/epgservicenow</code></li><li><span class="format">XML</span><code>/web/epgservicenow</code></li></ul><p>Current event of a service.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td>yes</td><td>service reference</td></tr></tbody></table></div></article><article id="epgservicenext" data-search="epgservicenext  next event of a service.  `sref`"><h3><a href="#epgservicenext">epgservicenext</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/epgservicenext</code></li><li><span class="format">XML</span><code>/web/epgservicenext</code></li></ul><p>Next event of a service.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td>yes</td><td>service reference</td></tr></tbody></table></div></article><article id="epgservicenownext" data-search="epgservicenownext  current and next event of a service.  `sref`"><h3><a href="#epgservicenownext">epgservicenownext</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/epgservicenownext</code></li></ul><p>Current and next event of a service.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td>yes</td><td>service reference</td></tr></tbody></table></div></article><article id="epgsimilar" data-search="epgsimilar  events similar to the given one.  `sref` `eventid`"><h3><a href="#epgsimilar">epgsimilar</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/epgsimilar</code></li><li><span class="format">XML</span><code>/web/epgsimilar</code></li></ul><p>Events similar to the given one.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td>yes</td><td>service reference</td></tr><tr><td><code>eventid</code></td><td>yes</td><td>event ID</td></tr></tbody></table></div></article><article id="event" data-search="event  one event with all details. only as json.  `sref` `sref` `idev`"><h3><a href="#event">event</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/event</code></li></ul><p>One event with all details. Only as JSON.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td>yes</td><td>service reference</td></tr><tr><td><code>sref</code></td><td></td><td>same as <code>sRef</code></td></tr><tr><td><code>idev</code></td><td>yes</td><td>event ID</td></tr></tbody></table></div><details><summary>JSON example</summary><pre><code>{
+    <b>"event"</b>: {
+        <b>"begin"</b>: <em>1477605300</em>,
+        <b>"recording_margin_after"</b>: <em>5</em>,
+        <b>"end"</b>: <i>"00:35"</i>,
+        <b>"title"</b>: <i>"ZDFzeit"</i>,
+        <b>"begin_str"</b>: <i>"23:55"</i>,
+        <b>"sref"</b>: <i>"1:0:19:2BA2:3F2:1:C00000:0:0:0:"</i>,
+        <b>"longdesc"</b>: <i>"Dokumentation, Deutschland 2016\u008aMcDonald's ist der unangefochtene Marktf\u00fchrer auf dem deutschen Fastfood-Markt. Doch es kriselt: In welchen Bereichen ist der Platzhirsch noch super, und wo leistet er sich Schw\u00e4chen?\u008aNordsee verspricht frischen Fisch, KFC puren H\u00fchnchengeschmack, die meisten Filialen hat seit Kurzem Subway - und dann ist da noch Burger King, der angeschlagene Mitbewerber, der sich neu positionieren will. Wer schl\u00e4gt McDonald's? Das Fastfood-Duell.\u008aBuch\/Autor: Kathrin Dapper\u008aKamera: Andr\u00e9 G\u00f6tzmann, Bj\u00f6rn Schneider, Arun H\u00fcttemann\u008aHD-Produktion\u008aAltersfreigabe: 6"</i>,
+        <b>"shortdesc"</b>: <i>"Wer schl\u00e4gt McDonald's? - Das gro\u00dfe Fastfood-Duell mit Nelson M\u00fcller"</i>,
+        <b>"recording_margin_before"</b>: <em>5</em>,
+        <b>"duration"</b>: <em>2400</em>,
+        <b>"id"</b>: <em>22658</em>,
+        <b>"channel"</b>: <i>"ZDFinfo HD"</i>
+    }
+}</code></pre></details></article><article id="getcurrent" data-search="getcurrent  running service or movie with the current and next event.  "><h3><a href="#getcurrent">getcurrent</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/getcurrent</code></li><li><span class="format">XML</span><code>/web/getcurrent</code></li></ul><p>Running service or movie with the current and next event.</p></article><article id="saveepg" data-search="saveepg  save the epg cache to disk.  "><h3><a href="#saveepg">saveepg</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/saveepg</code></li><li><span class="format">XML</span><code>/web/saveepg</code></li></ul><p>Save the EPG cache to disk.</p></article><article id="loadepg" data-search="loadepg  load the epg cache from disk.  "><h3><a href="#loadepg">loadepg</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/loadepg</code></li><li><span class="format">XML</span><code>/web/loadepg</code></li></ul><p>Load the EPG cache from disk.</p></article></section><section><h2 id="control">Control</h2><article id="zap" data-search="zap  switch to a service.  `sref` `title`"><h3><a href="#zap">zap</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/zap</code></li><li><span class="format">XML</span><code>/web/zap</code></li></ul><p>Switch to a service.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td>yes</td><td>service reference</td></tr><tr><td><code>title</code></td><td></td><td>name in the answer, default is the service reference</td></tr></tbody></table></div><details><summary>XML example</summary><pre><code>&lt;<b>e2simplexmlresult</b>&gt;
+	&lt;<b>e2state</b>&gt;True&lt;/<b>e2state</b>&gt;
+	&lt;<b>e2statetext</b>&gt;Active service is now '1:0:1:6F47:445:1:C00000:0:0:0:'&lt;/<b>e2statetext</b>&gt;
+&lt;/<b>e2simplexmlresult</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"message"</b>: <i>"Active service is now '1:0:1:6F47:445:1:C00000:0:0:0:'"</i>,
+    <b>"result"</b>: <em>true</em>
+}</code></pre></details></article><article id="remotecontrol" data-search="remotecontrol  press a key of the remote control, or enter text.  `command` `type` `rcu` `text`"><h3><a href="#remotecontrol">remotecontrol</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/remotecontrol</code></li><li><span class="format">XML</span><code>/web/remotecontrol</code></li></ul><p>Press a key of the remote control, or enter text.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>command</code></td><td>yes</td><td>key code, not needed with <code>text</code></td></tr><tr><td><code>type</code></td><td></td><td><code>long</code> for a long key press, <code>ascii</code> for a character</td></tr><tr><td><code>rcu</code></td><td></td><td><code>standard</code>, <code>advanced</code> or <code>keyboard</code></td></tr><tr><td><code>text</code></td><td></td><td>text to enter</td></tr></tbody></table></div><details><summary>XML example</summary><pre><code>&lt;<b>e2remotecontrol</b>&gt;
+	&lt;<b>e2result</b>&gt;True&lt;/<b>e2result</b>&gt;
+	&lt;<b>e2resulttext</b>&gt;RC command '11' has been issued&lt;/<b>e2resulttext</b>&gt;
+&lt;/<b>e2remotecontrol</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"message"</b>: <i>"RC command '11' has been issued"</i>,
+    <b>"result"</b>: <em>true</em>
+}</code></pre></details></article><article id="powerstate" data-search="powerstate  get or change the power state.  `newstate` `shift`"><h3><a href="#powerstate">powerstate</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/powerstate</code></li><li><span class="format">XML</span><code>/web/powerstate</code></li></ul><p>Get or change the power state.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>newstate</code></td><td></td><td><code>0</code> toggle standby, <code>1</code> deep standby, <code>2</code> reboot, <code>3</code> restart enigma2, <code>4</code> wake up, <code>5</code> standby</td></tr><tr><td><code>shift</code></td><td></td><td>if set, wake up without switching on the TV, see <code>set_powerup_without_waking_tv</code></td></tr></tbody></table></div><details><summary>XML example</summary><pre><code>&lt;<b>e2powerstate</b>&gt;
+	&lt;<b>e2instandby</b>&gt;
+		false
+	&lt;/<b>e2instandby</b>&gt;
+&lt;/<b>e2powerstate</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"instandby"</b>: <em>false</em>,
+    <b>"result"</b>: <em>true</em>
+}</code></pre></details></article><article id="supports_powerup_without_waking_tv" data-search="supports_powerup_without_waking_tv  returns  true  if the image can wake up without switching on the tv. only as json.  "><h3><a href="#supports_powerup_without_waking_tv">supports_powerup_without_waking_tv</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/supports_powerup_without_waking_tv</code></li></ul><p>Returns <code>true</code> if the image can wake up without switching on the TV. Only as JSON.</p></article><article id="set_powerup_without_waking_tv" data-search="set_powerup_without_waking_tv  the next wake up does not switch on the tv by hdmi-cec. only as json.  "><h3><a href="#set_powerup_without_waking_tv">set_powerup_without_waking_tv</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/set_powerup_without_waking_tv</code></li></ul><p>The next wake up does not switch on the TV by HDMI-CEC. Only as JSON.</p></article><article id="vol" data-search="vol  get or change the volume.  `set`"><h3><a href="#vol">vol</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/vol</code></li><li><span class="format">XML</span><code>/web/vol</code></li></ul><p>Get or change the volume.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>set</code></td><td></td><td><code>state</code> (default), <code>up</code>, <code>down</code>, <code>mute</code> (toggle) or <code>set</code> with a number, for example <code>set90</code></td></tr></tbody></table></div><details><summary>XML example</summary><pre><code>&lt;<b>e2volume</b>&gt;
+	&lt;<b>e2result</b>&gt;True&lt;/<b>e2result</b>&gt;
+	&lt;<b>e2resulttext</b>&gt;Status&lt;/<b>e2resulttext</b>&gt;
+	&lt;<b>e2current</b>&gt;90&lt;/<b>e2current</b>&gt;
+	&lt;<b>e2ismuted</b>&gt;False&lt;/<b>e2ismuted</b>&gt;
+&lt;/<b>e2volume</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"current"</b>: <em>90</em>,
+    <b>"message"</b>: <i>"Status"</i>,
+    <b>"result"</b>: <em>true</em>,
+    <b>"ismute"</b>: <em>false</em>
+}</code></pre></details></article><article id="getaudiotracks" data-search="getaudiotracks  audio tracks of the running service.  "><h3><a href="#getaudiotracks">getaudiotracks</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/getaudiotracks</code></li><li><span class="format">XML</span><code>/web/getaudiotracks</code></li></ul><p>Audio tracks of the running service.</p><details><summary>XML example</summary><pre><code>&lt;<b>e2audiotracklist</b>&gt;
+		&lt;<b>e2audiotrack</b>&gt;
+			&lt;<b>e2audiotrackdescription</b>&gt;MPEG (stereo)&lt;/<b>e2audiotrackdescription</b>&gt;
+			&lt;<b>e2audiotrackid</b>&gt;0&lt;/<b>e2audiotrackid</b>&gt;
+			&lt;<b>e2audiotrackpid</b>&gt;5402&lt;/<b>e2audiotrackpid</b>&gt;
+			&lt;<b>e2audiotrackactive</b>&gt;False&lt;/<b>e2audiotrackactive</b>&gt;
+		&lt;/<b>e2audiotrack</b>&gt;
+		&lt;<b>e2audiotrack</b>&gt;
+			&lt;<b>e2audiotrackdescription</b>&gt;Dolby Digital (Dolby Digital 2.0)&lt;/<b>e2audiotrackdescription</b>&gt;
+			&lt;<b>e2audiotrackid</b>&gt;1&lt;/<b>e2audiotrackid</b>&gt;
+			&lt;<b>e2audiotrackpid</b>&gt;5406&lt;/<b>e2audiotrackpid</b>&gt;
+			&lt;<b>e2audiotrackactive</b>&gt;True&lt;/<b>e2audiotrackactive</b>&gt;
+		&lt;/<b>e2audiotrack</b>&gt;
+&lt;/<b>e2audiotracklist</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"tracklist"</b>: [
+        {
+            <b>"active"</b>: <em>false</em>,
+            <b>"index"</b>: <em>0</em>,
+            <b>"pid"</b>: <em>5402</em>,
+            <b>"description"</b>: <i>"MPEG (stereo)"</i>
+        },
+        {
+            <b>"active"</b>: <em>true</em>,
+            <b>"index"</b>: <em>1</em>,
+            <b>"pid"</b>: <em>5406</em>,
+            <b>"description"</b>: <i>"Dolby Digital (Dolby Digital 2.0)"</i>
+        }
+    ],
+    <b>"result"</b>: <em>true</em>
+}</code></pre></details></article><article id="selectaudiotrack" data-search="selectaudiotrack  select an audio track.  `id`"><h3><a href="#selectaudiotrack">selectaudiotrack</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/selectaudiotrack</code></li><li><span class="format">XML</span><code>/web/selectaudiotrack</code></li></ul><p>Select an audio track.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td>yes</td><td>index of the track, see <code>getaudiotracks</code></td></tr></tbody></table></div><details><summary>XML example</summary><pre><code>&lt;<b>e2result</b>&gt;
+	Success
+&lt;/<b>e2result</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"result"</b>: <em>true</em>
+}</code></pre></details></article><article id="getsubtitles" data-search="getsubtitles  subtitles of the running service.  "><h3><a href="#getsubtitles">getsubtitles</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/getsubtitles</code></li></ul><p>Subtitles of the running service.</p><details><summary>JSON example</summary><pre><code>{
+    <b>"subtitlelist"</b>: [],
+    <b>"result"</b>: <em>false</em>
+}</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"subtitlelist"</b>: [
+        {
+            <b>"lang"</b>: <i>"deu"</i>,
+            <b>"pid"</b>: <em>5105</em>,
+            <b>"page_nr"</b>: <em>1</em>,
+            <b>"type"</b>: <em>0</em>,
+            <b>"mag_nr"</b>: <em>1</em>
+        },
+        {
+            <b>"lang"</b>: <i>"und"</i>,
+            <b>"pid"</b>: <em>5104</em>,
+            <b>"page_nr"</b>: <em>80</em>,
+            <b>"type"</b>: <em>1</em>,
+            <b>"mag_nr"</b>: <em>1</em>
+        },
+        {
+            <b>"lang"</b>: <i>"und"</i>,
+            <b>"pid"</b>: <em>5104</em>,
+            <b>"page_nr"</b>: <em>153</em>,
+            <b>"type"</b>: <em>1</em>,
+            <b>"mag_nr"</b>: <em>7</em>
+        }
+    ],
+    <b>"result"</b>: <em>true</em>
+}</code></pre></details></article><article id="getpid" data-search="getpid  pids of the running service.  /web/getpid  returns a stream address as text.  "><h3><a href="#getpid">getpid</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/getpid</code></li></ul><p>PIDs of the running service. <code>/web/getpid</code> returns a stream address as text.</p><details><summary>JSON example</summary><pre><code>{
+    <b>"apid"</b>: <i>"203"</i>,
+    <b>"host"</b>: <i>"vusolo4k"</i>,
+    <b>"ppid"</b>: <i>"61"</i>,
+    <b>"vpid"</b>: <i>"1ff"</i>
+}</code></pre></details></article><article id="message" data-search="message  show a message on the tv.  `text` `type` `timeout`"><h3><a href="#message">message</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/message</code></li><li><span class="format">XML</span><code>/web/message</code></li></ul><p>Show a message on the TV.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>text</code></td><td>yes</td><td>text of the message</td></tr><tr><td><code>type</code></td><td>yes</td><td><code>0</code> question (yes or no), <code>1</code> info, <code>2</code> warning, <code>3</code> error</td></tr><tr><td><code>timeout</code></td><td></td><td>seconds until the message is closed, default <code>-1</code> never</td></tr></tbody></table></div><details><summary>XML example</summary><pre><code>&lt;<b>e2simplexmlresult</b>&gt;
+    &lt;<b>e2state</b>&gt;True&lt;/<b>e2state</b>&gt;
+    &lt;<b>e2statetext</b>&gt;Nachricht erfolgreich verschickt!&lt;/<b>e2statetext</b>&gt;
+&lt;/<b>e2simplexmlresult</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"message"</b>: <i>"Nachricht erfolgreich verschickt!"</i>,
+    <b>"result"</b>: <em>true</em>
+}</code></pre></details></article><article id="messageanswer" data-search="messageanswer  answer to the last question, or the default answer if nobody answered.  "><h3><a href="#messageanswer">messageanswer</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/messageanswer</code></li><li><span class="format">XML</span><code>/web/messageanswer</code></li></ul><p>Answer to the last question, or the default answer if nobody answered.</p><details><summary>XML example</summary><pre><code>&lt;<b>e2simplexmlresult</b>&gt;
+    &lt;<b>e2state</b>&gt;True&lt;/<b>e2state</b>&gt;
+    &lt;<b>e2statetext</b>&gt;Antwort lautet JA!&lt;/<b>e2statetext</b>&gt;
+&lt;/<b>e2simplexmlresult</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"message"</b>: <i>"Antwort lautet JA!"</i>,
+    <b>"result"</b>: <em>true</em>
+}</code></pre></details></article></section><section><h2 id="timers">Timers</h2><article id="timerlist" data-search="timerlist  all timers.  "><h3><a href="#timerlist">timerlist</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/timerlist</code></li><li><span class="format">XML</span><code>/web/timerlist</code></li></ul><p>All timers.</p><details><summary>XML example</summary><pre><code>&lt;<b>e2timerlist</b>&gt;
+	&lt;<b>e2timer</b>&gt;
+		&lt;<b>e2servicereference</b>&gt;1:0:19:EF74:3F9:1:C00000:0:0:0:&lt;/<b>e2servicereference</b>&gt;
+		&lt;<b>e2servicename</b>&gt;SAT.1 HD&lt;/<b>e2servicename</b>&gt;
+		&lt;<b>e2eit</b>&gt;39350&lt;/<b>e2eit</b>&gt;
+		&lt;<b>e2name</b>&gt;Navy CIS: L.A.&lt;/<b>e2name</b>&gt;
+		&lt;<b>e2description</b>&gt;Kein Rauch ohne Feuer, Crime-Serie, USA 2016&lt;/<b>e2description</b>&gt;
+		&lt;<b>e2descriptionextended</b>&gt;Ein Feuerwehrmann stirbt bei einem Brand in einer Fabrik. Seine Leiche wird in einem Spezial-Container gefunden, den das Verteidigungsministerium für die Aufbewahrung brisanter Dokumente nutzt. Da ein Überwachungsvideo Fragen zum Einsatz der Retter aufwirft, schleusen sich Sam und Callen undercover bei der Feuerwehr ein. Schon bald stoßen sie auf einige Ungereimtheiten in der Truppe und haben mit Brandermittler Hackett einen ersten Verdächtigen im Visier.
+
+Regie: James Hanlon
+Drehbuch: Andrew Bartels
+Komponist: Jay Ferguson
+Kamera: Victor Hammer
+
+Darsteller:
+Chris O'Donnell (Special Agent G. Callen)
+ LL Cool J (Special Agent Sam Hanna)
+Daniela Ruah (Special Agent Kensi Blye)
+Linda Hunt (Henrietta "Hetty" Lange)
+Eric Christian Olsen (Marty Deeks)
+Barrett Foa (Eric Beale)
+Renée Felice Smith (Nell Jones)
+Miguel Ferrer (Owen Granger)
+Steven Flynn (Arson Investigator Peter Hackett)&lt;/<b>e2descriptionextended</b>&gt;
+		&lt;<b>e2disabled</b>&gt;0&lt;/<b>e2disabled</b>&gt;
+		&lt;<b>e2timebegin</b>&gt;1476644933&lt;/<b>e2timebegin</b>&gt;
+		&lt;<b>e2timeend</b>&gt;1476649083&lt;/<b>e2timeend</b>&gt;
+		&lt;<b>e2duration</b>&gt;4150&lt;/<b>e2duration</b>&gt;
+		&lt;<b>e2startprepare</b>&gt;1476644913&lt;/<b>e2startprepare</b>&gt;
+		&lt;<b>e2justplay</b>&gt;0&lt;/<b>e2justplay</b>&gt;
+		&lt;<b>e2afterevent</b>&gt;3&lt;/<b>e2afterevent</b>&gt;
+		&lt;<b>e2location</b>&gt;None&lt;/<b>e2location</b>&gt;
+		&lt;<b>e2tags</b>&gt;&lt;/<b>e2tags</b>&gt;
+		&lt;<b>e2logentries</b>&gt;[(1476254301, 15, 'record time changed, start prepare is now: Sun Oct 16 21:08:33 2016'), (1476254484, 501, '[AutoTimer] Warning, AutoTimer NCIS LA messed with a timer which might not belong to it.'), (1476254484, 501, '[AutoTimer] AutoTimer modified timer: Navy CIS: L.A. .'), (1476265663, 501, '[AutoTimer] Warning, AutoTimer NCIS LA messed with a timer which might not belong to it.'), (1476265663, 501, '[AutoTimer] AutoTimer modified timer: Navy CIS: L.A. .')]&lt;/<b>e2logentries</b>&gt;
+		&lt;<b>e2filename</b>&gt;&lt;/<b>e2filename</b>&gt;
+		&lt;<b>e2backoff</b>&gt;0&lt;/<b>e2backoff</b>&gt;
+		&lt;<b>e2nextactivation</b>&gt;&lt;/<b>e2nextactivation</b>&gt;
+		&lt;<b>e2firsttryprepare</b>&gt;True&lt;/<b>e2firsttryprepare</b>&gt;
+		&lt;<b>e2state</b>&gt;0&lt;/<b>e2state</b>&gt;
+		&lt;<b>e2repeated</b>&gt;0&lt;/<b>e2repeated</b>&gt;
+		&lt;<b>e2dontsave</b>&gt;0&lt;/<b>e2dontsave</b>&gt;
+		&lt;<b>e2cancled</b>&gt;False&lt;/<b>e2cancled</b>&gt;
+		&lt;<b>e2toggledisabled</b>&gt;1&lt;/<b>e2toggledisabled</b>&gt;
+		&lt;<b>e2toggledisabledimg</b>&gt;off&lt;/<b>e2toggledisabledimg</b>&gt;
+		&lt;<b>e2alwayszap</b>&gt;-1&lt;/<b>e2alwayszap</b>&gt;
+	&lt;/<b>e2timer</b>&gt;
+&lt;/<b>e2timerlist</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"timers"</b>: [
+        {
+            <b>"begin"</b>: <em>1476644933</em>,
+            <b>"description"</b>: <i>"Kein Rauch ohne Feuer, Crime-Serie, USA 2016"</i>,
+            <b>"tags"</b>: <i>""</i>,
+            <b>"firsttryprepare"</b>: <em>true</em>,
+            <b>"always_zap"</b>: -<em>1</em>,
+            <b>"toggledisabled"</b>: <em>1</em>,
+            <b>"dontsave"</b>: <em>0</em>,
+            <b>"backoff"</b>: <em>0</em>,
+            <b>"disabled"</b>: <em>0</em>,
+            <b>"asrefs"</b>: <i>""</i>,
+            <b>"repeated"</b>: <em>0</em>,
+            <b>"servicename"</b>: <i>"SAT.1 HD"</i>,
+            <b>"duration"</b>: <em>4150</em>,
+            <b>"dirname"</b>: <i>"None"</i>,
+            <b>"realend"</b>: <i>"16.10.2016 22:18"</i>,
+            <b>"descriptionextended"</b>: <i>"Ein Feuerwehrmann stirbt bei einem Brand in einer Fabrik. Seine Leiche wird in einem Spezial-Container gefunden, den das Verteidigungsministerium f\u00fcr die Aufbewahrung brisanter Dokumente nutzt. Da ein \u00dcberwachungsvideo Fragen zum Einsatz der Retter aufwirft, schleusen sich Sam und Callen undercover bei der Feuerwehr ein. Schon bald sto\u00dfen sie auf einige Ungereimtheiten in der Truppe und haben mit Brandermittler Hackett einen ersten Verd\u00e4chtigen im Visier.\n\nRegie: James Hanlon\nDrehbuch: Andrew Bartels\nKomponist: Jay Ferguson\nKamera: Victor Hammer\n\nDarsteller:\nChris O'Donnell (Special Agent G. Callen)\n LL Cool J (Special Agent Sam Hanna)\nDaniela Ruah (Special Agent Kensi Blye)\nLinda Hunt (Henrietta \"Hetty\" Lange)\nEric Christian Olsen (Marty Deeks)\nBarrett Foa (Eric Beale)\nRen\u00e9e Felice Smith (Nell Jones)\nMiguel Ferrer (Owen Granger)\nSteven Flynn (Arson Investigator Peter Hackett)"</i>,
+            <b>"name"</b>: <i>"Navy CIS: L.A."</i>,
+            <b>"startprepare"</b>: <em>1476644913</em>,
+            <b>"realbegin"</b>: <i>"16.10.2016 21:08"</i>,
+            <b>"end"</b>: <em>1476649083</em>,
+            <b>"eit"</b>: <em>39350</em>,
+            <b>"vpsplugin_overwrite"</b>: <em>false</em>,
+            <b>"afterevent"</b>: <em>3</em>,
+            <b>"justplay"</b>: <em>0</em>,
+            <b>"serviceref"</b>: <i>"1:0:19:EF74:3F9:1:C00000:0:0:0:"</i>,
+            <b>"filename"</b>: <em>null</em>,
+            <b>"toggledisabledimg"</b>: <i>"off"</i>,
+            <b>"state"</b>: <em>0</em>,
+            <b>"logentries"</b>: [
+                [
+                    <em>1476254301</em>,
+                    <em>15</em>,
+                    <i>"record time changed, start prepare is now: Sun Oct 16 21:08:33 2016"</i>
+                ],
+                [
+                    <em>1476254484</em>,
+                    <em>501</em>,
+                    <i>"[AutoTimer] Warning, AutoTimer NCIS LA messed with a timer which might not belong to it."</i>
+                ],
+                [
+                    <em>1476254484</em>,
+                    <em>501</em>,
+                    <i>"[AutoTimer] AutoTimer modified timer: Navy CIS: L.A. ."</i>
+                ],
+                [
+                    <em>1476265663</em>,
+                    <em>501</em>,
+                    <i>"[AutoTimer] Warning, AutoTimer NCIS LA messed with a timer which might not belong to it."</i>
+                ],
+                [
+                    <em>1476265663</em>,
+                    <em>501</em>,
+                    <i>"[AutoTimer] AutoTimer modified timer: Navy CIS: L.A. ."</i>
+                ]
+            ],
+            <b>"nextactivation"</b>: <em>null</em>,
+            <b>"vpsplugin_time"</b>: -<em>1</em>,
+            <b>"cancelled"</b>: <em>false</em>,
+            <b>"vpsplugin_enabled"</b>: <em>false</em>
+        }
+    ],
+    <b>"result"</b>: <em>true</em>,
+    <b>"locations"</b>: [
+        <i>"\/media\/hdd\/movie\/"</i>,
+        <i>"\/media\/hdd1\/"</i>
+    ]
+}</code></pre></details></article><article id="timeradd" data-search="timeradd  add a timer.  `sref` `begin` `end` `name` `disabled` `justplay` `always_zap` `pipzap` `afterevent` `dirname` `tags` `repeated` `description` `recordingtype` `marginbefore` `marginafter` `hasendtime` `allow_duplicate` `vpsplugin_enabled` `vpsplugin_overwrite` `vpsplugin_time` `vps_pbox` `returntimer` `eit`"><h3><a href="#timeradd">timeradd</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/timeradd</code></li><li><span class="format">XML</span><code>/web/timeradd</code></li></ul><p>Add a timer.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td>yes</td><td>service reference</td></tr><tr><td><code>begin</code></td><td>yes</td><td>start as Unix timestamp</td></tr><tr><td><code>end</code></td><td>yes</td><td>end as Unix timestamp</td></tr><tr><td><code>name</code></td><td>yes</td><td>name</td></tr><tr><td><code>disabled</code></td><td></td><td><code>1</code> adds the timer switched off</td></tr><tr><td><code>justplay</code></td><td></td><td><code>1</code> only zaps and does not record</td></tr><tr><td><code>always_zap</code></td><td></td><td><code>1</code> zaps and records</td></tr><tr><td><code>pipzap</code></td><td></td><td><code>1</code> zaps in picture in picture</td></tr><tr><td><code>afterevent</code></td><td></td><td><code>0</code> nothing, <code>1</code> standby, <code>2</code> deep standby, <code>3</code> auto (default)</td></tr><tr><td><code>dirname</code></td><td></td><td>full path of the movie location</td></tr><tr><td><code>tags</code></td><td></td><td>tags, separated by spaces</td></tr><tr><td><code>repeated</code></td><td></td><td>days of a repeated timer, the sum of <code>1</code> Monday, <code>2</code> Tuesday, <code>4</code> Wednesday, <code>8</code> Thursday, <code>16</code> Friday, <code>32</code> Saturday, <code>64</code> Sunday</td></tr><tr><td><code>description</code></td><td></td><td>description</td></tr><tr><td><code>recordingtype</code></td><td></td><td><code>normal</code>, <code>descrambled</code> or <code>scrambled</code></td></tr><tr><td><code>marginbefore</code></td><td></td><td>minutes to start earlier</td></tr><tr><td><code>marginafter</code></td><td></td><td>minutes to stop later</td></tr><tr><td><code>hasendtime</code></td><td></td><td><code>1</code> if a zap timer has an end time</td></tr><tr><td><code>allow_duplicate</code></td><td></td><td><code>1</code> allows a timer for the same event twice</td></tr><tr><td><code>vpsplugin_enabled</code></td><td></td><td><code>1</code> uses VPS</td></tr><tr><td><code>vpsplugin_overwrite</code></td><td></td><td><code>1</code> lets VPS control the recording</td></tr><tr><td><code>vpsplugin_time</code></td><td></td><td>VPS time as Unix timestamp</td></tr><tr><td><code>vps_pbox</code></td><td></td><td>VPS setting of Partnerbox, <code>yes</code> or <code>yes_safe</code></td></tr><tr><td><code>returntimer</code></td><td></td><td><code>1</code> adds the timer to the answer</td></tr><tr><td><code>eit</code></td><td></td><td>event ID, searched in the EPG if it is missing</td></tr></tbody></table></div></article><article id="timeraddbyeventid" data-search="timeraddbyeventid  add a timer for an event of the epg.  `sref` `eventid` `justplay` `always_zap` `pipzap` `afterevent` `dirname` `tags` `recordingtype` `marginbefore` `marginafter` `hasendtime` `allow_duplicate` `vpsplugin_enabled` `vpsplugin_overwrite` `vpsplugin_time` `vps_pbox` `returntimer`"><h3><a href="#timeraddbyeventid">timeraddbyeventid</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/timeraddbyeventid</code></li><li><span class="format">XML</span><code>/web/timeraddbyeventid</code></li></ul><p>Add a timer for an event of the EPG.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td>yes</td><td>service reference</td></tr><tr><td><code>eventid</code></td><td>yes</td><td>event ID</td></tr><tr><td><code>justplay</code></td><td></td><td><code>1</code> only zaps and does not record</td></tr><tr><td><code>always_zap</code></td><td></td><td><code>1</code> zaps and records</td></tr><tr><td><code>pipzap</code></td><td></td><td><code>1</code> zaps in picture in picture</td></tr><tr><td><code>afterevent</code></td><td></td><td><code>0</code> nothing, <code>1</code> standby, <code>2</code> deep standby, <code>3</code> auto (default)</td></tr><tr><td><code>dirname</code></td><td></td><td>full path of the movie location</td></tr><tr><td><code>tags</code></td><td></td><td>tags, separated by spaces</td></tr><tr><td><code>recordingtype</code></td><td></td><td><code>normal</code>, <code>descrambled</code> or <code>scrambled</code></td></tr><tr><td><code>marginbefore</code></td><td></td><td>minutes to start earlier</td></tr><tr><td><code>marginafter</code></td><td></td><td>minutes to stop later</td></tr><tr><td><code>hasendtime</code></td><td></td><td><code>1</code> if a zap timer has an end time</td></tr><tr><td><code>allow_duplicate</code></td><td></td><td><code>1</code> allows a timer for the same event twice</td></tr><tr><td><code>vpsplugin_enabled</code></td><td></td><td><code>1</code> uses VPS</td></tr><tr><td><code>vpsplugin_overwrite</code></td><td></td><td><code>1</code> lets VPS control the recording</td></tr><tr><td><code>vpsplugin_time</code></td><td></td><td>VPS time as Unix timestamp</td></tr><tr><td><code>vps_pbox</code></td><td></td><td>VPS setting of Partnerbox, <code>yes</code> or <code>yes_safe</code></td></tr><tr><td><code>returntimer</code></td><td></td><td><code>1</code> adds the timer to the answer</td></tr></tbody></table></div></article><article id="timerchange" data-search="timerchange  change a timer. the old values are needed to find it.  `sref` `begin` `end` `name` `channelold` `beginold` `endold` `disabled` `justplay` `always_zap` `pipzap` `afterevent` `dirname` `tags` `repeated` `description` `recordingtype` `marginbefore` `marginafter` `hasendtime` `allow_duplicate` `vpsplugin_enabled` `vpsplugin_overwrite` `vpsplugin_time` `vps_pbox` `returntimer`"><h3><a href="#timerchange">timerchange</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/timerchange</code></li><li><span class="format">XML</span><code>/web/timerchange</code></li></ul><p>Change a timer. The old values are needed to find it.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td>yes</td><td>service reference</td></tr><tr><td><code>begin</code></td><td>yes</td><td>start as Unix timestamp</td></tr><tr><td><code>end</code></td><td>yes</td><td>end as Unix timestamp</td></tr><tr><td><code>name</code></td><td>yes</td><td>name</td></tr><tr><td><code>channelOld</code></td><td>yes</td><td>old service reference</td></tr><tr><td><code>beginOld</code></td><td>yes</td><td>old start</td></tr><tr><td><code>endOld</code></td><td>yes</td><td>old end</td></tr><tr><td><code>disabled</code></td><td></td><td><code>1</code> adds the timer switched off</td></tr><tr><td><code>justplay</code></td><td></td><td><code>1</code> only zaps and does not record</td></tr><tr><td><code>always_zap</code></td><td></td><td><code>1</code> zaps and records</td></tr><tr><td><code>pipzap</code></td><td></td><td><code>1</code> zaps in picture in picture</td></tr><tr><td><code>afterevent</code></td><td></td><td><code>0</code> nothing, <code>1</code> standby, <code>2</code> deep standby, <code>3</code> auto (default)</td></tr><tr><td><code>dirname</code></td><td></td><td>full path of the movie location</td></tr><tr><td><code>tags</code></td><td></td><td>tags, separated by spaces</td></tr><tr><td><code>repeated</code></td><td></td><td>days of a repeated timer, the sum of <code>1</code> Monday, <code>2</code> Tuesday, <code>4</code> Wednesday, <code>8</code> Thursday, <code>16</code> Friday, <code>32</code> Saturday, <code>64</code> Sunday</td></tr><tr><td><code>description</code></td><td></td><td>description</td></tr><tr><td><code>recordingtype</code></td><td></td><td><code>normal</code>, <code>descrambled</code> or <code>scrambled</code></td></tr><tr><td><code>marginbefore</code></td><td></td><td>minutes to start earlier</td></tr><tr><td><code>marginafter</code></td><td></td><td>minutes to stop later</td></tr><tr><td><code>hasendtime</code></td><td></td><td><code>1</code> if a zap timer has an end time</td></tr><tr><td><code>allow_duplicate</code></td><td></td><td><code>1</code> allows a timer for the same event twice</td></tr><tr><td><code>vpsplugin_enabled</code></td><td></td><td><code>1</code> uses VPS</td></tr><tr><td><code>vpsplugin_overwrite</code></td><td></td><td><code>1</code> lets VPS control the recording</td></tr><tr><td><code>vpsplugin_time</code></td><td></td><td>VPS time as Unix timestamp</td></tr><tr><td><code>vps_pbox</code></td><td></td><td>VPS setting of Partnerbox, <code>yes</code> or <code>yes_safe</code></td></tr><tr><td><code>returntimer</code></td><td></td><td><code>1</code> adds the timer to the answer</td></tr></tbody></table></div></article><article id="timertogglestatus" data-search="timertogglestatus  switch a timer on or off.  `sref` `begin` `end`"><h3><a href="#timertogglestatus">timertogglestatus</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/timertogglestatus</code></li><li><span class="format">XML</span><code>/web/timertogglestatus</code></li></ul><p>Switch a timer on or off.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td>yes</td><td>service reference</td></tr><tr><td><code>begin</code></td><td>yes</td><td>start as Unix timestamp</td></tr><tr><td><code>end</code></td><td>yes</td><td>end as Unix timestamp</td></tr></tbody></table></div></article><article id="timerdelete" data-search="timerdelete  delete a timer.  `sref` `begin` `end` `eit`"><h3><a href="#timerdelete">timerdelete</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/timerdelete</code></li><li><span class="format">XML</span><code>/web/timerdelete</code></li></ul><p>Delete a timer.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td>yes</td><td>service reference</td></tr><tr><td><code>begin</code></td><td>yes</td><td>start as Unix timestamp</td></tr><tr><td><code>end</code></td><td>yes</td><td>end as Unix timestamp</td></tr><tr><td><code>eit</code></td><td></td><td>event ID</td></tr></tbody></table></div></article><article id="timercleanup" data-search="timercleanup  delete finished timers.  "><h3><a href="#timercleanup">timercleanup</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/timercleanup</code></li><li><span class="format">XML</span><code>/web/timercleanup</code></li></ul><p>Delete finished timers.</p></article><article id="timerlistwrite" data-search="timerlistwrite  save the timers to disk.  "><h3><a href="#timerlistwrite">timerlistwrite</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/timerlistwrite</code></li><li><span class="format">XML</span><code>/web/timerlistwrite</code></li></ul><p>Save the timers to disk.</p></article><article id="recordnow" data-search="recordnow  record the running service.  `infinite`, `undefinitely`"><h3><a href="#recordnow">recordnow</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/recordnow</code></li><li><span class="format">XML</span><code>/web/recordnow</code></li></ul><p>Record the running service.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>infinite</code>, <code>undefinitely</code></td><td></td><td>if set, record until it is stopped by the user, else until the end of the event</td></tr></tbody></table></div></article><article id="vpschannels" data-search="vpschannels  channels of the vps plugin.  "><h3><a href="#vpschannels">vpschannels</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/vpschannels</code></li></ul><p>Channels of the VPS plugin.</p></article><article id="tvbrowser" data-search="tvbrowser  add, change or delete a timer, made for the program tv-browser.  `command` `sref` `syear`, `smonth`, `sday`, `shour`, `smin` `ehour`, `emin` `name` `description` `repeated` `mo`, `tu`, `we`, `th`, `fr`, `sa`, `su`, `ms`, `mf` `disabled` `justplay` `afterevent` `dirname` `tags`"><h3><a href="#tvbrowser">tvbrowser</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/tvbrowser</code></li><li><span class="format">XML</span><code>/web/tvbrowser</code></li></ul><p>Add, change or delete a timer, made for the program TV-Browser.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>command</code></td><td>yes</td><td><code>add</code>, <code>change</code> or <code>del</code></td></tr><tr><td><code>sRef</code></td><td>yes</td><td>service reference</td></tr><tr><td><code>syear</code>, <code>smonth</code>, <code>sday</code>, <code>shour</code>, <code>smin</code></td><td>yes</td><td>start</td></tr><tr><td><code>ehour</code>, <code>emin</code></td><td>yes</td><td>end</td></tr><tr><td><code>name</code></td><td></td><td>name</td></tr><tr><td><code>description</code></td><td></td><td>description</td></tr><tr><td><code>repeated</code></td><td>yes</td><td><code>0</code>, or the days of a repeated timer</td></tr><tr><td><code>mo</code>, <code>tu</code>, <code>we</code>, <code>th</code>, <code>fr</code>, <code>sa</code>, <code>su</code>, <code>ms</code>, <code>mf</code></td><td></td><td>days of a repeated timer</td></tr><tr><td><code>disabled</code></td><td></td><td><code>1</code> adds the timer switched off</td></tr><tr><td><code>justplay</code></td><td></td><td><code>1</code> only zaps</td></tr><tr><td><code>afterevent</code></td><td></td><td>see <code>timeradd</code></td></tr><tr><td><code>dirname</code></td><td></td><td>full path of the movie location</td></tr><tr><td><code>tags</code></td><td></td><td>tags, separated by spaces</td></tr></tbody></table></div></article><article id="sleeptimer" data-search="sleeptimer  get or set the sleep timer.  `cmd` `enabled` `time` `action`"><h3><a href="#sleeptimer">sleeptimer</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/sleeptimer</code></li><li><span class="format">XML</span><code>/web/sleeptimer</code></li></ul><p>Get or set the sleep timer.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>cmd</code></td><td></td><td><code>get</code> (default) or <code>set</code></td></tr><tr><td><code>enabled</code></td><td></td><td><code>True</code> or <code>False</code>, required to set it</td></tr><tr><td><code>time</code></td><td></td><td>minutes from <code>0</code> to <code>999</code>, required to switch it on</td></tr><tr><td><code>action</code></td><td></td><td><code>standby</code> (default) or <code>shutdown</code></td></tr></tbody></table></div><details><summary>XML example</summary><pre><code>&lt;<b>e2sleeptimer</b>&gt;
+	&lt;<b>e2enabled</b>&gt;False&lt;/<b>e2enabled</b>&gt;
+	&lt;<b>e2minutes</b>&gt;30&lt;/<b>e2minutes</b>&gt;
+	&lt;<b>e2action</b>&gt;shutdown&lt;/<b>e2action</b>&gt;
+	&lt;<b>e2text</b>&gt;SleepTimer deaktiviert&lt;/<b>e2text</b>&gt;
+&lt;/<b>e2sleeptimer</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"action"</b>: <i>"shutdown"</i>,
+    <b>"minutes"</b>: <em>30</em>,
+    <b>"message"</b>: <i>"SleepTimer deaktiviert"</i>,
+    <b>"enabled"</b>: <em>false</em>
+}</code></pre></details></article><article id="powertimer" data-search="powertimer  get the power timers, or add one if any parameter is set. then all of them are required.  `start` `end` `timertype` `repeated` `afterevent` `disabled`"><h3><a href="#powertimer">powertimer</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/powertimer</code></li></ul><p>Get the power timers, or add one if any parameter is set. Then all of them are required.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>start</code></td><td></td><td>start</td></tr><tr><td><code>end</code></td><td></td><td>end</td></tr><tr><td><code>timertype</code></td><td></td><td>type of the timer, <code>0</code> to <code>8</code></td></tr><tr><td><code>repeated</code></td><td></td><td><code>1</code> repeats the timer</td></tr><tr><td><code>afterevent</code></td><td></td><td><code>0</code> to <code>4</code></td></tr><tr><td><code>disabled</code></td><td></td><td><code>1</code> adds the timer switched off</td></tr></tbody></table></div></article></section><section><h2 id="timeshift">Timeshift</h2><article id="tsstart" data-search="tsstart  start timeshift.  "><h3><a href="#tsstart">tsstart</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/tsstart</code></li></ul><p>Start timeshift.</p></article><article id="tsstop" data-search="tsstop  stop timeshift.  "><h3><a href="#tsstop">tsstop</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/tsstop</code></li></ul><p>Stop timeshift.</p></article><article id="tsstate" data-search="tsstate  state of timeshift.  "><h3><a href="#tsstate">tsstate</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/tsstate</code></li></ul><p>State of timeshift.</p></article></section><section><h2 id="movies">Movies</h2><article id="movielist" data-search="movielist  movies of a folder.  `dirname` `tag` `sort` `fields`"><h3><a href="#movielist">movielist</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/movielist</code></li><li><span class="format">XML</span><code>/web/movielist</code></li></ul><p>Movies of a folder.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>dirname</code></td><td></td><td>full path of the folder, default is the movie location</td></tr><tr><td><code>tag</code></td><td></td><td>only movies with this tag</td></tr><tr><td><code>sort</code></td><td></td><td><code>dated</code> newest first (default), <code>date</code>, <code>name</code> or <code>named</code></td></tr><tr><td><code>fields</code></td><td></td><td>only return these details: <code>pos</code>, <code>desc</code> and <code>size</code>, for a faster answer</td></tr></tbody></table></div><details><summary>XML example</summary><pre><code>&lt;<b>e2movielist</b>&gt;
+	&lt;<b>e2movie</b>&gt;
+		&lt;<b>e2servicereference</b>&gt;1:0:0:0:0:0:0:0:0:0:/media/hdd/movie/20161009 2215 - Pro7 MAXX HD - ran Football_ 5_ Spieltag NFL - Cincinnati Bengals at Dallas Cowboys.ts&lt;/<b>e2servicereference</b>&gt;
+		&lt;<b>e2title</b>&gt;ran Football: 5. Spieltag NFL - Cincinnati Bengals at Dallas Cowboys&lt;/<b>e2title</b>&gt;
+		&lt;<b>e2description</b>&gt;Sport, D 2016&lt;/<b>e2description</b>&gt;
+		&lt;<b>e2descriptionextended</b>&gt;Am fünften Spieltag der National Football League sind die Cincinnati Bengals bei den Dallas Cowboys in Texas zu Gast. Kommentiert wird die Begegnung von Florian Schmidt-Sommerfeld, der Experte im Studio ist Roman Motzkus.&lt;/<b>e2descriptionextended</b>&gt;
+		&lt;<b>e2servicename</b>&gt;Pro7 MAXX HD&lt;/<b>e2servicename</b>&gt;
+		&lt;<b>e2time</b>&gt;1476044100&lt;/<b>e2time</b>&gt;
+		&lt;<b>e2length</b>&gt;224:57&lt;/<b>e2length</b>&gt;
+		&lt;<b>e2tags</b>&gt;&lt;/<b>e2tags</b>&gt;
+		&lt;<b>e2filename</b>&gt;/media/hdd/movie/20161009 2215 - Pro7 MAXX HD - ran Football_ 5_ Spieltag NFL - Cincinnati Bengals at Dallas Cowboys.ts&lt;/<b>e2filename</b>&gt;
+		&lt;<b>e2filesize</b>&gt;17298616396&lt;/<b>e2filesize</b>&gt;
+	&lt;/<b>e2movie</b>&gt;
+	&lt;<b>e2movie</b>&gt;
+		&lt;<b>e2servicereference</b>&gt;1:0:0:0:0:0:0:0:0:0:/media/hdd/movie/20160711 1510 - SWR RP HD - Auf Schottlands Whisky-Routen.ts&lt;/<b>e2servicereference</b>&gt;
+		&lt;<b>e2title</b>&gt;Auf Schottlands Whisky-Routen&lt;/<b>e2title</b>&gt;
+		&lt;<b>e2description</b>&gt;Aus der Reihe "Länder - Menschen - Abenteuer"&lt;/<b>e2description</b>&gt;
+		&lt;<b>e2descriptionextended</b>&gt;Seit 1.000 Jahren brennt man überall in Europa geistige Getränke, Spirituosen, volkstümlich Schnaps genannt. Ob Wodka, Whisky, Obstbrand oder Absinth, Europas Essenzen und Destillate sind ein hochprozentiges Kulturerbe. In ihnen spiegeln sich Landschaft, Geschichte und Lebensart einer Region. - Whisky ist mehr als gebranntes Gerstenmalz, er ist der Stolz der Schotten. Wie die meisten Spirituosen wurde schottischer Whisky zunächst als Medizin verwendet. Heute ist er das hochprozentige Genussmittel mit dem besten Ruf weltweit und beschert den Schotten einen Exportumsatz von jährlich sechs Milliarden Euro.Produziert in HD&lt;/<b>e2descriptionextended</b>&gt;
+		&lt;<b>e2servicename</b>&gt;SWR RP HD&lt;/<b>e2servicename</b>&gt;
+		&lt;<b>e2time</b>&gt;1468242600&lt;/<b>e2time</b>&gt;
+		&lt;<b>e2length</b>&gt;54:59&lt;/<b>e2length</b>&gt;
+		&lt;<b>e2tags</b>&gt;&lt;/<b>e2tags</b>&gt;
+		&lt;<b>e2filename</b>&gt;/media/hdd/movie/20160711 1510 - SWR RP HD - Auf Schottlands Whisky-Routen.ts&lt;/<b>e2filename</b>&gt;
+		&lt;<b>e2filesize</b>&gt;5856274072&lt;/<b>e2filesize</b>&gt;
+	&lt;/<b>e2movie</b>&gt;
+	&lt;!-- ... --&gt;
+&lt;/<b>e2movielist</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"directory"</b>: <i>"\/media\/hdd\/movie\/"</i>,
+    <b>"movies"</b>: [
+        {
+            <b>"filename_stripped"</b>: <i>"20161009 2215 - Pro7 MAXX HD - ran Football_ 5_ Spieltag NFL - Cincinnati Bengals at Dallas Cowboys.ts"</i>,
+            <b>"description"</b>: <i>"Sport, D 2016"</i>,
+            <b>"tags"</b>: <i>""</i>,
+            <b>"serviceref"</b>: <i>"1:0:0:0:0:0:0:0:0:0:\/media\/hdd\/movie\/20161009 2215 - Pro7 MAXX HD - ran Football_ 5_ Spieltag NFL - Cincinnati Bengals at Dallas Cowboys.ts"</i>,
+            <b>"filename"</b>: <i>"\/media\/hdd\/movie\/20161009 2215 - Pro7 MAXX HD - ran Football_ 5_ Spieltag NFL - Cincinnati Bengals at Dallas Cowboys.ts"</i>,
+            <b>"eventname"</b>: <i>"ran Football: 5. Spieltag NFL - Cincinnati Bengals at Dallas Cowboys"</i>,
+            <b>"length"</b>: <i>"224:57"</i>,
+            <b>"servicename"</b>: <i>"Pro7 MAXX HD"</i>,
+            <b>"begintime"</b>: <i>"9.10., 22:15"</i>,
+            <b>"lastseen"</b>: <em>0</em>,
+            <b>"fullname"</b>: <i>"1:0:0:0:0:0:0:0:0:0:\/media\/hdd\/movie\/20161009 2215 - Pro7 MAXX HD - ran Football_ 5_ Spieltag NFL - Cincinnati Bengals at Dallas Cowboys.ts"</i>,
+            <b>"recordingtime"</b>: <em>1476044100</em>,
+            <b>"descriptionExtended"</b>: <i>"Am f\u00fcnften Spieltag der National Football League sind die Cincinnati Bengals bei den Dallas Cowboys in Texas zu Gast. Kommentiert wird die Begegnung von Florian Schmidt-Sommerfeld, der Experte im Studio ist Roman Motzkus."</i>,
+            <b>"filesize"</b>: <em>17298616396</em>
+        },
+        {
+            <b>"filename_stripped"</b>: <i>"20160711 1510 - SWR RP HD - Auf Schottlands Whisky-Routen.ts"</i>,
+            <b>"description"</b>: <i>"Aus der Reihe \"L\u00e4nder - Menschen - Abenteuer\""</i>,
+            <b>"tags"</b>: <i>""</i>,
+            <b>"serviceref"</b>: <i>"1:0:0:0:0:0:0:0:0:0:\/media\/hdd\/movie\/20160711 1510 - SWR RP HD - Auf Schottlands Whisky-Routen.ts"</i>,
+            <b>"filename"</b>: <i>"\/media\/hdd\/movie\/20160711 1510 - SWR RP HD - Auf Schottlands Whisky-Routen.ts"</i>,
+            <b>"eventname"</b>: <i>"Auf Schottlands Whisky-Routen"</i>,
+            <b>"length"</b>: <i>"54:59"</i>,
+            <b>"servicename"</b>: <i>"SWR RP HD"</i>,
+            <b>"begintime"</b>: <i>"11.7., 15:10"</i>,
+            <b>"lastseen"</b>: <em>0</em>,
+            <b>"fullname"</b>: <i>"1:0:0:0:0:0:0:0:0:0:\/media\/hdd\/movie\/20160711 1510 - SWR RP HD - Auf Schottlands Whisky-Routen.ts"</i>,
+            <b>"recordingtime"</b>: <em>1468242600</em>,
+            <b>"descriptionExtended"</b>: <i>"Seit 1.000 Jahren brennt man \u00fcberall in Europa geistige Getr\u00e4nke, Spirituosen, volkst\u00fcmlich Schnaps genannt. Ob Wodka, Whisky, Obstbrand oder Absinth, Europas Essenzen und Destillate sind ein hochprozentiges Kulturerbe. In ihnen spiegeln sich Landschaft, Geschichte und Lebensart einer Region. - Whisky ist mehr als gebranntes Gerstenmalz, er ist der Stolz der Schotten. Wie die meisten Spirituosen wurde schottischer Whisky zun\u00e4chst als Medizin verwendet. Heute ist er das hochprozentige Genussmittel mit dem besten Ruf weltweit und beschert den Schotten einen Exportumsatz von j\u00e4hrlich sechs Milliarden Euro.\u008aProduziert in HD"</i>,
+            <b>"filesize"</b>: <em>5856274072</em>
+        }
+    ],
+    <b>"bookmarks"</b>: [
+        <i>"Diverse"</i>,
+        <i>"Dokumentationen"</i>,
+        <i>"Filme"</i>,
+        <i>"Musik"</i>,
+        <i>"Serien"</i>,
+        <i>"Sport"</i>
+    ]
+}</code></pre></details></article><article id="fullmovielist" data-search="fullmovielist  movies of all movie locations. like  movielist , with  locations  instead of  bookmarks .  "><h3><a href="#fullmovielist">fullmovielist</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/fullmovielist</code></li></ul><p>Movies of all movie locations. Like <code>movielist</code>, with <code>locations</code> instead of <code>bookmarks</code>.</p></article><article id="movielisthtml" data-search="movielisthtml  like  movielist , as html page.  `dirname` `tag`"><h3><a href="#movielisthtml">movielisthtml</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/movielisthtml</code></li><li><span class="format">HTML</span><code>/web/movielisthtml</code></li></ul><p>Like <code>movielist</code>, as HTML page.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>dirname</code></td><td></td><td>see <code>movielist</code></td></tr><tr><td><code>tag</code></td><td></td><td>see <code>movielist</code></td></tr></tbody></table></div></article><article id="movielistm3u" data-search="movielistm3u  like  movielist , as m3u playlist.  `dirname` `tag`"><h3><a href="#movielistm3u">movielistm3u</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/movielistm3u</code></li><li><span class="format">M3U</span><code>/web/movielistm3u</code></li></ul><p>Like <code>movielist</code>, as M3U playlist.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>dirname</code></td><td></td><td>see <code>movielist</code></td></tr><tr><td><code>tag</code></td><td></td><td>see <code>movielist</code></td></tr></tbody></table></div></article><article id="movielistrss" data-search="movielistrss  like  movielist , as rss feed.  `dirname` `tag`"><h3><a href="#movielistrss">movielistrss</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/movielistrss</code></li><li><span class="format">RSS</span><code>/web/movielistrss</code></li></ul><p>Like <code>movielist</code>, as RSS feed.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>dirname</code></td><td></td><td>see <code>movielist</code></td></tr><tr><td><code>tag</code></td><td></td><td>see <code>movielist</code></td></tr></tbody></table></div></article><article id="moviedetails" data-search="moviedetails  details of a movie.  `sref` `sref`"><h3><a href="#moviedetails">moviedetails</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/moviedetails</code></li><li><span class="format">XML</span><code>/web/moviedetails</code></li></ul><p>Details of a movie.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td>yes</td><td>service reference of the movie, <code>sref</code> works, too</td></tr><tr><td><code>sref</code></td><td></td><td>same as <code>sRef</code></td></tr></tbody></table></div></article><article id="movieinfo" data-search="movieinfo  get or change tags, title, description and cuts of a movie. without  sref  it returns all known tags.  `sref` `sref` `addtag` `deltag` `title` `desc` `cuts`"><h3><a href="#movieinfo">movieinfo</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/movieinfo</code></li></ul><p>Get or change tags, title, description and cuts of a movie. Without <code>sRef</code> it returns all known tags.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td></td><td>service reference of the movie</td></tr><tr><td><code>sref</code></td><td></td><td>same as <code>sRef</code></td></tr><tr><td><code>addtag</code></td><td></td><td>tags to add, separated by commas</td></tr><tr><td><code>deltag</code></td><td></td><td>tags to remove, separated by commas</td></tr><tr><td><code>title</code></td><td></td><td>new title</td></tr><tr><td><code>desc</code></td><td></td><td>new description</td></tr><tr><td><code>cuts</code></td><td></td><td>new cuts</td></tr></tbody></table></div></article><article id="movietags" data-search="movietags  add or remove a tag. deprecated, use  movieinfo .  `sref` `sref` `add` `del`"><h3><a href="#movietags">movietags</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/movietags</code></li><li><span class="format">XML</span><code>/web/movietags</code></li></ul><p>Add or remove a tag. Deprecated, use <code>movieinfo</code>.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td></td><td>service reference of the movie</td></tr><tr><td><code>sref</code></td><td></td><td>same as <code>sRef</code></td></tr><tr><td><code>add</code></td><td></td><td>tag to add</td></tr><tr><td><code>del</code></td><td></td><td>tag to remove</td></tr></tbody></table></div></article><article id="gettags" data-search="gettags  all known tags of movies.  "><h3><a href="#gettags">gettags</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/gettags</code></li><li><span class="format">XML</span><code>/web/gettags</code></li></ul><p>All known tags of movies.</p></article><article id="moviedelete" data-search="moviedelete  delete a movie.  `sref` `force`"><h3><a href="#moviedelete">moviedelete</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/moviedelete</code></li><li><span class="format">XML</span><code>/web/moviedelete</code></li></ul><p>Delete a movie.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td>yes</td><td>service reference of the movie, <code>sref</code> works, too</td></tr><tr><td><code>force</code></td><td></td><td>if set, delete it instead of moving it to the trash can</td></tr></tbody></table></div></article><article id="moviemove" data-search="moviemove  move a movie.  `sref` `dirname`"><h3><a href="#moviemove">moviemove</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/moviemove</code></li><li><span class="format">XML</span><code>/web/moviemove</code></li></ul><p>Move a movie.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td>yes</td><td>service reference of the movie, <code>sref</code> works, too</td></tr><tr><td><code>dirname</code></td><td>yes</td><td>new folder</td></tr></tbody></table></div></article><article id="moviecopy" data-search="moviecopy  copy a movie.  `sref` `dirname`"><h3><a href="#moviecopy">moviecopy</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/moviecopy</code></li></ul><p>Copy a movie.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td>yes</td><td>service reference of the movie, <code>sref</code> works, too</td></tr><tr><td><code>dirname</code></td><td>yes</td><td>folder of the copy</td></tr></tbody></table></div></article><article id="movierename" data-search="movierename  rename a movie.  `sref` `newname`"><h3><a href="#movierename">movierename</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/movierename</code></li><li><span class="format">XML</span><code>/web/movierename</code></li></ul><p>Rename a movie.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td>yes</td><td>service reference of the movie, <code>sref</code> works, too</td></tr><tr><td><code>newname</code></td><td>yes</td><td>new name</td></tr></tbody></table></div></article><article id="movieresumepoint" data-search="movieresumepoint  set the position where the playback of a movie continues.  `sref` `sref` `resumepoint`"><h3><a href="#movieresumepoint">movieresumepoint</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/movieresumepoint</code></li></ul><p>Set the position where the playback of a movie continues.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td>yes</td><td>service reference of the movie, <code>sref</code> works, too</td></tr><tr><td><code>sref</code></td><td></td><td>same as <code>sRef</code></td></tr><tr><td><code>resumepoint</code></td><td>yes</td><td>position in seconds</td></tr></tbody></table></div></article><article id="getlocations" data-search="getlocations  movie locations.  "><h3><a href="#getlocations">getlocations</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/getlocations</code></li><li><span class="format">XML</span><code>/web/getlocations</code></li></ul><p>Movie locations.</p><details><summary>XML example</summary><pre><code>&lt;<b>e2locations</b>&gt;
+	&lt;<b>e2location</b>&gt;/media/hdd/movie/&lt;/<b>e2location</b>&gt;
+	&lt;<b>e2location</b>&gt;/media/hdd1/&lt;/<b>e2location</b>&gt;
+&lt;/<b>e2locations</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"result"</b>: <em>true</em>,
+    <b>"locations"</b>: [
+        <i>"/media/hdd/movie/"</i>,
+        <i>"/media/hdd1/"</i>
+    ]
+}</code></pre></details></article><article id="getcurrlocation" data-search="getcurrlocation  current movie location.  "><h3><a href="#getcurrlocation">getcurrlocation</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/getcurrlocation</code></li><li><span class="format">XML</span><code>/web/getcurrlocation</code></li></ul><p>Current movie location.</p><details><summary>XML example</summary><pre><code>&lt;<b>e2locations</b>&gt;
+	&lt;<b>e2location</b>&gt;/media/hdd/movie/&lt;/<b>e2location</b>&gt;
+&lt;/<b>e2locations</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"result"</b>: <em>true</em>,
+    <b>"location"</b>: <i>"/media/hdd/movie/"</i>
+}</code></pre></details></article><article id="addlocation" data-search="addlocation  add a movie location.  `dirname` `createfolder`"><h3><a href="#addlocation">addlocation</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/addlocation</code></li><li><span class="format">XML</span><code>/web/addlocation</code></li></ul><p>Add a movie location.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>dirname</code></td><td>yes</td><td>path of the location</td></tr><tr><td><code>createFolder</code></td><td></td><td><code>1</code> creates the folder</td></tr></tbody></table></div><details><summary>XML example</summary><pre><code>&lt;<b>e2simplexmlresult</b>&gt;
+    &lt;<b>e2state</b>&gt;False&lt;/<b>e2state</b>&gt;
+    &lt;<b>e2statetext</b>&gt;Path '/media/hdd/newdir' does not exist&lt;/<b>e2statetext</b>&gt;
+&lt;/<b>e2simplexmlresult</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"message"</b>: <i>"Path '/media/hdd/newdir' does not exist"</i>,
+    <b>"result"</b>: <em>false</em>
+}</code></pre></details></article><article id="removelocation" data-search="removelocation  remove a movie location.  `dirname` `removefolder`"><h3><a href="#removelocation">removelocation</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/removelocation</code></li><li><span class="format">XML</span><code>/web/removelocation</code></li></ul><p>Remove a movie location.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>dirname</code></td><td>yes</td><td>path of the location</td></tr><tr><td><code>removeFolder</code></td><td></td><td><code>1</code> deletes the folder, too</td></tr></tbody></table></div><details><summary>XML example</summary><pre><code>&lt;<b>e2simplexmlresult</b>&gt;
+    &lt;<b>e2state</b>&gt;True&lt;/<b>e2state</b>&gt;
+    &lt;<b>e2statetext</b>&gt;Location '/media/hdd/newdir' removed succesfully&lt;/<b>e2statetext</b>&gt;
+&lt;/<b>e2simplexmlresult</b>&gt;</code></pre></details><details><summary>XML example</summary><pre><code>&lt;<b>e2simplexmlresult</b>&gt;
+    &lt;<b>e2state</b>&gt;False&lt;/<b>e2state</b>&gt;
+    &lt;<b>e2statetext</b>&gt;Location '/media/hdd/newdir' does not exist&lt;/<b>e2statetext</b>&gt;
+&lt;/<b>e2simplexmlresult</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"message"</b>: <i>"Location '/media/hdd/newdir' removed succesfully"</i>,
+    <b>"result"</b>: <em>true</em>
+}</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"message"</b>: <i>"Location '/media/hdd/newdir' does not exist"</i>,
+    <b>"result"</b>: <em>false</em>
+}</code></pre></details></article></section><section><h2 id="streams">Streams</h2><article id="streamm3u" data-search="streamm3u  m3u playlist to stream a service.  `ref` `name` `device` `port` `fname`"><h3><a href="#streamm3u">streamm3u</a></h3><ul class="paths"><li><span class="format">M3U</span><code>/web/stream.m3u</code></li></ul><p>M3U playlist to stream a service.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>ref</code></td><td></td><td>service reference</td></tr><tr><td><code>name</code></td><td></td><td>name in the playlist</td></tr><tr><td><code>device</code></td><td></td><td><code>phone</code> uses transcoding</td></tr><tr><td><code>port</code></td><td></td><td>streaming port</td></tr><tr><td><code>fname</code></td><td></td><td>file name of the playlist</td></tr></tbody></table></div></article><article id="streamnewm3u" data-search="streamnewm3u  like  streamm3u , for boxes with the transcodingsettings plugin.  `ref` `name` `device` `port` `fname`"><h3><a href="#streamnewm3u">streamnewm3u</a></h3><ul class="paths"><li><span class="format">M3U</span><code>/web/streamnew.m3u</code></li></ul><p>Like <code>streamm3u</code>, for boxes with the TranscodingSettings plugin.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>ref</code></td><td></td><td>service reference</td></tr><tr><td><code>name</code></td><td></td><td>name in the playlist</td></tr><tr><td><code>device</code></td><td></td><td><code>phone</code> uses transcoding</td></tr><tr><td><code>port</code></td><td></td><td>streaming port</td></tr><tr><td><code>fname</code></td><td></td><td>file name of the playlist</td></tr></tbody></table></div></article><article id="streamhlsm3u" data-search="streamhlsm3u  redirects to the hls stream of a service.  `ref` `name` `zap`"><h3><a href="#streamhlsm3u">streamhlsm3u</a></h3><ul class="paths"><li><span class="format">M3U</span><code>/web/streamhls.m3u</code></li></ul><p>Redirects to the HLS stream of a service.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>ref</code></td><td></td><td>service reference</td></tr><tr><td><code>name</code></td><td></td><td>name in the playlist</td></tr><tr><td><code>zap</code></td><td></td><td>if set, switch to the service first</td></tr></tbody></table></div></article><article id="streamcurrentm3u" data-search="streamcurrentm3u  m3u playlist to stream the running service.  `name` `device` `port` `fname`"><h3><a href="#streamcurrentm3u">streamcurrentm3u</a></h3><ul class="paths"><li><span class="format">M3U</span><code>/web/streamcurrent.m3u</code></li></ul><p>M3U playlist to stream the running service.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>name</code></td><td></td><td>name in the playlist</td></tr><tr><td><code>device</code></td><td></td><td><code>phone</code> uses transcoding</td></tr><tr><td><code>port</code></td><td></td><td>streaming port</td></tr><tr><td><code>fname</code></td><td></td><td>file name of the playlist</td></tr></tbody></table></div></article><article id="videom3u" data-search="videom3u  like  streamm3u , with another file name.  `ref` `name` `device` `port` `fname`"><h3><a href="#videom3u">videom3u</a></h3><ul class="paths"><li><span class="format">M3U</span><code>/web/video.m3u</code></li></ul><p>Like <code>streamm3u</code>, with another file name.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>ref</code></td><td></td><td>service reference</td></tr><tr><td><code>name</code></td><td></td><td>name in the playlist</td></tr><tr><td><code>device</code></td><td></td><td><code>phone</code> uses transcoding</td></tr><tr><td><code>port</code></td><td></td><td>streaming port</td></tr><tr><td><code>fname</code></td><td></td><td>file name of the playlist</td></tr></tbody></table></div></article><article id="tsm3u" data-search="tsm3u  m3u playlist to stream a movie.  `file` `device` `port` `position` `fname`"><h3><a href="#tsm3u">tsm3u</a></h3><ul class="paths"><li><span class="format">M3U</span><code>/web/ts.m3u</code></li></ul><p>M3U playlist to stream a movie.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>file</code></td><td>yes</td><td>file name of the movie</td></tr><tr><td><code>device</code></td><td></td><td><code>phone</code> uses transcoding</td></tr><tr><td><code>port</code></td><td></td><td>streaming port</td></tr><tr><td><code>position</code></td><td></td><td>start position</td></tr><tr><td><code>fname</code></td><td></td><td>file name of the playlist</td></tr></tbody></table></div></article></section><section><h2 id="media-player">Media player</h2><article id="mediaplayeradd" data-search="mediaplayeradd  add a file to the playlist.  `file`"><h3><a href="#mediaplayeradd">mediaplayeradd</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/mediaplayeradd</code></li><li><span class="format">XML</span><code>/web/mediaplayeradd</code></li></ul><p>Add a file to the playlist.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>file</code></td><td>yes</td><td>service reference or file name</td></tr></tbody></table></div></article><article id="mediaplayerplay" data-search="mediaplayerplay  play a file.  `file` `root`"><h3><a href="#mediaplayerplay">mediaplayerplay</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/mediaplayerplay</code></li><li><span class="format">XML</span><code>/web/mediaplayerplay</code></li></ul><p>Play a file.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>file</code></td><td>yes</td><td>service reference or file name</td></tr><tr><td><code>root</code></td><td></td><td><code>playlist</code> if the file is already in the playlist</td></tr></tbody></table></div></article><article id="mediaplayercmd" data-search="mediaplayercmd  control the media player.  `command`"><h3><a href="#mediaplayercmd">mediaplayercmd</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/mediaplayercmd</code></li><li><span class="format">XML</span><code>/web/mediaplayercmd</code></li></ul><p>Control the media player.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>command</code></td><td>yes</td><td><code>play</code>, <code>pause</code>, <code>stop</code>, <code>next</code>, <code>previous</code>, <code>shuffle</code>, <code>clear</code> or <code>exit</code></td></tr></tbody></table></div><details><summary>XML example</summary><pre><code>&lt;<b>e2simplexmlresult</b>&gt;
+    &lt;<b>e2state</b>&gt;True&lt;/<b>e2state</b>&gt;
+    &lt;<b>e2statetext</b>&gt;Command 'play' executed&lt;/<b>e2statetext</b>&gt;
+&lt;/<b>e2simplexmlresult</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"message"</b>: <i>"Command 'play' executed"</i>,
+    <b>"result"</b>: <em>true</em>
+}</code></pre></details></article><article id="mediaplayercurrent" data-search="mediaplayercurrent  information about the current title.  "><h3><a href="#mediaplayercurrent">mediaplayercurrent</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/mediaplayercurrent</code></li><li><span class="format">XML</span><code>/web/mediaplayercurrent</code></li></ul><p>Information about the current title.</p><details><summary>JSON example</summary><pre><code>{
+    <b>"message"</b>: <i>"Mediaplayer not active"</i>,
+    <b>"result"</b>: <em>false</em>
+}</code></pre></details></article><article id="mediaplayerlist" data-search="mediaplayerlist  files of a folder.  `path` `types`"><h3><a href="#mediaplayerlist">mediaplayerlist</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/mediaplayerlist</code></li><li><span class="format">XML</span><code>/web/mediaplayerlist</code></li></ul><p>Files of a folder.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>path</code></td><td></td><td>path of the folder</td></tr><tr><td><code>types</code></td><td></td><td>types of the files</td></tr></tbody></table></div></article><article id="mediaplayerfindfile" data-search="mediaplayerfindfile  find files in a folder and its subfolders.  `path` `pattern`"><h3><a href="#mediaplayerfindfile">mediaplayerfindfile</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/mediaplayerfindfile</code></li><li><span class="format">XML</span><code>/web/mediaplayerfindfile</code></li></ul><p>Find files in a folder and its subfolders.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>path</code></td><td></td><td>path of the folder, default <code>/media/</code></td></tr><tr><td><code>pattern</code></td><td></td><td>pattern of the name, default <code>*.*</code></td></tr></tbody></table></div></article><article id="mediaplayerremove" data-search="mediaplayerremove  remove a file from the playlist.  `file`"><h3><a href="#mediaplayerremove">mediaplayerremove</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/mediaplayerremove</code></li><li><span class="format">XML</span><code>/web/mediaplayerremove</code></li></ul><p>Remove a file from the playlist.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>file</code></td><td>yes</td><td>service reference or file name</td></tr></tbody></table></div></article><article id="mediaplayerload" data-search="mediaplayerload  load a playlist.  `filename`"><h3><a href="#mediaplayerload">mediaplayerload</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/mediaplayerload</code></li><li><span class="format">XML</span><code>/web/mediaplayerload</code></li></ul><p>Load a playlist.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>filename</code></td><td>yes</td><td>file name of the playlist</td></tr></tbody></table></div></article><article id="mediaplayerwrite" data-search="mediaplayerwrite  save the playlist.  `filename`"><h3><a href="#mediaplayerwrite">mediaplayerwrite</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/mediaplayerwrite</code></li><li><span class="format">XML</span><code>/web/mediaplayerwrite</code></li></ul><p>Save the playlist.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>filename</code></td><td>yes</td><td>file name of the playlist</td></tr></tbody></table></div></article></section><section><h2 id="settings">Settings</h2><article id="settings" data-search="settings  all settings of enigma2.  "><h3><a href="#settings">settings</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/settings</code></li><li><span class="format">XML</span><code>/web/settings</code></li></ul><p>All settings of enigma2.</p><details><summary>XML example</summary><pre><code>&lt;<b>e2settings</b>&gt;
+	&lt;<b>e2setting</b>&gt;
+		&lt;<b>e2settingname</b>&gt;config.keyboard.keymap&lt;/<b>e2settingname</b>&gt;
+		&lt;<b>e2settingvalue</b>&gt;dream-de.kmap&lt;/<b>e2settingvalue</b>&gt;
+	&lt;/<b>e2setting</b>&gt;
+	&lt;<b>e2setting</b>&gt;
+		&lt;<b>e2settingname</b>&gt;config.misc.rcused&lt;/<b>e2settingname</b>&gt;
+		&lt;<b>e2settingvalue</b>&gt;0&lt;/<b>e2settingvalue</b>&gt;
+	&lt;/<b>e2setting</b>&gt;
+    &lt;!-- ... --&gt;
+&lt;/<b>e2settings</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"result"</b>: <em>true</em>,
+    <b>"settings"</b>: [
+        [
+            <i>"config.keyboard.keymap"</i>,
+            <i>"dream-de.kmap"</i>
+        ],
+        [
+            <i>"config.misc.rcused"</i>,
+            <i>"0"</i>
+        ],
+        /* ... */
+    ]
+}</code></pre></details></article><article id="config" data-search="config  sections of the settings.  /api/config/&amp;lt;section&amp;gt;  returns the settings of one section.  "><h3><a href="#config">config</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/config</code></li></ul><p>Sections of the settings. <code>/api/config/&lt;section&gt;</code> returns the settings of one section.</p></article><article id="saveconfig" data-search="saveconfig  change a setting and save it. only as post request.  `key` `value`"><h3><a href="#saveconfig">saveconfig</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/saveconfig</code></li></ul><p>Change a setting and save it. Only as POST request.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>key</code></td><td>yes</td><td>configuration key, for example <code>config.usage.setup_level</code></td></tr><tr><td><code>value</code></td><td>yes</td><td>new value</td></tr></tbody></table></div></article><article id="updateconfig" data-search="updateconfig  change a setting without saving it. only as post request.  `key` `value`"><h3><a href="#updateconfig">updateconfig</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/updateconfig</code></li></ul><p>Change a setting without saving it. Only as POST request.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>key</code></td><td>yes</td><td>configuration key, for example <code>config.usage.setup_level</code></td></tr><tr><td><code>value</code></td><td>yes</td><td>new value</td></tr></tbody></table></div></article><article id="saveconfigbatch" data-search="saveconfigbatch  change and save several settings. only as post request.  `keys` `section`"><h3><a href="#saveconfigbatch">saveconfigbatch</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/saveconfigbatch</code></li></ul><p>Change and save several settings. Only as POST request.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>keys</code></td><td>yes</td><td>JSON object with configuration keys and values</td></tr><tr><td><code>section</code></td><td></td><td>section of the settings the keys belong to</td></tr></tbody></table></div></article><article id="cancelconfigbatch" data-search="cancelconfigbatch  discard changes of several settings. only as post request.  `keys` `section`"><h3><a href="#cancelconfigbatch">cancelconfigbatch</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/cancelconfigbatch</code></li></ul><p>Discard changes of several settings. Only as POST request.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>keys</code></td><td>yes</td><td>JSON object with configuration keys and values</td></tr><tr><td><code>section</code></td><td></td><td>section of the settings the keys belong to</td></tr></tbody></table></div></article></section><section><h2 id="bouquet-editor">Bouquet editor</h2><article id="bouqueteditorgetservices" data-search="bouqueteditor/getservices  bouquets, or services of a bouquet, with information for the editor.  `sref` `picon`"><h3><a href="#bouqueteditorgetservices">bouqueteditor/getservices</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/bouqueteditor/api/getservices</code></li><li><span class="format">XML</span><code>/bouqueteditor/web/getservices</code></li></ul><p>Bouquets, or services of a bouquet, with information for the editor.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td></td><td>service reference of the bouquet, TV bouquets without it</td></tr><tr><td><code>picon</code></td><td></td><td><code>1</code> adds the address of the picon</td></tr></tbody></table></div></article><article id="bouqueteditoraddbouquet" data-search="bouqueteditor/addbouquet  add a bouquet.  `name` `mode`"><h3><a href="#bouqueteditoraddbouquet">bouqueteditor/addbouquet</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/bouqueteditor/api/addbouquet</code></li><li><span class="format">XML</span><code>/bouqueteditor/web/addbouquet</code></li></ul><p>Add a bouquet.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>name</code></td><td>yes</td><td>name</td></tr><tr><td><code>mode</code></td><td></td><td><code>0</code> TV (default), <code>1</code> radio</td></tr></tbody></table></div></article><article id="bouqueteditorremovebouquet" data-search="bouqueteditor/removebouquet  delete a bouquet.  `sbouquetref` `mode`"><h3><a href="#bouqueteditorremovebouquet">bouqueteditor/removebouquet</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/bouqueteditor/api/removebouquet</code></li><li><span class="format">XML</span><code>/bouqueteditor/web/removebouquet</code></li></ul><p>Delete a bouquet.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sBouquetRef</code></td><td>yes</td><td>service reference of the bouquet</td></tr><tr><td><code>mode</code></td><td></td><td><code>0</code> TV (default), <code>1</code> radio</td></tr></tbody></table></div></article><article id="bouqueteditormovebouquet" data-search="bouqueteditor/movebouquet  move a bouquet.  `sbouquetref` `mode` `position`"><h3><a href="#bouqueteditormovebouquet">bouqueteditor/movebouquet</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/bouqueteditor/api/movebouquet</code></li><li><span class="format">XML</span><code>/bouqueteditor/web/movebouquet</code></li></ul><p>Move a bouquet.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sBouquetRef</code></td><td>yes</td><td>service reference of the bouquet</td></tr><tr><td><code>mode</code></td><td></td><td><code>0</code> TV (default), <code>1</code> radio</td></tr><tr><td><code>position</code></td><td>yes</td><td>new position</td></tr></tbody></table></div></article><article id="bouqueteditoraddservicetobouquet" data-search="bouqueteditor/addservicetobouquet  add a service to a bouquet.  `sbouquetref` `sref` `srefbefore` `srefurl` `name` `subname`"><h3><a href="#bouqueteditoraddservicetobouquet">bouqueteditor/addservicetobouquet</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/bouqueteditor/api/addservicetobouquet</code></li><li><span class="format">XML</span><code>/bouqueteditor/web/addservicetobouquet</code></li></ul><p>Add a service to a bouquet.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sBouquetRef</code></td><td>yes</td><td>service reference of the bouquet</td></tr><tr><td><code>sRef</code></td><td>yes</td><td>service reference</td></tr><tr><td><code>sRefBefore</code></td><td></td><td>insert it before this service, else at the end</td></tr><tr><td><code>sRefUrl</code></td><td></td><td>address of a stream, instead of <code>sRef</code></td></tr><tr><td><code>Name</code></td><td></td><td>name, required with <code>sRefUrl</code></td></tr><tr><td><code>SubName</code></td><td></td><td>second name</td></tr></tbody></table></div></article><article id="bouqueteditoraddmarkertobouquet" data-search="bouqueteditor/addmarkertobouquet  add a marker to a bouquet.  `sbouquetref` `name` `srefbefore` `sp`"><h3><a href="#bouqueteditoraddmarkertobouquet">bouqueteditor/addmarkertobouquet</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/bouqueteditor/api/addmarkertobouquet</code></li><li><span class="format">XML</span><code>/bouqueteditor/web/addmarkertobouquet</code></li></ul><p>Add a marker to a bouquet.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sBouquetRef</code></td><td>yes</td><td>service reference of the bouquet</td></tr><tr><td><code>Name</code></td><td></td><td>text of the marker</td></tr><tr><td><code>sRefBefore</code></td><td></td><td>insert it before this service, else at the end</td></tr><tr><td><code>SP</code></td><td></td><td>if set, add a spacer instead of a marker</td></tr></tbody></table></div></article><article id="bouqueteditoraddprovidertobouquetlist" data-search="bouqueteditor/addprovidertobouquetlist  add all services of a provider as new bouquet.  `sproviderref` `mode`"><h3><a href="#bouqueteditoraddprovidertobouquetlist">bouqueteditor/addprovidertobouquetlist</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/bouqueteditor/api/addprovidertobouquetlist</code></li><li><span class="format">XML</span><code>/bouqueteditor/web/addprovidertobouquetlist</code></li></ul><p>Add all services of a provider as new bouquet.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sProviderRef</code></td><td>yes</td><td>service reference of the provider</td></tr><tr><td><code>mode</code></td><td></td><td><code>0</code> TV (default), <code>1</code> radio</td></tr></tbody></table></div></article><article id="bouqueteditoraddservicetoalternative" data-search="bouqueteditor/addservicetoalternative  add an alternative to a service.  `sbouquetref` `scurrentref` `sref` `mode`"><h3><a href="#bouqueteditoraddservicetoalternative">bouqueteditor/addservicetoalternative</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/bouqueteditor/api/addservicetoalternative</code></li><li><span class="format">XML</span><code>/bouqueteditor/web/addservicetoalternative</code></li></ul><p>Add an alternative to a service.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sBouquetRef</code></td><td>yes</td><td>service reference of the bouquet</td></tr><tr><td><code>sCurrentRef</code></td><td>yes</td><td>service that gets the alternative</td></tr><tr><td><code>sRef</code></td><td>yes</td><td>service reference</td></tr><tr><td><code>mode</code></td><td></td><td><code>0</code> TV (default), <code>1</code> radio</td></tr></tbody></table></div></article><article id="bouqueteditormoveservice" data-search="bouqueteditor/moveservice  move a service in a bouquet.  `sbouquetref` `sref` `mode` `position`"><h3><a href="#bouqueteditormoveservice">bouqueteditor/moveservice</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/bouqueteditor/api/moveservice</code></li><li><span class="format">XML</span><code>/bouqueteditor/web/moveservice</code></li></ul><p>Move a service in a bouquet.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sBouquetRef</code></td><td>yes</td><td>service reference of the bouquet</td></tr><tr><td><code>sRef</code></td><td>yes</td><td>service reference</td></tr><tr><td><code>mode</code></td><td></td><td><code>0</code> TV (default), <code>1</code> radio</td></tr><tr><td><code>position</code></td><td>yes</td><td>new position</td></tr></tbody></table></div></article><article id="bouqueteditorremoveservice" data-search="bouqueteditor/removeservice  remove a service from a bouquet.  `sbouquetref` `sref`"><h3><a href="#bouqueteditorremoveservice">bouqueteditor/removeservice</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/bouqueteditor/api/removeservice</code></li><li><span class="format">XML</span><code>/bouqueteditor/web/removeservice</code></li></ul><p>Remove a service from a bouquet.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sBouquetRef</code></td><td>yes</td><td>service reference of the bouquet</td></tr><tr><td><code>sRef</code></td><td>yes</td><td>service reference</td></tr></tbody></table></div></article><article id="bouqueteditorrenameservice" data-search="bouqueteditor/renameservice  rename a service or a bouquet.  `sbouquetref` `sref` `newname` `srefbefore` `mode`"><h3><a href="#bouqueteditorrenameservice">bouqueteditor/renameservice</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/bouqueteditor/api/renameservice</code></li><li><span class="format">XML</span><code>/bouqueteditor/web/renameservice</code></li></ul><p>Rename a service or a bouquet.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sBouquetRef</code></td><td></td><td>service reference of the bouquet, not needed to rename a bouquet</td></tr><tr><td><code>sRef</code></td><td>yes</td><td>service reference</td></tr><tr><td><code>newName</code></td><td>yes</td><td>new name</td></tr><tr><td><code>sRefBefore</code></td><td></td><td>service after the renamed one</td></tr><tr><td><code>mode</code></td><td></td><td><code>0</code> TV (default), <code>1</code> radio</td></tr></tbody></table></div></article><article id="bouqueteditorremovealternativeservices" data-search="bouqueteditor/removealternativeservices  remove all alternatives of a service.  `sbouquetref` `sref`"><h3><a href="#bouqueteditorremovealternativeservices">bouqueteditor/removealternativeservices</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/bouqueteditor/api/removealternativeservices</code></li><li><span class="format">XML</span><code>/bouqueteditor/web/removealternativeservices</code></li></ul><p>Remove all alternatives of a service.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sBouquetRef</code></td><td>yes</td><td>service reference of the bouquet</td></tr><tr><td><code>sRef</code></td><td>yes</td><td>service reference</td></tr></tbody></table></div></article><article id="bouqueteditortogglelock" data-search="bouqueteditor/togglelock  lock or unlock a service with the parental control.  `sref` `password`"><h3><a href="#bouqueteditortogglelock">bouqueteditor/togglelock</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/bouqueteditor/api/togglelock</code></li><li><span class="format">XML</span><code>/bouqueteditor/web/togglelock</code></li></ul><p>Lock or unlock a service with the parental control.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>sRef</code></td><td>yes</td><td>service reference</td></tr><tr><td><code>password</code></td><td></td><td>PIN of the parental control</td></tr></tbody></table></div></article><article id="bouqueteditorgetprotectionsettings" data-search="bouqueteditor/getprotectionsettings  settings of the parental control.  "><h3><a href="#bouqueteditorgetprotectionsettings">bouqueteditor/getprotectionsettings</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/bouqueteditor/api/getprotectionsettings</code></li><li><span class="format">XML</span><code>/bouqueteditor/web/getprotectionsettings</code></li></ul><p>Settings of the parental control.</p></article><article id="bouqueteditorbackup" data-search="bouqueteditor/backup  save all bouquets to a file in  /tmp .  `filename`"><h3><a href="#bouqueteditorbackup">bouqueteditor/backup</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/bouqueteditor/api/backup</code></li><li><span class="format">XML</span><code>/bouqueteditor/web/backup</code></li></ul><p>Save all bouquets to a file in <code>/tmp</code>.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>Filename</code></td><td>yes</td><td>file name of the backup</td></tr></tbody></table></div></article><article id="bouqueteditorrestore" data-search="bouqueteditor/restore  restore all bouquets from a backup.  `filename`"><h3><a href="#bouqueteditorrestore">bouqueteditor/restore</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/bouqueteditor/api/restore</code></li><li><span class="format">XML</span><code>/bouqueteditor/web/restore</code></li></ul><p>Restore all bouquets from a backup.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>Filename</code></td><td>yes</td><td>file name of the backup</td></tr></tbody></table></div></article></section><section><h2 id="files-screenshots-and-system">Files, screenshots and system</h2><article id="file" data-search="/file  download a file, get a playlist for it or list a folder.  `file` `action` `name` `dir` `pattern` `nofiles`"><h3><a href="#file">/file</a></h3><ul class="paths"><li><span class="format"></span><code>/file</code></li></ul><p>Download a file, get a playlist for it or list a folder.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>file</code></td><td></td><td>full path of the file</td></tr><tr><td><code>action</code></td><td></td><td><code>download</code> (default) or <code>stream</code> for an M3U playlist</td></tr><tr><td><code>name</code></td><td></td><td>name in the playlist</td></tr><tr><td><code>dir</code></td><td></td><td>path of the folder to list, instead of <code>file</code></td></tr><tr><td><code>pattern</code></td><td></td><td>pattern of the file names, default <code>*</code></td></tr><tr><td><code>nofiles</code></td><td></td><td>if set, only list folders</td></tr></tbody></table></div></article><article id="grab" data-search="/grab  screenshot.  `format` `r` `mode`"><h3><a href="#grab">/grab</a></h3><ul class="paths"><li><span class="format"></span><code>/grab</code></li></ul><p>Screenshot.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>format</code></td><td></td><td><code>jpg</code> (default), <code>png</code> or <code>bmp</code></td></tr><tr><td><code>r</code></td><td></td><td>width of the image, for example <code>720</code></td></tr><tr><td><code>mode</code></td><td></td><td><code>osd</code> only menus, <code>video</code> only video, <code>pip</code> picture in picture, <code>lcd</code> display of the box; default is everything</td></tr></tbody></table></div></article><article id="picon" data-search="/picon/  picons by file name, for example  /picon/1_0_19_283d_3fb_1_c00000_0_0_0.png . see  getpicon  to find one.  "><h3><a href="#picon">/picon/</a></h3><ul class="paths"><li><span class="format"></span><code>/picon/</code></li></ul><p>Picons by file name, for example <code>/picon/1_0_19_283D_3FB_1_C00000_0_0_0.png</code>. See <code>getpicon</code> to find one.</p></article><article id="multibootget" data-search="/multiboot/get  slots of a multiboot box.  "><h3><a href="#multibootget">/multiboot/get</a></h3><ul class="paths"><li><span class="format"></span><code>/multiboot/get</code></li></ul><p>Slots of a multiboot box.</p></article><article id="multibootset" data-search="/multiboot/set  restart with another slot.  `slot` `bootcode`"><h3><a href="#multibootset">/multiboot/set</a></h3><ul class="paths"><li><span class="format"></span><code>/multiboot/set</code></li></ul><p>Restart with another slot.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>slot</code></td><td>yes</td><td>number of the slot</td></tr><tr><td><code>bootcode</code></td><td></td><td>boot code</td></tr></tbody></table></div></article><article id="scriptsexecute" data-search="/scripts/execute  run a script of  /usr/script . the output is sent as server-sent events while it runs.  `script`"><h3><a href="#scriptsexecute">/scripts/execute</a></h3><ul class="paths"><li><span class="format"></span><code>/scripts/execute</code></li></ul><p>Run a script of <code>/usr/script</code>. The output is sent as server-sent events while it runs.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>script</code></td><td>yes</td><td>file name of the script</td></tr></tbody></table></div></article><article id="external" data-search="external  plugins with an own web interface.  "><h3><a href="#external">external</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/external</code></li><li><span class="format">XML</span><code>/web/external</code></li></ul><p>Plugins with an own web interface.</p><details><summary>XML example</summary><pre><code>&lt;<b>e2webifexternals</b>&gt;
+	&lt;<b>e2webifexternal</b>&gt;
+		&lt;<b>e2path</b>&gt;webradiofs&lt;/<b>e2path</b>&gt;
+		&lt;<b>e2name</b>&gt;webradioFS&lt;/<b>e2name</b>&gt;
+		&lt;<b>e2externalversion</b>&gt;14.53&lt;/<b>e2externalversion</b>&gt;
+	&lt;/<b>e2webifexternal</b>&gt;
+&lt;/<b>e2webifexternals</b>&gt;</code></pre></details></article><article id="pluginlistread" data-search="pluginlistread  read the list of plugins again.  "><h3><a href="#pluginlistread">pluginlistread</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/pluginlistread</code></li><li><span class="format">XML</span><code>/web/pluginlistread</code></li></ul><p>Read the list of plugins again.</p><details><summary>XML example</summary><pre><code>&lt;?<b>xml</b> version="1.0" encoding="UTF-8"?&gt;
+&lt;<b>e2simplexmlresult</b>&gt;
+	&lt;<b>e2state</b>&gt;True&lt;/<b>e2state</b>&gt;
+	&lt;<b>e2statetext</b>&gt;List of Plugins has been read&lt;/<b>e2statetext</b>&gt;
+&lt;/<b>e2simplexmlresult</b>&gt;</code></pre></details><details><summary>JSON example</summary><pre><code>{
+    <b>"message"</b>: <i>"List of Plugins has been read"</i>,
+    <b>"result"</b>: <em>true</em>
+}</code></pre></details></article><article id="restarttwisted" data-search="restarttwisted  restart the web server, there is no answer.  "><h3><a href="#restarttwisted">restarttwisted</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/restarttwisted</code></li></ul><p>Restart the web server, there is no answer.</p></article></section><section><h2 id="web-interface">Web interface</h2><article id="setwebconfig" data-search="setwebconfig  change one setting of the web interface, for example  /api/setwebconfig?responsive_enabled=true . only the first known parameter is used.  `minmovielist`, `mintimerlist`, `minepglist`, `compacttimerlist`, `compactepglist`, `rcu_full_view`, `epgsearch_full`, `epgsearch_only_bq`, `nownext_columns`, `responsive_enabled`, `showpicons`, `showchanneldetails`, `showiptvchannelsinselection`, `screenshotchannelname`, `showallpackages`, `showepghistory`, `zapstream`, `screenshot_high_resolution`, `screenshot_refresh_auto` `moviedb`, `smallremote`, `theme`, `transcoding_mode` `mepgmode`, `screenshot_refresh_time`"><h3><a href="#setwebconfig">setwebconfig</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/setwebconfig</code></li></ul><p>Change one setting of the web interface, for example <code>/api/setwebconfig?responsive_enabled=true</code>. Only the first known parameter is used.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>minmovielist</code>, <code>mintimerlist</code>, <code>minepglist</code>, <code>compacttimerlist</code>, <code>compactepglist</code>, <code>rcu_full_view</code>, <code>epgsearch_full</code>, <code>epgsearch_only_bq</code>, <code>nownext_columns</code>, <code>responsive_enabled</code>, <code>showpicons</code>, <code>showchanneldetails</code>, <code>showiptvchannelsinselection</code>, <code>screenshotchannelname</code>, <code>showallpackages</code>, <code>showepghistory</code>, <code>zapstream</code>, <code>screenshot_high_resolution</code>, <code>screenshot_refresh_auto</code></td><td></td><td><code>true</code> or <code>false</code></td></tr><tr><td><code>moviedb</code>, <code>smallremote</code>, <code>theme</code>, <code>transcoding_mode</code></td><td></td><td>text</td></tr><tr><td><code>mepgmode</code>, <code>screenshot_refresh_time</code></td><td></td><td>number</td></tr></tbody></table></div></article><article id="setmoviesort" data-search="setmoviesort  sort order of the movie page.  `nsort`"><h3><a href="#setmoviesort">setmoviesort</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/setmoviesort</code></li></ul><p>Sort order of the movie page.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>nsort</code></td><td>yes</td><td>see <code>sort</code> of <code>movielist</code></td></tr></tbody></table></div></article><article id="setthememode" data-search="setthememode  light or dark theme of the modern interface.  `thememode`"><h3><a href="#setthememode">setthememode</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/setthememode</code></li></ul><p>Light or dark theme of the modern interface.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>themeMode</code></td><td>yes</td><td>name of the mode</td></tr></tbody></table></div></article><article id="setskincolor" data-search="setskincolor  color of the modern interface.  `skincolor`"><h3><a href="#setskincolor">setskincolor</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/setskincolor</code></li></ul><p>Color of the modern interface.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>skincolor</code></td><td>yes</td><td>name of the color</td></tr></tbody></table></div></article><article id="collapsemenu" data-search="collapsemenu  close a part of the menu in the classic interface.  `name`"><h3><a href="#collapsemenu">collapsemenu</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/collapsemenu</code></li></ul><p>Close a part of the menu in the classic interface.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>name</code></td><td>yes</td><td>name of the part</td></tr></tbody></table></div></article><article id="expandmenu" data-search="expandmenu  open a part of the menu in the classic interface.  `name`"><h3><a href="#expandmenu">expandmenu</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/expandmenu</code></li></ul><p>Open a part of the menu in the classic interface.</p><div class="table"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>name</code></td><td>yes</td><td>name of the part</td></tr></tbody></table></div></article><article id="css" data-search="css  style sheet with the chosen theme.  "><h3><a href="#css">css</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/css</code></li><li><span class="format">CSS</span><code>/web/css</code></li></ul><p>Style sheet with the chosen theme.</p></article><article id="strings" data-search="strings  texts of the web interface in the language of the box. only in  /api/ .  "><h3><a href="#strings">strings</a></h3><ul class="paths"><li><span class="format">JSON</span><code>/api/strings</code></li></ul><p>Texts of the web interface in the language of the box. Only in <code>/api/</code>.</p></article></section>
+<p id="nothing" hidden>Nothing found.</p>
+</main>
+<script>
+const articles = [...document.querySelectorAll('article')];
+const links = new Map([...document.querySelectorAll('nav li a')].map((x) => [x.hash.slice(1), x.parentNode]));
+const search = document.getElementById('search');
+search.addEventListener('input', () => {
+	const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+	for (const article of articles) {
+		article.hidden = !words.every((x) => article.dataset.search.includes(x));
+		links.get(article.id).hidden = article.hidden;
+	}
+	for (const section of document.querySelectorAll('main > section')) section.hidden = words.length > 0 && !section.querySelector('article:not([hidden])');
+	for (const list of document.querySelectorAll('nav ul')) {
+		const hidden = words.length > 0 && !list.querySelector('li:not([hidden])');
+		list.hidden = hidden;
+		if (list.previousElementSibling?.localName === 'h2') list.previousElementSibling.hidden = hidden;
+	}
+	document.getElementById('nothing').hidden = articles.some((x) => !x.hidden);
+});
+</script>
+</body>
+</html>
